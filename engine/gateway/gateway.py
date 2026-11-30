@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import re
 import threading
@@ -24,6 +25,7 @@ from .providers import (AnthropicProvider, LLMUnavailable, NoProvider, OpenAICom
 from .pseudonymize import Pseudonymizer
 
 T = TypeVar("T", bound=BaseModel)
+log = logging.getLogger("engine.progress")
 PROMPTS = Path(__file__).resolve().parents[1] / "prompts"
 
 
@@ -160,10 +162,15 @@ class Gateway:
         delay = 1.0
         for attempt in range(4):
             t0 = time.monotonic()
+            log.info("model call  %-14s %-16s %s ...", trace["task"], model, (trace["item_id"] or "").split(":")[-1])
             try:
                 raw, tin, tout = self.provider.complete(model, system, user, schema, self.config.max_output_tokens)
-                return raw, tin, tout, int((time.monotonic() - t0) * 1000)
+                ms = int((time.monotonic() - t0) * 1000)
+                log.info("model done  %-14s %-16s %s (%.1fs, %d+%d tokens)", trace["task"], model,
+                         (trace["item_id"] or "").split(":")[-1], ms / 1000, tin, tout)
+                return raw, tin, tout, ms
             except TransientError as exc:
+                log.warning("model retry %s: %s", trace["task"], str(exc)[:120])
                 self.store.log_llm_call(**trace, input_tokens=0, output_tokens=0, cached=False,
                                         latency_ms=int((time.monotonic() - t0) * 1000), status="retry",
                                         error=str(exc)[:500])

@@ -33,6 +33,7 @@ from .router import RouterConfig, escalation_reasons
 from .store import Item, Store
 
 log = logging.getLogger(__name__)
+progress = logging.getLogger("engine.progress")
 PLANS = Path(__file__).resolve().parents[1] / "knowledge" / "test_plans.yaml"
 EXAMPLE_CHECK = Path(__file__).parent / "checks" / "library" / "ia-2.1-pam-privileged-mfa.yaml"
 POLICY_OWNER_KEYWORDS = ("information security officer", "ciso")
@@ -343,6 +344,7 @@ class Engine:
         errors = [r["check"] for r in item.data["checks"] if r["status"] == "ERROR"]
         reasons = escalation_reasons(maker, checker, severity, item.data["citation_issues"],
                                      item.data.get("unanswered", []), errors, self.router)
+        progress.info("%-9s %-34s %s", "ESCALATED" if reasons else "CLOSED", item.key, maker.verdict or "no verdict")
         if reasons:
             self.store.transition(item, State.ESCALATED, ",".join(reasons),
                                   {"escalation_reasons": reasons, "severity": severity})

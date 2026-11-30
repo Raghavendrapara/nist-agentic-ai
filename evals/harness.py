@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import shutil
 from collections import Counter
 from pathlib import Path
@@ -129,12 +130,18 @@ def main() -> None:
                     help="'env' uses LLM_PROVIDER / API keys from the environment")
     ap.add_argument("--cold", action="store_true", help="start with an empty check library")
     ap.add_argument("--gate", action="store_true", help="fail on safety-threshold violations")
+    ap.add_argument("--quiet", action="store_true", help="no per-item progress output")
     args = ap.parse_args()
+    logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    if not args.quiet:
+        logging.getLogger("engine.progress").setLevel(logging.INFO)
     config = GatewayConfig.from_env() if args.provider == "env" else GatewayConfig()
     label = f"{config.provider}{' · cold library' if args.cold else ''}"
     RESULTS.mkdir(parents=True, exist_ok=True)
     failures = []
+    print(f"provider={config.provider} maker={config.model or '-'} verifier={config.verifier_model or '-'}", flush=True)
     for v in (VARIANTS if args.variant == "all" else [args.variant]):
+        print(f"--- variant {v} ---", flush=True)
         store, eid, run_dir = run_engine(v, config, cold=args.cold)
         res = score(store, eid, v)
         stem = f"{v}__{config.provider}{'__cold' if args.cold else ''}"
