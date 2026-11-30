@@ -14,11 +14,12 @@ This project turns that process into an event-driven system:
 
 ## Status
 
-✅ **Problem definition finalized** (v1.0). Next: architecture.
+✅ Problem definition final (v1.0) · 📝 Architecture in draft
 
 ## Docs
 
 1. [First principles](docs/01-first-principles.md) — why assessments exist, what NIST is, why we target NIST only, and where it fits in the system
 2. [Problem statement](docs/02-problem-statement.md) — **final**: scenario, problem, requirements, metrics, scope, decision log
+3. [Architecture](docs/03-architecture.md) — *draft*: work-item state machine, agents, escalation, change handling, evals, stack
 
-*Next: agent topology & architecture → synthetic evidence corpus → eval harness → implementation.*
+*Next: finalize architecture → synthetic evidence corpus → eval harness → implementation.*
