@@ -1,0 +1,10 @@
+description: >-
+  Incident plan now defines external reporting and patch records are provided,
+  but one core-banking patch was late and the portal has dormant admin accounts.
+set:
+  policy.external_incident_reporting_defined: true
+  withheld: []
+  systems[id=core-banking].patches[id=PATCH-CB-0193].installed: 2026-08-04
+  systems[id=customer-portal].identities.dormant_active: 2
+  systems[id=customer-portal].scanning.export_from: null
+  systems[id=customer-portal].scanning.export_to: null

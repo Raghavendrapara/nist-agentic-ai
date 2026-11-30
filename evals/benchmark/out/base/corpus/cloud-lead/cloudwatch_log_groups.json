@@ -1,0 +1,24 @@
+{
+  "logGroups": [
+    {
+      "logGroupName": "/portal/app",
+      "retentionInDays": 400,
+      "storedBytes": 30000000000
+    },
+    {
+      "logGroupName": "/portal/eks-audit",
+      "retentionInDays": 400,
+      "storedBytes": 404000000000
+    },
+    {
+      "logGroupName": "/dp/glue-jobs",
+      "retentionInDays": 90,
+      "storedBytes": 644000000000
+    },
+    {
+      "logGroupName": "/dp/warehouse-audit",
+      "retentionInDays": 90,
+      "storedBytes": 441000000000
+    }
+  ]
+}

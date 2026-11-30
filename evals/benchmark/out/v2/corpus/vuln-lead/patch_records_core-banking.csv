@@ -1,0 +1,4 @@
+patch_id,system,component,advisory,severity,vendor_released,installed,change_ticket
+PATCH-CB-0187,core-banking,Oracle Database 19c,VENDOR-ADV-2026-0414,critical,2026-04-14,2026-04-24,CHG-72295
+PATCH-CB-0193,core-banking,RHEL 9 kernel,VENDOR-ADV-2026-0611,high,2026-06-11,2026-08-04,CHG-90872
+PATCH-CB-0201,core-banking,OpenSSL,VENDOR-ADV-2026-0805,critical,2026-08-05,2026-08-12,CHG-78018

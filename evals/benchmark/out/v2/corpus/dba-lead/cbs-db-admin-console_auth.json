@@ -1,0 +1,26 @@
+{
+  "console": "cbs-db-admin-console",
+  "system": "core-banking",
+  "auth_source": "local",
+  "accounts": [
+    {
+      "username": "dbadmin1",
+      "auth": "password",
+      "last_password_change": "2026-07-31"
+    },
+    {
+      "username": "dbadmin2",
+      "auth": "password",
+      "last_password_change": "2026-08-02"
+    },
+    {
+      "username": "dbadmin3",
+      "auth": "password",
+      "last_password_change": "2026-09-24"
+    }
+  ],
+  "mfa": {
+    "enabled": false,
+    "method": null
+  }
+}

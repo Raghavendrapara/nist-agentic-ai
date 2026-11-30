@@ -1,0 +1,374 @@
+user_id,display_name,account_type,department,system,role,privileged,mfa_enrolled,status,last_login,disabled_on,created
+hivanova,Hana Ivanova,human,Retail Operations,core-banking,user,no,yes,active,2026-09-02,,2026-01-05
+lsilva,Liam Silva,human,Retail Operations,core-banking,user,no,yes,active,2026-09-27,,2024-12-17
+lokafor,Liam Okafor,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-03,,2025-03-14
+plopez,Priya Lopez,human,Retail Operations,core-banking,user,no,yes,active,2026-10-07,,2022-09-04
+mfischer,Maya Fischer,human,Core Banking IT,core-banking,user,no,yes,disabled,2026-02-09,2026-02-10,2025-06-03
+aahmed,Arjun Ahmed,human,Branch Network,core-banking,user,no,yes,active,2026-10-11,,2024-02-21
+asingh-adm,Amara Singh (admin),human,Finance,core-banking,administrator,yes,yes,active,2026-10-10,,2021-11-27
+asilva,Arjun Silva,human,Branch Network,core-banking,user,no,yes,disabled,2026-02-23,2026-02-24,2021-11-15
+esilva,Ethan Silva,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-10,,2021-07-07
+plarsen,Priya Larsen,human,Finance,core-banking,user,no,yes,active,2026-10-05,,2024-02-21
+svc-core-banking-03,Service account 3,service,IT Operations,core-banking,service,no,n/a,active,,,2023-04-03
+hwright,Hugo Wright,human,Branch Network,core-banking,user,no,yes,active,2026-09-11,,2021-03-04
+lmensah,Leah Mensah,human,Finance,core-banking,user,no,yes,active,2026-09-24,,2021-08-19
+svc-core-banking-05,Service account 5,service,IT Operations,core-banking,service,no,n/a,active,,,2022-01-21
+svc-core-banking-11,Service account 11,service,IT Operations,core-banking,service,no,n/a,active,,,2025-06-24
+mreyes,Mira Reyes,human,Branch Network,core-banking,user,no,yes,active,2026-09-02,,2022-12-30
+aahmed2,Ava Ahmed,human,Branch Network,core-banking,user,no,yes,active,2026-09-15,,2023-02-18
+zsilva,Zara Silva,human,Retail Operations,core-banking,user,no,yes,active,2026-09-03,,2022-08-11
+dkowalski,Diego Kowalski,human,Branch Network,core-banking,user,no,yes,active,2026-09-29,,2026-03-21
+llopez,Lucas Lopez,human,Branch Network,core-banking,user,no,yes,active,2026-09-30,,2022-12-21
+llarsen,Lucas Larsen,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-06,,2023-02-05
+mwright-adm,Mateo Wright (admin),human,Core Banking IT,core-banking,administrator,yes,yes,active,2026-10-07,,2022-04-19
+kmoreau2,Kenji Moreau,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-09,,2022-08-15
+lwright,Lena Wright,human,Retail Operations,core-banking,user,no,yes,active,2026-10-03,,2025-03-09
+fsingh,Felix Singh,human,Retail Operations,core-banking,user,no,yes,active,2026-09-30,,2025-12-30
+svc-core-banking-06,Service account 6,service,IT Operations,core-banking,service,no,n/a,active,,,2020-11-03
+ssato2,Sofia Sato,human,Core Banking IT,core-banking,user,no,yes,disabled,2026-05-15,2026-05-16,2026-01-13
+hpatel,Hugo Patel,human,Branch Network,core-banking,user,no,yes,active,2026-09-09,,2024-03-03
+hsingh2,Hugo Singh,human,Finance,core-banking,user,no,yes,active,2026-10-15,,2024-05-28
+lsmith2,Lena Smith,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-28,,2020-12-02
+kmensah,Kenji Mensah,human,Finance,core-banking,user,no,yes,active,2026-10-07,,2020-11-05
+kdubois2,Kenji Dubois,human,Finance,core-banking,user,no,yes,active,2026-10-03,,2024-08-02
+snovak,Sofia Novak,human,Retail Operations,core-banking,user,no,yes,active,2026-09-08,,2022-10-27
+dmensah,Diego Mensah,human,Retail Operations,core-banking,user,no,yes,active,2026-10-07,,2025-02-02
+omehta,Omar Mehta,human,Finance,core-banking,user,no,yes,active,2026-09-08,,2024-10-03
+dclarke,Diego Clarke,human,Retail Operations,core-banking,user,no,yes,active,2026-09-15,,2022-02-15
+sbianchi,Sofia Bianchi,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-04,,2021-11-03
+mahmed,Mateo Ahmed,human,Finance,core-banking,user,no,yes,active,2026-09-05,,2025-10-11
+mokafor,Maya Okafor,human,Finance,core-banking,user,no,yes,active,2026-09-21,,2025-01-09
+enovak,Ethan Novak,human,Retail Operations,core-banking,user,no,yes,active,2026-10-15,,2024-05-12
+ssato,Sofia Sato,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-06,,2023-08-16
+emensah,Ethan Mensah,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-12,,2022-07-17
+kahmed,Kenji Ahmed,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-13,,2023-05-22
+nnguyen,Noah Nguyen,human,Retail Operations,core-banking,user,no,yes,active,2026-09-25,,2024-11-21
+llarsen2,Liam Larsen,human,Core Banking IT,core-banking,user,no,yes,disabled,2026-03-24,2026-03-25,2025-02-07
+lmensah2,Liam Mensah,human,Branch Network,core-banking,user,no,yes,active,2026-08-31,,2024-11-13
+msingh,Maya Singh,human,Retail Operations,core-banking,user,no,yes,active,2026-09-06,,2020-07-07
+zfischer,Zara Fischer,human,Finance,core-banking,user,no,yes,active,2026-09-25,,2024-06-11
+lmoreau,Liam Moreau,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-27,,2021-05-11
+skim,Sofia Kim,human,Retail Operations,core-banking,user,no,yes,active,2026-09-28,,2025-11-23
+pbrown,Priya Brown,human,Retail Operations,core-banking,user,no,yes,active,2026-09-19,,2026-03-02
+okim,Omar Kim,human,Finance,core-banking,user,no,yes,active,2026-08-31,,2022-08-29
+ebianchi,Ethan Bianchi,human,Finance,core-banking,user,no,yes,active,2026-10-15,,2023-03-01
+mgarcia2,Mateo Garcia,human,Finance,core-banking,user,no,yes,active,2026-09-12,,2021-11-22
+ibrown,Isla Brown,human,Retail Operations,core-banking,user,no,yes,disabled,2026-01-10,2026-01-11,2024-06-02
+hsilva,Hana Silva,human,Branch Network,core-banking,user,no,yes,active,2026-08-31,,2024-11-21
+afischer,Aarav Fischer,human,Retail Operations,core-banking,user,no,yes,active,2026-09-28,,2025-01-18
+ylopez2,Yara Lopez,human,Retail Operations,core-banking,user,no,yes,active,2026-09-03,,2026-03-20
+ydubois,Yara Dubois,human,Finance,core-banking,user,no,yes,active,2026-10-13,,2023-06-26
+aivanova,Ava Ivanova,human,Finance,core-banking,user,no,yes,active,2026-09-11,,2023-11-23
+ssmith-adm,Samir Smith (admin),human,Retail Operations,core-banking,administrator,yes,yes,active,2026-10-04,,2024-09-29
+jclarke,Jonas Clarke,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-14,,2024-02-28
+okim2,Omar Kim,human,Branch Network,core-banking,user,no,yes,active,2026-09-18,,2024-02-21
+amensah2,Ava Mensah,human,Retail Operations,core-banking,user,no,yes,active,2026-09-12,,2025-02-24
+cdubois-adm,Chloe Dubois (admin),human,Finance,core-banking,administrator,yes,yes,active,2026-04-03,,2021-03-02
+ajohnson2,Amara Johnson,human,Branch Network,core-banking,user,no,yes,active,2026-09-21,,2020-10-14
+hpatel2,Hugo Patel,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-11,,2023-07-05
+orossi,Omar Rossi,human,Retail Operations,core-banking,user,no,yes,active,2026-10-08,,2020-06-03
+mtanaka-adm,Mateo Tanaka (admin),human,Finance,core-banking,administrator,yes,yes,active,2026-09-27,,2025-10-16
+lpatel2,Lucas Patel,human,Branch Network,core-banking,user,no,yes,active,2026-10-13,,2023-07-25
+fclarke,Felix Clarke,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-08,,2020-11-02
+svc-core-banking-09,Service account 9,service,IT Operations,core-banking,service,no,n/a,active,,,2021-11-24
+svc-core-banking-12,Service account 12,service,IT Operations,core-banking,service,no,n/a,active,,,2025-07-17
+svc-core-banking-02,Service account 2,service,IT Operations,core-banking,service,no,n/a,active,,,2020-09-14
+mkowalski,Maya Kowalski,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-07,,2021-12-26
+yjohnson,Yara Johnson,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-03,,2023-11-19
+ajohnson,Amara Johnson,human,Finance,core-banking,user,no,yes,active,2026-09-04,,2022-08-14
+jpatel-adm,Jonas Patel (admin),human,Branch Network,core-banking,administrator,yes,yes,active,2026-09-25,,2024-06-14
+jmoreau,Jonas Moreau,human,Finance,core-banking,user,no,yes,active,2026-10-14,,2020-04-07
+ekowalski,Ethan Kowalski,human,Branch Network,core-banking,user,no,yes,active,2026-10-01,,2023-03-30
+kmoreau,Kenji Moreau,human,Finance,core-banking,user,no,yes,active,2026-10-05,,2025-07-07
+asingh3,Ava Singh,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-01,,2025-09-10
+lrossi,Lucas Rossi,human,Branch Network,core-banking,user,no,yes,active,2026-09-24,,2022-12-13
+nmensah-adm,Nina Mensah (admin),human,Core Banking IT,core-banking,administrator,yes,yes,active,2026-09-30,,2024-09-18
+asmith2,Amara Smith,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-17,,2025-08-22
+adubois,Amara Dubois,human,Core Banking IT,core-banking,user,no,yes,disabled,2026-03-15,2026-03-16,2023-01-30
+omehta2,Omar Mehta,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-17,,2023-10-29
+ftanaka,Felix Tanaka,human,Branch Network,core-banking,user,no,yes,active,2026-09-20,,2023-06-05
+asmith-adm,Aarav Smith (admin),human,Core Banking IT,core-banking,administrator,yes,yes,active,2026-10-14,,2024-01-09
+lwright2,Leah Wright,human,Retail Operations,core-banking,user,no,yes,active,2026-09-10,,2025-08-01
+zreyes,Zara Reyes,human,Branch Network,core-banking,user,no,yes,active,2026-10-08,,2023-01-01
+lclarke3,Leah Clarke,human,Finance,core-banking,user,no,yes,active,2026-09-18,,2024-08-01
+sfischer,Samir Fischer,human,Branch Network,core-banking,user,no,yes,active,2026-10-07,,2026-03-15
+mjohnson,Mira Johnson,human,Branch Network,core-banking,user,no,yes,active,2026-10-09,,2023-02-16
+dfischer,Diego Fischer,human,Finance,core-banking,user,no,yes,active,2026-10-15,,2020-11-14
+aclarke,Ava Clarke,human,Branch Network,core-banking,user,no,yes,active,2026-09-29,,2024-12-24
+mmoreau,Mateo Moreau,human,Finance,core-banking,user,no,yes,active,2026-09-30,,2022-04-18
+dsmith,Diego Smith,human,Retail Operations,core-banking,user,no,yes,active,2026-09-03,,2023-06-15
+ylopez,Yara Lopez,human,Branch Network,core-banking,user,no,yes,active,2026-09-08,,2025-11-21
+pmoreau,Priya Moreau,human,Finance,core-banking,user,no,yes,active,2026-09-24,,2021-10-08
+svc-core-banking-08,Service account 8,service,IT Operations,core-banking,service,no,n/a,active,,,2021-11-14
+lsingh2,Liam Singh,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-02,,2025-05-26
+hgarcia,Hugo Garcia,human,Retail Operations,core-banking,user,no,yes,disabled,2025-12-22,2025-12-23,2022-11-11
+mivanova,Maya Ivanova,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-06,,2025-03-27
+lpatel-adm,Lucas Patel (admin),human,Branch Network,core-banking,administrator,yes,yes,active,2026-09-26,,2025-01-17
+imoreau,Isla Moreau,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-30,,2021-04-30
+zmehta,Zara Mehta,human,Branch Network,core-banking,user,no,yes,active,2026-09-02,,2022-01-04
+mgarcia,Mira Garcia,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-28,,2021-07-24
+dwright,Diego Wright,human,Retail Operations,core-banking,user,no,yes,active,2026-09-08,,2022-09-15
+asingh2-adm,Arjun Singh (admin),human,Finance,core-banking,administrator,yes,yes,active,2026-09-25,,2020-05-05
+zcosta,Zara Costa,human,Retail Operations,core-banking,user,no,yes,active,2026-09-15,,2023-06-23
+amensah,Ava Mensah,human,Finance,core-banking,user,no,yes,active,2026-09-22,,2020-04-01
+asmith3,Aarav Smith,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-06,,2022-10-17
+lsmith,Liam Smith,human,Retail Operations,core-banking,user,no,yes,active,2026-09-29,,2025-06-22
+shaddad,Sofia Haddad,human,Finance,core-banking,user,no,yes,active,2026-10-01,,2022-08-13
+pnovak,Priya Novak,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-10,,2024-12-15
+hnguyen,Hana Nguyen,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-27,,2024-06-11
+htanaka,Hana Tanaka,human,Finance,core-banking,user,no,yes,active,2026-09-07,,2024-06-28
+mbrown,Mira Brown,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-11,,2024-10-16
+nrossi2,Noah Rossi,human,Finance,core-banking,user,no,yes,active,2026-09-05,,2021-02-04
+nnguyen2,Noah Nguyen,human,Retail Operations,core-banking,user,no,yes,active,2026-09-08,,2023-08-27
+mnguyen-adm,Maya Nguyen (admin),human,Branch Network,core-banking,administrator,yes,yes,active,2026-05-01,,2022-06-08
+ahaddad,Arjun Haddad,human,Finance,core-banking,user,no,yes,active,2026-08-31,,2023-06-03
+mclarke,Mateo Clarke,human,Finance,core-banking,user,no,yes,active,2026-10-01,,2022-11-18
+svc-core-banking-04,Service account 4,service,IT Operations,core-banking,service,no,n/a,active,,,2023-08-05
+fbianchi-adm,Felix Bianchi (admin),human,Core Banking IT,core-banking,administrator,yes,yes,active,2026-09-26,,2021-02-02
+emehta,Elena Mehta,human,Finance,core-banking,user,no,yes,active,2026-09-19,,2020-09-18
+efischer,Elena Fischer,human,Finance,core-banking,user,no,yes,active,2026-09-22,,2023-07-23
+kdubois,Kenji Dubois,human,Finance,core-banking,user,no,yes,active,2026-09-21,,2025-01-09
+eahmed,Ethan Ahmed,human,Retail Operations,core-banking,user,no,yes,active,2026-09-27,,2021-11-17
+eahmed2,Ethan Ahmed,human,Finance,core-banking,user,no,yes,active,2026-09-07,,2022-09-07
+mlopez,Mateo Lopez,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-11,,2023-10-13
+fsilva,Felix Silva,human,Finance,core-banking,user,no,yes,active,2026-09-22,,2024-02-22
+hmehta2,Hana Mehta,human,Branch Network,core-banking,user,no,yes,active,2026-10-12,,2022-11-21
+lgarcia,Lena Garcia,human,Finance,core-banking,user,no,yes,active,2026-10-05,,2021-10-14
+hbrown,Hugo Brown,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-27,,2024-04-09
+lcosta,Lena Costa,human,Branch Network,core-banking,user,no,yes,active,2026-08-31,,2025-07-04
+akim2,Amara Kim,human,Retail Operations,core-banking,user,no,yes,active,2026-09-10,,2020-04-14
+lsingh,Lucas Singh,human,Branch Network,core-banking,user,no,yes,active,2026-09-28,,2021-08-10
+smoreau,Samir Moreau,human,Core Banking IT,core-banking,user,no,yes,disabled,2026-07-05,2026-07-06,2025-02-10
+lbrown,Lucas Brown,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-06,,2025-02-14
+lmehta,Liam Mehta,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-18,,2022-11-08
+isato,Isla Sato,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-13,,2023-07-04
+hhaddad,Hana Haddad,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-04,,2020-06-30
+hsingh,Hana Singh,human,Branch Network,core-banking,user,no,yes,active,2026-08-31,,2025-09-17
+stanaka,Sofia Tanaka,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-12,,2020-12-17
+ykim2,Yara Kim,human,Retail Operations,core-banking,user,no,yes,active,2026-09-28,,2025-01-22
+ykim,Yara Kim,human,Branch Network,core-banking,user,no,yes,active,2026-09-22,,2024-08-02
+smehta,Sofia Mehta,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-06,,2025-06-24
+hkowalski,Hugo Kowalski,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-14,,2021-04-22
+ynovak,Yara Novak,human,Retail Operations,core-banking,user,no,yes,active,2026-09-16,,2021-08-13
+dwright2,Diego Wright,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-26,,2025-05-20
+kfischer,Kenji Fischer,human,Retail Operations,core-banking,user,no,yes,active,2026-09-24,,2020-12-28
+lclarke,Liam Clarke,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-13,,2025-06-02
+nrossi,Nina Rossi,human,Branch Network,core-banking,user,no,yes,active,2026-10-15,,2026-03-02
+ahaddad2,Arjun Haddad,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-03,,2025-01-01
+svc-core-banking-10,Service account 10,service,IT Operations,core-banking,service,no,n/a,active,,,2023-09-27
+fmoreau,Felix Moreau,human,Finance,core-banking,user,no,yes,active,2026-09-26,,2021-04-16
+svc-core-banking-01,Service account 1,service,IT Operations,core-banking,service,no,n/a,active,,,2023-01-06
+lclarke2,Lucas Clarke,human,Retail Operations,core-banking,user,no,yes,active,2026-09-19,,2023-05-21
+srossi,Samir Rossi,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-17,,2020-04-12
+fokafor,Felix Okafor,human,Retail Operations,core-banking,user,no,yes,active,2026-09-04,,2025-09-30
+rclarke,Ravi Clarke,human,Branch Network,core-banking,user,no,yes,active,2026-10-15,,2022-09-03
+obrown,Omar Brown,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-11,,2023-01-10
+lmoreau2,Liam Moreau,human,Branch Network,core-banking,user,no,yes,active,2026-09-29,,2023-11-16
+svc-core-banking-07,Service account 7,service,IT Operations,core-banking,service,no,n/a,active,,,2021-01-28
+yrossi,Yara Rossi,human,Retail Operations,core-banking,user,no,yes,active,2026-10-03,,2021-08-22
+dbrown,Diego Brown,human,Branch Network,core-banking,user,no,yes,active,2026-10-10,,2021-11-03
+zahmed,Zara Ahmed,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-03,,2024-06-02
+aokafor,Arjun Okafor,human,Core Banking IT,core-banking,user,no,yes,active,2026-10-14,,2025-09-06
+afischer2,Amara Fischer,human,Core Banking IT,core-banking,user,no,yes,disabled,2026-04-10,2026-04-11,2026-01-28
+lsmith3,Lucas Smith,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-22,,2020-06-02
+hmehta,Hana Mehta,human,Finance,core-banking,user,no,yes,active,2026-09-16,,2022-06-15
+isilva,Isla Silva,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-13,,2020-09-22
+livanova,Leah Ivanova,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-26,,2025-07-28
+osato,Omar Sato,human,Retail Operations,core-banking,user,no,yes,active,2026-09-06,,2024-02-16
+psingh-adm,Priya Singh (admin),human,Retail Operations,core-banking,administrator,yes,yes,active,2026-05-06,,2022-09-08
+ebrown,Elena Brown,human,Branch Network,core-banking,user,no,yes,active,2026-09-05,,2021-09-16
+zrossi-adm,Zara Rossi (admin),human,Branch Network,core-banking,administrator,yes,yes,active,2026-10-02,,2024-01-27
+ahaddad3,Aarav Haddad,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-02,,2025-12-10
+akim,Aarav Kim,human,Core Banking IT,core-banking,user,no,yes,active,2026-09-22,,2024-01-10
+svc-customer-portal-09,Service account 9,service,IT Operations,customer-portal,service,no,n/a,active,,,2025-11-16
+svc-customer-portal-18,Service account 18,service,IT Operations,customer-portal,service,no,n/a,active,,,2022-08-27
+nnovak,Noah Novak,human,Product,customer-portal,user,no,yes,active,2026-10-09,,2023-03-12
+nbianchi,Noah Bianchi,human,Customer Service,customer-portal,user,no,yes,active,2026-09-14,,2023-06-03
+ddubois,Diego Dubois,human,Customer Service,customer-portal,user,no,yes,active,2026-09-24,,2026-01-04
+aivanova3,Amara Ivanova,human,Customer Service,customer-portal,user,no,yes,active,2026-09-02,,2024-07-25
+asingh4,Arjun Singh,human,Customer Service,customer-portal,user,no,yes,active,2026-09-10,,2022-04-27
+alarsen,Aarav Larsen,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-29,,2020-06-27
+lhaddad,Lucas Haddad,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-21,,2023-07-04
+hnguyen2,Hugo Nguyen,human,Product,customer-portal,user,no,yes,active,2026-10-13,,2025-12-03
+svc-customer-portal-17,Service account 17,service,IT Operations,customer-portal,service,no,n/a,active,,,2024-11-06
+hcosta,Hana Costa,human,Product,customer-portal,user,no,yes,active,2026-10-13,,2025-01-06
+lclarke4,Leah Clarke,human,Product,customer-portal,user,no,yes,active,2026-09-22,,2022-10-20
+arossi,Amara Rossi,human,Product,customer-portal,user,no,yes,active,2026-10-07,,2025-10-08
+spatel,Samir Patel,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-23,,2026-03-23
+svc-customer-portal-11,Service account 11,service,IT Operations,customer-portal,service,no,n/a,active,,,2023-09-15
+fwright-adm,Felix Wright (admin),human,Customer Service,customer-portal,administrator,yes,yes,active,2026-10-09,,2024-08-19
+lsingh3,Liam Singh,human,Customer Service,customer-portal,user,no,yes,active,2026-09-19,,2023-02-26
+svc-customer-portal-16,Service account 16,service,IT Operations,customer-portal,service,no,n/a,active,,,2021-06-09
+aivanova2-adm,Ava Ivanova (admin),human,Customer Service,customer-portal,administrator,yes,yes,active,2026-10-09,,2024-03-17
+agarcia,Arjun Garcia,human,Customer Service,customer-portal,user,no,yes,active,2026-09-06,,2023-04-08
+mhaddad,Mira Haddad,human,Product,customer-portal,user,no,yes,active,2026-10-12,,2022-06-16
+ygarcia,Yara Garcia,human,Customer Service,customer-portal,user,no,yes,active,2026-09-08,,2020-04-18
+lsato,Liam Sato,human,Product,customer-portal,user,no,yes,active,2026-10-06,,2023-05-28
+asmith4,Ava Smith,human,Product,customer-portal,user,no,yes,active,2026-09-02,,2025-01-15
+zdubois-adm,Zara Dubois (admin),human,Product,customer-portal,administrator,yes,yes,active,2026-09-28,,2023-07-19
+aivanova4,Ava Ivanova,human,Customer Service,customer-portal,user,no,yes,active,2026-09-07,,2025-07-20
+nnovak2,Nina Novak,human,Product,customer-portal,user,no,yes,active,2026-10-10,,2021-07-30
+svc-customer-portal-04,Service account 4,service,IT Operations,customer-portal,service,no,n/a,active,,,2025-03-07
+pnguyen,Priya Nguyen,human,Customer Service,customer-portal,user,no,yes,active,2026-09-18,,2025-07-24
+svc-customer-portal-05,Service account 5,service,IT Operations,customer-portal,service,no,n/a,active,,,2025-03-01
+zcosta2-adm,Zara Costa (admin),human,Customer Service,customer-portal,administrator,yes,yes,active,2026-09-25,,2024-09-28
+alopez,Aarav Lopez,human,Customer Service,customer-portal,user,no,yes,active,2026-09-29,,2021-06-06
+hreyes,Hana Reyes,human,Customer Service,customer-portal,user,no,yes,active,2026-09-02,,2026-02-23
+zbianchi,Zara Bianchi,human,Digital Channels,customer-portal,user,no,yes,active,2026-10-08,,2020-11-30
+anovak,Ava Novak,human,Product,customer-portal,user,no,yes,active,2026-09-15,,2022-11-19
+sahmed,Sofia Ahmed,human,Product,customer-portal,user,no,yes,active,2026-09-06,,2022-08-20
+mcosta2,Mateo Costa,human,Customer Service,customer-portal,user,no,yes,active,2026-09-06,,2022-05-15
+enguyen,Elena Nguyen,human,Customer Service,customer-portal,user,no,yes,active,2026-10-13,,2021-04-23
+abrown,Ava Brown,human,Product,customer-portal,user,no,yes,active,2026-10-04,,2021-06-25
+nwright,Noah Wright,human,Digital Channels,customer-portal,user,no,yes,active,2026-10-09,,2020-07-08
+npatel,Noah Patel,human,Product,customer-portal,user,no,yes,active,2026-09-02,,2022-12-16
+svc-customer-portal-07,Service account 7,service,IT Operations,customer-portal,service,no,n/a,active,,,2024-07-18
+pwright,Priya Wright,human,Product,customer-portal,user,no,yes,active,2026-09-17,,2025-03-05
+svc-customer-portal-10,Service account 10,service,IT Operations,customer-portal,service,no,n/a,active,,,2021-08-27
+lgarcia2,Lena Garcia,human,Customer Service,customer-portal,user,no,yes,active,2026-10-07,,2025-08-19
+smehta2,Sofia Mehta,human,Customer Service,customer-portal,user,no,yes,active,2026-10-11,,2022-01-20
+svc-customer-portal-06,Service account 6,service,IT Operations,customer-portal,service,no,n/a,active,,,2023-05-12
+lkowalski-adm,Lena Kowalski (admin),human,Digital Channels,customer-portal,administrator,yes,yes,active,2026-10-13,,2021-12-27
+hfischer,Hugo Fischer,human,Customer Service,customer-portal,user,no,yes,active,2026-09-29,,2023-05-24
+atanaka,Ava Tanaka,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-05,,2023-03-25
+svc-customer-portal-13,Service account 13,service,IT Operations,customer-portal,service,no,n/a,active,,,2023-01-25
+hfischer2,Hugo Fischer,human,Product,customer-portal,user,no,yes,disabled,2026-01-24,2026-01-25,2023-04-14
+mbianchi,Mira Bianchi,human,Customer Service,customer-portal,user,no,yes,active,2026-10-09,,2025-04-04
+hsilva2,Hugo Silva,human,Product,customer-portal,user,no,yes,active,2026-09-13,,2023-10-30
+cnguyen,Chloe Nguyen,human,Customer Service,customer-portal,user,no,yes,disabled,2026-06-21,2026-06-22,2023-11-08
+njohnson,Nina Johnson,human,Product,customer-portal,user,no,yes,active,2026-10-04,,2024-01-01
+dnguyen,Diego Nguyen,human,Digital Channels,customer-portal,user,no,yes,active,2026-10-12,,2021-03-31
+ctanaka,Chloe Tanaka,human,Product,customer-portal,user,no,yes,active,2026-09-20,,2024-02-09
+alarsen2,Arjun Larsen,human,Product,customer-portal,user,no,yes,active,2026-10-08,,2026-03-14
+svc-customer-portal-12,Service account 12,service,IT Operations,customer-portal,service,no,n/a,active,,,2022-08-09
+mclarke2,Mateo Clarke,human,Digital Channels,customer-portal,user,no,yes,active,2026-10-03,,2024-11-03
+ibianchi2,Isla Bianchi,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-14,,2024-03-10
+jcosta-adm,Jonas Costa (admin),human,Digital Channels,customer-portal,administrator,yes,yes,active,2026-10-04,,2020-05-10
+divanova,Diego Ivanova,human,Digital Channels,customer-portal,user,no,yes,active,2026-10-04,,2022-09-08
+svc-customer-portal-01,Service account 1,service,IT Operations,customer-portal,service,no,n/a,active,,,2025-12-01
+kclarke,Kenji Clarke,human,Product,customer-portal,user,no,yes,active,2026-09-11,,2025-03-20
+esilva2-adm,Elena Silva (admin),human,Digital Channels,customer-portal,administrator,yes,yes,active,2026-10-12,,2025-10-26
+lreyes,Leah Reyes,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-16,,2025-05-08
+zjohnson,Zara Johnson,human,Product,customer-portal,user,no,yes,active,2026-10-14,,2022-10-15
+svc-customer-portal-08,Service account 8,service,IT Operations,customer-portal,service,no,n/a,active,,,2020-12-03
+ibianchi-adm,Isla Bianchi (admin),human,Digital Channels,customer-portal,administrator,yes,yes,active,2026-10-13,,2020-05-02
+cnovak,Chloe Novak,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-07,,2023-08-11
+mgarcia3,Mira Garcia,human,Customer Service,customer-portal,user,no,yes,active,2026-09-05,,2022-11-09
+mmehta,Maya Mehta,human,Product,customer-portal,user,no,yes,active,2026-09-21,,2024-03-31
+zmensah,Zara Mensah,human,Customer Service,customer-portal,user,no,yes,disabled,2026-05-16,2026-05-17,2024-05-17
+ktanaka,Kenji Tanaka,human,Product,customer-portal,user,no,yes,active,2026-09-13,,2025-06-03
+spatel2,Sofia Patel,human,Customer Service,customer-portal,user,no,yes,active,2026-09-16,,2023-04-27
+stanaka3,Sofia Tanaka,human,Customer Service,customer-portal,user,no,yes,disabled,2025-12-13,2025-12-14,2024-10-31
+lmensah3,Liam Mensah,human,Customer Service,customer-portal,user,no,yes,active,2026-10-03,,2025-11-04
+sbianchi2,Samir Bianchi,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-04,,2023-02-22
+rdubois,Ravi Dubois,human,Customer Service,customer-portal,user,no,yes,active,2026-09-14,,2025-12-11
+npatel2,Nina Patel,human,Customer Service,customer-portal,user,no,yes,active,2026-09-11,,2024-05-28
+mcosta3,Mira Costa,human,Customer Service,customer-portal,user,no,yes,active,2026-10-12,,2024-09-05
+mpatel,Maya Patel,human,Customer Service,customer-portal,user,no,yes,active,2026-09-22,,2023-10-08
+amoreau,Amara Moreau,human,Customer Service,customer-portal,user,no,yes,active,2026-09-07,,2022-09-16
+lsilva2,Lucas Silva,human,Product,customer-portal,user,no,yes,active,2026-08-31,,2023-05-21
+jnovak,Jonas Novak,human,Customer Service,customer-portal,user,no,yes,active,2026-09-20,,2023-03-02
+svc-customer-portal-14,Service account 14,service,IT Operations,customer-portal,service,no,n/a,active,,,2024-04-18
+ikowalski,Isla Kowalski,human,Product,customer-portal,user,no,yes,active,2026-10-07,,2022-05-15
+epatel,Elena Patel,human,Product,customer-portal,user,no,yes,active,2026-10-03,,2020-04-02
+zsilva2,Zara Silva,human,Product,customer-portal,user,no,yes,active,2026-09-21,,2021-05-24
+mkowalski2,Maya Kowalski,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-06,,2024-02-27
+mcosta-adm,Mira Costa (admin),human,Customer Service,customer-portal,administrator,yes,yes,active,2026-10-11,,2023-05-07
+svc-customer-portal-03,Service account 3,service,IT Operations,customer-portal,service,no,n/a,active,,,2020-12-27
+stanaka2,Samir Tanaka,human,Digital Channels,customer-portal,user,no,yes,active,2026-10-01,,2025-12-01
+oreyes,Omar Reyes,human,Digital Channels,customer-portal,user,no,yes,active,2026-10-13,,2021-08-20
+aahmed3,Amara Ahmed,human,Product,customer-portal,user,no,yes,active,2026-09-14,,2023-09-16
+svc-customer-portal-15,Service account 15,service,IT Operations,customer-portal,service,no,n/a,active,,,2025-11-04
+isato2,Isla Sato,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-09,,2024-10-19
+rmoreau,Ravi Moreau,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-18,,2023-10-23
+zcosta3,Zara Costa,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-24,,2021-04-04
+svc-customer-portal-02,Service account 2,service,IT Operations,customer-portal,service,no,n/a,active,,,2020-12-04
+jjohnson,Jonas Johnson,human,Customer Service,customer-portal,user,no,yes,active,2026-09-01,,2024-02-25
+lhaddad2,Liam Haddad,human,Customer Service,customer-portal,user,no,yes,active,2026-09-10,,2024-02-28
+mfischer2,Maya Fischer,human,Digital Channels,customer-portal,user,no,yes,active,2026-08-31,,2025-07-07
+amehta,Aarav Mehta,human,Digital Channels,customer-portal,user,no,yes,active,2026-09-20,,2025-02-16
+hcosta3,Hana Costa,human,Data Engineering,data-platform,user,no,yes,active,2026-10-06,,2024-10-03
+krossi,Kenji Rossi,human,Risk,data-platform,user,no,yes,active,2026-09-26,,2023-02-24
+ydubois2,Yara Dubois,human,Risk,data-platform,user,no,yes,active,2026-08-31,,2022-12-05
+svc-data-platform-21,Service account 21,service,IT Operations,data-platform,service,no,n/a,active,,,2024-01-17
+svc-data-platform-08,Service account 8,service,IT Operations,data-platform,service,no,n/a,active,,,2025-08-29
+stanaka4,Sofia Tanaka,human,Risk,data-platform,user,no,yes,active,2026-09-03,,2024-11-14
+mbrown2,Mira Brown,human,Analytics,data-platform,user,no,yes,active,2026-09-01,,2022-07-01
+lgarcia3,Lena Garcia,human,Analytics,data-platform,user,no,yes,active,2026-09-22,,2021-09-28
+svc-data-platform-03,Service account 3,service,IT Operations,data-platform,service,no,n/a,active,,,2023-05-06
+rgarcia,Ravi Garcia,human,Analytics,data-platform,user,no,yes,active,2026-09-13,,2021-10-02
+znovak,Zara Novak,human,Risk,data-platform,user,no,yes,active,2026-10-06,,2024-11-17
+smoreau2,Samir Moreau,human,Analytics,data-platform,user,no,yes,active,2026-09-23,,2025-02-25
+dkim,Diego Kim,human,Risk,data-platform,user,no,yes,active,2026-10-05,,2021-02-01
+svc-data-platform-04,Service account 4,service,IT Operations,data-platform,service,no,n/a,active,,,2024-04-26
+nnguyen3,Noah Nguyen,human,Analytics,data-platform,user,no,yes,active,2026-09-25,,2024-11-02
+nlarsen,Nina Larsen,human,Risk,data-platform,user,no,yes,active,2026-09-30,,2022-12-13
+ptanaka,Priya Tanaka,human,Risk,data-platform,user,no,yes,active,2026-09-05,,2024-06-19
+lclarke5,Liam Clarke,human,Analytics,data-platform,user,no,yes,active,2026-10-10,,2021-07-14
+svc-data-platform-10,Service account 10,service,IT Operations,data-platform,service,no,n/a,active,,,2024-12-28
+plarsen2-adm,Priya Larsen (admin),human,Analytics,data-platform,administrator,yes,yes,active,2026-10-02,,2020-07-21
+svc-data-platform-18,Service account 18,service,IT Operations,data-platform,service,no,n/a,active,,,2020-10-08
+hsilva3,Hugo Silva,human,Analytics,data-platform,user,no,yes,active,2026-09-04,,2024-11-18
+mhaddad2,Maya Haddad,human,Data Engineering,data-platform,user,no,yes,active,2026-09-13,,2025-05-02
+ntanaka2,Noah Tanaka,human,Analytics,data-platform,user,no,yes,active,2026-10-01,,2023-08-26
+svc-data-platform-01,Service account 1,service,IT Operations,data-platform,service,no,n/a,active,,,2022-04-06
+hcosta2,Hana Costa,human,Risk,data-platform,user,no,yes,active,2026-08-31,,2024-08-25
+hfischer4,Hana Fischer,human,Risk,data-platform,user,no,yes,active,2026-09-02,,2023-06-05
+aahmed4,Aarav Ahmed,human,Risk,data-platform,user,no,yes,active,2026-09-20,,2023-10-26
+ctanaka2,Chloe Tanaka,human,Analytics,data-platform,user,no,yes,active,2026-10-07,,2026-01-16
+svc-data-platform-14,Service account 14,service,IT Operations,data-platform,service,no,n/a,active,,,2024-09-08
+zjohnson2,Zara Johnson,human,Analytics,data-platform,user,no,yes,active,2026-09-28,,2021-07-22
+emensah2,Elena Mensah,human,Risk,data-platform,user,no,yes,active,2026-09-17,,2026-01-31
+nkim,Noah Kim,human,Data Engineering,data-platform,user,no,yes,active,2026-10-01,,2023-10-21
+mjohnson2,Mateo Johnson,human,Risk,data-platform,user,no,yes,active,2026-09-08,,2024-07-30
+hwright2,Hana Wright,human,Risk,data-platform,user,no,yes,active,2026-09-23,,2023-02-11
+rmensah,Ravi Mensah,human,Data Engineering,data-platform,user,no,yes,active,2026-09-04,,2025-09-02
+svc-data-platform-12,Service account 12,service,IT Operations,data-platform,service,no,n/a,active,,,2025-03-18
+hreyes2-adm,Hugo Reyes (admin),human,Data Engineering,data-platform,administrator,yes,yes,active,2026-09-30,,2025-02-08
+svc-data-platform-15,Service account 15,service,IT Operations,data-platform,service,no,n/a,active,,,2023-09-24
+svc-data-platform-19,Service account 19,service,IT Operations,data-platform,service,no,n/a,active,,,2021-11-30
+svc-data-platform-09,Service account 9,service,IT Operations,data-platform,service,no,n/a,active,,,2025-02-23
+zlarsen,Zara Larsen,human,Data Engineering,data-platform,user,no,yes,active,2026-10-14,,2022-06-23
+kwright-adm,Kenji Wright (admin),human,Analytics,data-platform,administrator,yes,yes,active,2026-10-07,,2024-11-21
+dsato,Diego Sato,human,Analytics,data-platform,user,no,yes,active,2026-09-15,,2022-08-07
+mnovak,Mateo Novak,human,Analytics,data-platform,user,no,yes,active,2026-09-29,,2023-06-12
+lreyes2,Liam Reyes,human,Data Engineering,data-platform,user,no,yes,active,2026-10-14,,2025-05-01
+lbrown2,Liam Brown,human,Risk,data-platform,user,no,yes,active,2026-09-27,,2025-12-26
+lnguyen,Lena Nguyen,human,Analytics,data-platform,user,no,yes,active,2026-09-10,,2022-02-13
+slopez,Samir Lopez,human,Data Engineering,data-platform,user,no,yes,active,2026-10-03,,2022-07-19
+ejohnson,Elena Johnson,human,Data Engineering,data-platform,user,no,yes,active,2026-09-01,,2020-09-21
+iivanova,Isla Ivanova,human,Data Engineering,data-platform,user,no,yes,active,2026-09-25,,2023-10-10
+svc-data-platform-17,Service account 17,service,IT Operations,data-platform,service,no,n/a,active,,,2023-01-23
+ecosta,Ethan Costa,human,Risk,data-platform,user,no,yes,disabled,2026-01-29,2026-01-30,2026-01-27
+mdubois,Maya Dubois,human,Analytics,data-platform,user,no,yes,active,2026-09-02,,2020-09-13
+svc-data-platform-22,Service account 22,service,IT Operations,data-platform,service,no,n/a,active,,,2022-05-02
+asilva2,Ava Silva,human,Analytics,data-platform,user,no,yes,active,2026-09-26,,2024-05-16
+svc-data-platform-02,Service account 2,service,IT Operations,data-platform,service,no,n/a,active,,,2025-08-20
+mkowalski3,Maya Kowalski,human,Data Engineering,data-platform,user,no,yes,active,2026-10-09,,2020-07-21
+jlopez,Jonas Lopez,human,Risk,data-platform,user,no,yes,active,2026-09-17,,2025-03-25
+svc-data-platform-06,Service account 6,service,IT Operations,data-platform,service,no,n/a,active,,,2023-05-05
+lsingh4,Leah Singh,human,Risk,data-platform,user,no,yes,active,2026-09-27,,2024-03-23
+ssingh,Sofia Singh,human,Analytics,data-platform,user,no,yes,active,2026-10-06,,2021-03-20
+svc-data-platform-16,Service account 16,service,IT Operations,data-platform,service,no,n/a,active,,,2022-02-14
+jsato-adm,Jonas Sato (admin),human,Risk,data-platform,administrator,yes,yes,active,2026-10-09,,2021-09-05
+asingh5-adm,Ava Singh (admin),human,Analytics,data-platform,administrator,yes,yes,active,2026-10-08,,2023-01-25
+svc-data-platform-05,Service account 5,service,IT Operations,data-platform,service,no,n/a,active,,,2024-04-16
+ereyes,Ethan Reyes,human,Analytics,data-platform,user,no,yes,active,2026-09-24,,2020-04-23
+ykim3,Yara Kim,human,Data Engineering,data-platform,user,no,yes,active,2026-10-09,,2022-04-19
+ntanaka-adm,Nina Tanaka (admin),human,Analytics,data-platform,administrator,yes,yes,active,2026-10-07,,2022-02-27
+emehta2,Elena Mehta,human,Data Engineering,data-platform,user,no,yes,disabled,2026-06-27,2026-06-28,2022-08-24
+svc-data-platform-11,Service account 11,service,IT Operations,data-platform,service,no,n/a,active,,,2021-03-04
+skowalski,Sofia Kowalski,human,Data Engineering,data-platform,user,no,yes,active,2026-10-08,,2023-07-17
+preyes,Priya Reyes,human,Data Engineering,data-platform,user,no,yes,active,2026-10-06,,2021-03-14
+csmith,Chloe Smith,human,Data Engineering,data-platform,user,no,yes,active,2026-10-04,,2021-05-20
+swright,Sofia Wright,human,Data Engineering,data-platform,user,no,yes,active,2026-09-04,,2022-11-03
+kcosta,Kenji Costa,human,Analytics,data-platform,user,no,yes,disabled,2025-12-25,2025-12-26,2022-02-07
+hfischer3,Hugo Fischer,human,Analytics,data-platform,user,no,yes,active,2026-09-12,,2023-11-17
+zmoreau,Zara Moreau,human,Data Engineering,data-platform,user,no,yes,active,2026-09-05,,2024-10-14
+hkowalski2,Hugo Kowalski,human,Analytics,data-platform,user,no,yes,active,2026-10-15,,2022-05-01
+svc-data-platform-13,Service account 13,service,IT Operations,data-platform,service,no,n/a,active,,,2024-05-26
+mokafor2,Mateo Okafor,human,Analytics,data-platform,user,no,yes,active,2026-09-07,,2022-05-22
+dmehta,Diego Mehta,human,Risk,data-platform,user,no,yes,active,2026-10-15,,2022-02-21
+zwright,Zara Wright,human,Analytics,data-platform,user,no,yes,active,2026-10-13,,2021-09-13
+svc-data-platform-07,Service account 7,service,IT Operations,data-platform,service,no,n/a,active,,,2020-11-24
+svc-data-platform-20,Service account 20,service,IT Operations,data-platform,service,no,n/a,active,,,2024-04-13

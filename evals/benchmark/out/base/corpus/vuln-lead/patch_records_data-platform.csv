@@ -1,0 +1,2 @@
+patch_id,system,component,advisory,severity,vendor_released,installed,change_ticket
+PATCH-DP-0118,data-platform,Apache Spark runtime,VENDOR-ADV-2026-0520,high,2026-05-20,2026-06-05,CHG-91149

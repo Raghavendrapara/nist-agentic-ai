@@ -1,0 +1,10 @@
+{
+  "Clusters": [
+    {
+      "ClusterIdentifier": "dp-warehouse",
+      "System": "data-platform",
+      "Encrypted": true,
+      "KmsKeyId": "alias/dp-warehouse"
+    }
+  ]
+}

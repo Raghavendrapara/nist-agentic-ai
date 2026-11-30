@@ -1,0 +1,4 @@
+incident_id,detected,severity,category,reported_to_ir_within_hours,external_notification,status
+INC-2026-0042,2026-05-12,high,phishing-credential-compromise,0.5,,closed
+INC-2026-0057,2026-07-03,medium,malware-endpoint,0.8,,closed
+INC-2026-0063,2026-08-21,low,lost-device,0.3,,closed

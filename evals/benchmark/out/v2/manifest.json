@@ -1,0 +1,119 @@
+{
+  "variant": "v2",
+  "description": "Incident plan now defines external reporting and patch records are provided, but one core-banking patch was late and the portal has dormant admin accounts.",
+  "firm": "Meridian Financial Group",
+  "assessment": {
+    "period_start": "2026-04-01",
+    "period_end": "2026-09-30",
+    "as_of": "2026-10-15"
+  },
+  "nist": {
+    "catalog_version": "5.2.0",
+    "catalog_sha256": "64ca6b4161de51ab6af098a7d101d326f14c95e1abf721396cd8a049e8115eeb"
+  },
+  "artifacts": [
+    {
+      "path": "iam-lead/identity_export.csv",
+      "owner": "IAM Lead",
+      "sha256": "0a1a095c03d05047f18f1f31e862fa9b9d486a90506b035879d4a484fbffaa49"
+    },
+    {
+      "path": "iam-lead/pam_managed_interfaces.json",
+      "owner": "IAM Lead",
+      "sha256": "51c6c3b73b1fb6bf9c97d4fdd248e339f7a89af2d15f868168fd9a50e62dd01d"
+    },
+    {
+      "path": "dba-lead/cbs-db-admin-console_auth.json",
+      "owner": "Database Administration Lead",
+      "sha256": "a431021757c9306f07e858622b6850451fe597051393affb8d391db729f9defa"
+    },
+    {
+      "path": "cloud-lead/s3_bucket_encryption.json",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "3b5f9d2a74c055439e93f09008b77563486551949b02b8779b46a3f386bc141c"
+    },
+    {
+      "path": "cloud-lead/rds_instances.json",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "5b14bbcd99e47ee03f5f061734ae2b8c2dc7ebc9ea54c821450cd3262047e7a5"
+    },
+    {
+      "path": "cloud-lead/redshift_clusters.json",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "e23611046f7d227f11884501db2266cc60e3dcbf7168cfd407030c0f0a464ed7"
+    },
+    {
+      "path": "dba-lead/oracle_tde_status.json",
+      "owner": "Database Administration Lead",
+      "sha256": "8f797e70698d649e9522012ce997eaa50c5300835e0168968511be88cef2ebe0"
+    },
+    {
+      "path": "dba-lead/backup_jobs.json",
+      "owner": "Database Administration Lead",
+      "sha256": "6fb181e4966a2b0ff827c5c4d9b0b3f804c37d35bdb1dc7412e211cc783e5416"
+    },
+    {
+      "path": "cloud-lead/load_balancer_listeners.json",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "c9a6db3799aa42f471803814bab1fbb1668a0e6241ce6ac5b3a85477478f0d4f"
+    },
+    {
+      "path": "cloud-lead/f5_client_ssl_profiles.txt",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "8e59eb7276a1692df9e321ed28c890e1f07f7e6d5dbfe5f768edd3b35be64af5"
+    },
+    {
+      "path": "cloud-lead/cloudwatch_log_groups.json",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "e116dd59643bb6fbaa24969b15d006ad7e8091066f25718628f31cae761abb0f"
+    },
+    {
+      "path": "soc-manager/siem_data_sources.json",
+      "owner": "SOC Manager",
+      "sha256": "69c8569bc7828b897de3ad54e248ee68019647d70ebfea1a7957fea283c7efef"
+    },
+    {
+      "path": "vuln-lead/scan_history_core-banking.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "35450030647aa12bd4fec2add147aaf39865678d6f8a15cf3472295b435129e0"
+    },
+    {
+      "path": "vuln-lead/patch_records_core-banking.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "a11d869d27328c4425963658bcf2fc213bd83a4f9e26bf2b7f87eed23cbdba43"
+    },
+    {
+      "path": "vuln-lead/scan_history_customer-portal.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "a9319f15c0de325ba8e2489c05fdd9cac1bfac40f0b0e81516c380f37a315807"
+    },
+    {
+      "path": "vuln-lead/patch_records_customer-portal.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "ad3e56890b9485b039fdd400f19f22d6573ed64f3b374cd5ead42a7926f4f610"
+    },
+    {
+      "path": "vuln-lead/scan_history_data-platform.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "e2863a443c6d9e3f6c88a7e2d133ce6d423e42183b863d6b401be9028b465417"
+    },
+    {
+      "path": "vuln-lead/patch_records_data-platform.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "06a3b29160db5f3fcc678ae985cd9b45bd4e2d77d286dc3efe3d094b98da4c2a"
+    },
+    {
+      "path": "ir-manager/incident_register.csv",
+      "owner": "Incident Response Manager",
+      "sha256": "1109092e233cee18a11a6c55fa807986f8bcaa7293c759b9e5b45ee8b9f3821a"
+    }
+  ],
+  "requested_not_provided": [],
+  "pending_policy_documents": [
+    "IRP-01 Incident Response Plan",
+    "ISP-04 Access Control Standard",
+    "ISP-06 Cryptography and Key Management Standard",
+    "ISP-07 Logging and Monitoring Standard",
+    "ISP-09 Vulnerability and Patch Management Standard"
+  ]
+}

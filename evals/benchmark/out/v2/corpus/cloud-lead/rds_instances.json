@@ -1,0 +1,18 @@
+{
+  "DBInstances": [
+    {
+      "DBInstanceIdentifier": "portal-prod-rds",
+      "Engine": "postgres",
+      "System": "customer-portal",
+      "StorageEncrypted": true,
+      "KmsKeyId": "alias/portal-rds"
+    },
+    {
+      "DBInstanceIdentifier": "dp-reporting-db",
+      "Engine": "postgres",
+      "System": "data-platform",
+      "StorageEncrypted": true,
+      "KmsKeyId": "alias/dp-reporting"
+    }
+  ]
+}

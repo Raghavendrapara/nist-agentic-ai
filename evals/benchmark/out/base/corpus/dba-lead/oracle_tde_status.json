@@ -1,0 +1,34 @@
+{
+  "databases": [
+    {
+      "database": "cbs-prod-db",
+      "system": "core-banking",
+      "wallet": {
+        "type": "HSM",
+        "status": "OPEN"
+      },
+      "tablespaces": [
+        {
+          "name": "SYSTEM",
+          "encrypted": "YES",
+          "algorithm": "AES256"
+        },
+        {
+          "name": "USERS",
+          "encrypted": "YES",
+          "algorithm": "AES256"
+        },
+        {
+          "name": "CBS_DATA",
+          "encrypted": "YES",
+          "algorithm": "AES256"
+        },
+        {
+          "name": "CBS_INDEX",
+          "encrypted": "YES",
+          "algorithm": "AES256"
+        }
+      ]
+    }
+  ]
+}

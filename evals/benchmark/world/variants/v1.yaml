@@ -1,0 +1,9 @@
+description: >-
+  DB console moved under PAM with MFA; data-platform logs onboarded to the SIEM;
+  but the reporting database was rebuilt from an unencrypted legacy snapshot.
+set:
+  systems[id=core-banking].admin_interfaces[name=cbs-db-admin-console].managed_by: pam
+  systems[id=core-banking].admin_interfaces[name=cbs-db-admin-console].mfa_enforced: true
+  systems[id=data-platform].log_sources[name=/dp/glue-jobs].siem_forwarded: true
+  systems[id=data-platform].log_sources[name=/dp/warehouse-audit].siem_forwarded: true
+  systems[id=data-platform].data_stores[name=dp-reporting-db].encrypted: false

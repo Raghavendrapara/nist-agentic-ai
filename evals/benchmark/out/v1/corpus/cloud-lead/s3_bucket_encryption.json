@@ -1,0 +1,52 @@
+{
+  "Buckets": [
+    {
+      "Name": "meridian-portal-documents",
+      "System": "customer-portal",
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "aws:kms",
+              "KMSMasterKeyID": "alias/portal-docs"
+            },
+            "BucketKeyEnabled": true
+          }
+        ]
+      },
+      "Tags": []
+    },
+    {
+      "Name": "meridian-dp-raw",
+      "System": "data-platform",
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "aws:kms",
+              "KMSMasterKeyID": "alias/dp-lake"
+            },
+            "BucketKeyEnabled": true
+          }
+        ]
+      },
+      "Tags": []
+    },
+    {
+      "Name": "meridian-dp-curated",
+      "System": "data-platform",
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "aws:kms",
+              "KMSMasterKeyID": "alias/dp-lake"
+            },
+            "BucketKeyEnabled": true
+          }
+        ]
+      },
+      "Tags": []
+    }
+  ]
+}

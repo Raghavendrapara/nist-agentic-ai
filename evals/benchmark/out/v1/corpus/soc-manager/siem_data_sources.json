@@ -1,0 +1,44 @@
+{
+  "siem": {
+    "retention_days": 400,
+    "index_tier": "hot 30d / warm"
+  },
+  "data_sources": [
+    {
+      "source": "cbs-app-audit",
+      "system": "core-banking",
+      "transport": "syslog",
+      "status": "active"
+    },
+    {
+      "source": "cbs-db-audit",
+      "system": "core-banking",
+      "transport": "syslog",
+      "status": "active"
+    },
+    {
+      "source": "/portal/app",
+      "system": "customer-portal",
+      "transport": "cloudwatch",
+      "status": "active"
+    },
+    {
+      "source": "/portal/eks-audit",
+      "system": "customer-portal",
+      "transport": "cloudwatch",
+      "status": "active"
+    },
+    {
+      "source": "/dp/glue-jobs",
+      "system": "data-platform",
+      "transport": "cloudwatch",
+      "status": "active"
+    },
+    {
+      "source": "/dp/warehouse-audit",
+      "system": "data-platform",
+      "transport": "cloudwatch",
+      "status": "active"
+    }
+  ]
+}

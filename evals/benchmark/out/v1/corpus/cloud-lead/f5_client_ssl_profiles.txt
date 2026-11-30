@@ -1,0 +1,10 @@
+ltm virtual cbs-teller-gateway {
+    profiles { tls12-strict { context clientside } }
+}
+ltm virtual cbs-partner-api {
+    profiles { tls12-strict { context clientside } }
+}
+ltm profile client-ssl tls12-strict {
+    ciphers ECDHE+AESGCM
+    options { no-tlsv1 no-tlsv1.1 no-ssl }
+}

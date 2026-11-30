@@ -1,0 +1,11 @@
+scan_id,system,scanner,started,completed,targets,critical,high,medium
+SCAN-DA-0001,data-platform,authenticated-network-scan,2026-01-15,2026-01-15,117,0,16,18
+SCAN-DA-0002,data-platform,authenticated-network-scan,2026-02-14,2026-02-14,56,0,12,56
+SCAN-DA-0003,data-platform,authenticated-network-scan,2026-03-16,2026-03-16,109,3,18,57
+SCAN-DA-0004,data-platform,authenticated-network-scan,2026-04-15,2026-04-15,130,1,12,36
+SCAN-DA-0005,data-platform,authenticated-network-scan,2026-05-15,2026-05-15,190,1,9,16
+SCAN-DA-0006,data-platform,authenticated-network-scan,2026-06-14,2026-06-14,202,0,10,51
+SCAN-DA-0007,data-platform,authenticated-network-scan,2026-07-14,2026-07-14,203,3,13,58
+SCAN-DA-0008,data-platform,authenticated-network-scan,2026-08-13,2026-08-13,89,3,17,19
+SCAN-DA-0009,data-platform,authenticated-network-scan,2026-09-12,2026-09-12,76,1,3,19
+SCAN-DA-0010,data-platform,authenticated-network-scan,2026-10-12,2026-10-12,137,0,17,17

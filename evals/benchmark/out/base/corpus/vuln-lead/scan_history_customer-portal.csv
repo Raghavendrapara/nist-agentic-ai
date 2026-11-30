@@ -1,0 +1,7 @@
+scan_id,system,scanner,started,completed,targets,critical,high,medium
+SCAN-CU-P001,customer-portal,authenticated-network-scan,2025-10-14,2025-10-14,145,0,12,21
+SCAN-CU-P002,customer-portal,authenticated-network-scan,2025-11-13,2025-11-13,108,0,4,17
+SCAN-CU-P003,customer-portal,authenticated-network-scan,2025-12-13,2025-12-13,66,3,2,56
+SCAN-CU-0001,customer-portal,authenticated-network-scan,2026-01-12,2026-01-12,83,3,11,55
+SCAN-CU-0002,customer-portal,authenticated-network-scan,2026-02-11,2026-02-11,64,1,5,41
+SCAN-CU-0003,customer-portal,authenticated-network-scan,2026-03-13,2026-03-13,44,0,2,12

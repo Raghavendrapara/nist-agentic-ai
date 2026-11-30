@@ -1,0 +1,16 @@
+# Demo profile: small and cheap to run end to end (~26 Assessment Items).
+# Scaling up = adding objectives here (plus world facts, generators and oracle rules for them);
+# the engine itself does not change.
+name: demo
+system_objectives:
+  - ia-2_obj-1        # users uniquely identified and authenticated
+  - ia-2.1_obj        # MFA for privileged accounts
+  - ac-2.3_obj.d      # inactive accounts disabled
+  - sc-28.1_obj-1     # crypto protection of data at rest (disclosure)
+  - sc-8_obj          # protection of data in transit
+  - au-11_obj         # audit record retention
+  - ra-5_obj.a-2      # vulnerability scanning frequency
+  - si-2_obj.c-1      # security updates installed within SLA
+org_objectives:
+  - ir-6_obj.a        # internal incident reporting
+  - ir-6_obj.b        # external incident reporting

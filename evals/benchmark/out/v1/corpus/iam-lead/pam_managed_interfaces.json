@@ -1,0 +1,59 @@
+{
+  "export": {
+    "tool": "pam-vault",
+    "generated": "2026-10-15",
+    "scope": "Interfaces brokered through the privileged access management vault"
+  },
+  "interfaces": [
+    {
+      "system": "core-banking",
+      "interface": "cbs-app-admin-console",
+      "session_brokered": true,
+      "auth_policy": {
+        "primary": "directory-password",
+        "second_factor": "push-otp",
+        "enforced": true
+      }
+    },
+    {
+      "system": "core-banking",
+      "interface": "cbs-db-admin-console",
+      "session_brokered": true,
+      "auth_policy": {
+        "primary": "directory-password",
+        "second_factor": "push-otp",
+        "enforced": true
+      }
+    },
+    {
+      "system": "customer-portal",
+      "interface": "portal-eks-cluster-admin",
+      "session_brokered": true,
+      "auth_policy": {
+        "primary": "directory-password",
+        "second_factor": "push-otp",
+        "enforced": true
+      }
+    },
+    {
+      "system": "customer-portal",
+      "interface": "portal-aws-console-admin",
+      "session_brokered": true,
+      "auth_policy": {
+        "primary": "directory-password",
+        "second_factor": "push-otp",
+        "enforced": true
+      }
+    },
+    {
+      "system": "data-platform",
+      "interface": "dp-aws-console-admin",
+      "session_brokered": true,
+      "auth_policy": {
+        "primary": "directory-password",
+        "second_factor": "push-otp",
+        "enforced": true
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 # 04 — Benchmark Corpus: the Synthetic Firm
 
-> **Status: DRAFT.** Open questions in §10.
+> **Status: FINAL (v1.0).** Implemented in [`evals/benchmark/`](../evals/benchmark/) for structured evidence;
+> adapting the policy documents (§5.1) is the remaining step.
 > Implements requirement R3 (continuous evaluation) from the [problem statement](02-problem-statement.md)
 > and the evaluation layer in the [architecture](03-architecture.md#8-evaluation-layer-r3).
 
@@ -39,12 +40,16 @@ hybrid on-premises + AWS.
 
 | System | Description | Criticality → baseline |
 |---|---|---|
-| `core-banking` | On-prem core banking app + Oracle database, DB admin console, nightly backups to object storage | High |
+| `core-banking` | On-prem core banking app + Oracle database, DB admin console, nightly backups to an on-prem object store | High |
 | `customer-portal` | Web + mobile banking on AWS (EKS, RDS, ALB), customer PII | High |
 | `data-platform` | AWS S3 data lake + analytics warehouse; copies of customer and transaction data | Moderate |
 
-Applicable controls are selected from the SP 800-53B baselines **at build time from OSCAL**, then
-filtered to the six v1 families: `AC`, `IA`, `AU`, `SC`, `RA`/`SI`, `IR`.
+Applicable controls come from a **profile** ([`profiles/demo.yaml`](../evals/benchmark/profiles/demo.yaml)).
+The build checks every control against the SP 800-53B baseline for each system's criticality, loaded from OSCAL.
+
+**Realism check:** AWS has encrypted new S3 buckets by default since 2023, so an "unencrypted S3 bucket"
+gap would be implausible. Gaps are placed where they really occur: an on-prem backup target without encryption,
+or a legacy RDS instance restored from an unencrypted snapshot.
 
 ## 4. Control owners (and simulated personas)
 
@@ -159,16 +164,32 @@ world_toggles: [db_console.mfa=false]
    - no label leakage in names or fields;
    - the case mix matches the targets.
 
-## 9. Size (v1)
+## 9. Size: demo profile (implemented)
 
-~3 systems × ~25 controls ≈ **150–250 Assessment Items** (determination-statement level).
-That's large enough for meaningful per-family metrics and small enough to label-check by hand.
+The demo profile keeps a full end-to-end run cheap: **26 Assessment Items** (8 objectives × 3 systems + 2 org-wide).
 
-## 10. Decisions & open questions
+| Variant | Satisfied | Other than satisfied | Insufficient evidence | What changes |
+|---|---|---|---|---|
+| `base` | 18 | 6 | 2 | — |
+| `v1` | 19 | 5 | 2 | DB console under PAM + MFA; data-platform logs into SIEM; reporting DB rebuilt unencrypted |
+| `v2` | 19 | 7 | 0 | External incident reporting defined; patch records provided (one late patch); stale scan export replaced; dormant portal admins |
+
+**Scaling** means adding objectives to a profile plus the world facts, generators and oracle rules they need.
+The engine and the eval harness don't change.
+
+### How to run
+
+```bash
+pip install -e ".[dev]"
+python -m evals.benchmark.build      # renders corpus + ground truth for base, v1, v2 and validates them
+pytest                               # determinism, answer key, variant deltas, citation integrity, no leakage
+```
+
+## 10. Decisions
 
 | # | Question | Leaning |
 |---|---|---|
 | C1 | Prose format | ✅ **Decided: Markdown** for v1; PDF/DOCX renderings possible in v2 |
 | C4 | Policy text source | ✅ **Decided: adapt real public-domain policies** (GSA, SANS/CRF templates if licence permits), parameters from the world model (§5.1) |
-| C2 | Cloud specifics: AWS-flavoured exports, or provider-neutral? | AWS-flavoured. Realistic, recognisable, and the interviewer can sanity-check it |
-| C3 | How many benchmark variants for v1? | One base + 2 toggle variants, to detect overfitting early |
+| C2 | Cloud specifics | ✅ **Decided: AWS-flavoured** exports (real ELB policy names, AWS API field names) |
+| C3 | Benchmark variants | ✅ **Decided: base + 2 variants** |

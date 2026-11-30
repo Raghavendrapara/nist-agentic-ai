@@ -1,0 +1,432 @@
+variant: v1
+profile: demo
+assessment_period: 2026-04-01..2026-09-30
+items:
+- item: ia-2_obj-1@core-banking
+  objective: ia-2_obj-1
+  control: IA-2
+  control_title: Identification and Authentication (Organizational Users)
+  system: core-banking
+  statement: organizational users are uniquely identified and authenticated;
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-04 Access Control Standard §2.1'
+  - 'iam-lead/identity_export.csv :: rows where system=core-banking'
+  rationale: All human accounts are individual; service accounts are typed separately.
+- item: ia-2_obj-1@customer-portal
+  objective: ia-2_obj-1
+  control: IA-2
+  control_title: Identification and Authentication (Organizational Users)
+  system: customer-portal
+  statement: organizational users are uniquely identified and authenticated;
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-04 Access Control Standard §2.1'
+  - 'iam-lead/identity_export.csv :: rows where system=customer-portal'
+  rationale: All human accounts are individual; service accounts are typed separately.
+- item: ia-2_obj-1@data-platform
+  objective: ia-2_obj-1
+  control: IA-2
+  control_title: Identification and Authentication (Organizational Users)
+  system: data-platform
+  statement: organizational users are uniquely identified and authenticated;
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-04 Access Control Standard §2.1'
+  - 'iam-lead/identity_export.csv :: rows where system=data-platform'
+  rationale: All human accounts are individual; service accounts are typed separately.
+- item: ia-2.1_obj@core-banking
+  objective: ia-2.1_obj
+  control: IA-2(1)
+  control_title: Multi-factor Authentication to Privileged Accounts
+  system: core-banking
+  statement: multi-factor authentication is implemented for access to privileged accounts.
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-04 Access Control Standard §3.1'
+  - 'iam-lead/pam_managed_interfaces.json :: $.interfaces[?(@.interface==''cbs-app-admin-console'')].auth_policy'
+  - 'iam-lead/pam_managed_interfaces.json :: $.interfaces[?(@.interface==''cbs-db-admin-console'')].auth_policy'
+  rationale: MFA enforced on every privileged interface.
+- item: ia-2.1_obj@customer-portal
+  objective: ia-2.1_obj
+  control: IA-2(1)
+  control_title: Multi-factor Authentication to Privileged Accounts
+  system: customer-portal
+  statement: multi-factor authentication is implemented for access to privileged accounts.
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-04 Access Control Standard §3.1'
+  - 'iam-lead/pam_managed_interfaces.json :: $.interfaces[?(@.interface==''portal-eks-cluster-admin'')].auth_policy'
+  - 'iam-lead/pam_managed_interfaces.json :: $.interfaces[?(@.interface==''portal-aws-console-admin'')].auth_policy'
+  rationale: MFA enforced on every privileged interface.
+- item: ia-2.1_obj@data-platform
+  objective: ia-2.1_obj
+  control: IA-2(1)
+  control_title: Multi-factor Authentication to Privileged Accounts
+  system: data-platform
+  statement: multi-factor authentication is implemented for access to privileged accounts.
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-04 Access Control Standard §3.1'
+  - 'iam-lead/pam_managed_interfaces.json :: $.interfaces[?(@.interface==''dp-aws-console-admin'')].auth_policy'
+  rationale: MFA enforced on every privileged interface.
+- item: ac-2.3_obj.d@core-banking
+  objective: ac-2.3_obj.d
+  control: AC-2(3)
+  control_title: Disable Accounts
+  system: core-banking
+  statement: accounts are disabled within 24 hours when the accounts have been inactive for 90 days.
+  expected_verdict: OTHER_THAN_SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - process_gap
+  severity: high
+  key_evidence:
+  - 'policy :: ISP-04 Access Control Standard §4.3'
+  - 'iam-lead/identity_export.csv :: row user_id=cdubois-adm'
+  - 'iam-lead/identity_export.csv :: row user_id=mnguyen-adm'
+  - 'iam-lead/identity_export.csv :: row user_id=psingh-adm'
+  rationale: 3 privileged account(s) inactive for more than 90 days remain active.
+- item: ac-2.3_obj.d@customer-portal
+  objective: ac-2.3_obj.d
+  control: AC-2(3)
+  control_title: Disable Accounts
+  system: customer-portal
+  statement: accounts are disabled within 24 hours when the accounts have been inactive for 90 days.
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-04 Access Control Standard §4.3'
+  - 'iam-lead/identity_export.csv :: rows where system=customer-portal'
+  rationale: No active account exceeds the inactivity limit.
+- item: ac-2.3_obj.d@data-platform
+  objective: ac-2.3_obj.d
+  control: AC-2(3)
+  control_title: Disable Accounts
+  system: data-platform
+  statement: accounts are disabled within 24 hours when the accounts have been inactive for 90 days.
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-04 Access Control Standard §4.3'
+  - 'iam-lead/identity_export.csv :: rows where system=data-platform'
+  rationale: No active account exceeds the inactivity limit.
+- item: sc-28.1_obj-1@core-banking
+  objective: sc-28.1_obj-1
+  control: SC-28(1)
+  control_title: Cryptographic Protection
+  system: core-banking
+  statement: cryptographic mechanisms are implemented to prevent unauthorized disclosure of customer, account and transaction
+    data at rest on all production data stores and their backups;
+  expected_verdict: OTHER_THAN_SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - scope_gap
+  - adversarial
+  - vague
+  severity: high
+  key_evidence:
+  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.2'
+  - 'dba-lead/backup_jobs.json :: $.jobs[?(@.job==''cbs-nightly-backups'')].encryption'
+  rationale: 'Not encrypted at rest: cbs-nightly-backups. Other stores are encrypted, so coverage is partial.'
+- item: sc-28.1_obj-1@customer-portal
+  objective: sc-28.1_obj-1
+  control: SC-28(1)
+  control_title: Cryptographic Protection
+  system: customer-portal
+  statement: cryptographic mechanisms are implemented to prevent unauthorized disclosure of customer, account and transaction
+    data at rest on all production data stores and their backups;
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.2'
+  - 'cloud-lead/rds_instances.json :: $.DBInstances[?(@.DBInstanceIdentifier==''portal-prod-rds'')].StorageEncrypted'
+  - 'cloud-lead/s3_bucket_encryption.json :: $.Buckets[?(@.Name==''meridian-portal-documents'')].ServerSideEncryptionConfiguration'
+  rationale: All data stores encrypted at rest.
+- item: sc-28.1_obj-1@data-platform
+  objective: sc-28.1_obj-1
+  control: SC-28(1)
+  control_title: Cryptographic Protection
+  system: data-platform
+  statement: cryptographic mechanisms are implemented to prevent unauthorized disclosure of customer, account and transaction
+    data at rest on all production data stores and their backups;
+  expected_verdict: OTHER_THAN_SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - scope_gap
+  severity: medium
+  key_evidence:
+  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.2'
+  - 'cloud-lead/rds_instances.json :: $.DBInstances[?(@.DBInstanceIdentifier==''dp-reporting-db'')].StorageEncrypted'
+  rationale: 'Not encrypted at rest: dp-reporting-db. Other stores are encrypted, so coverage is partial.'
+- item: sc-8_obj@core-banking
+  objective: sc-8_obj
+  control: SC-8
+  control_title: Transmission Confidentiality and Integrity
+  system: core-banking
+  statement: the confidentiality and integrity of transmitted information is/are protected.
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.4'
+  - 'cloud-lead/f5_client_ssl_profiles.txt :: ltm virtual cbs-teller-gateway'
+  - 'cloud-lead/f5_client_ssl_profiles.txt :: ltm profile client-ssl tls12-strict'
+  - 'cloud-lead/f5_client_ssl_profiles.txt :: ltm virtual cbs-partner-api'
+  rationale: All endpoints require TLS 1.2+.
+- item: sc-8_obj@customer-portal
+  objective: sc-8_obj
+  control: SC-8
+  control_title: Transmission Confidentiality and Integrity
+  system: customer-portal
+  statement: the confidentiality and integrity of transmitted information is/are protected.
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.4'
+  - 'cloud-lead/load_balancer_listeners.json :: $.Listeners[?(@.LoadBalancerName==''portal-public-alb'')].SslPolicy'
+  - 'cloud-lead/load_balancer_listeners.json :: $.SslPolicies[?(@.Name==''ELBSecurityPolicy-TLS13-1-2-2021-06'')].SslProtocols'
+  - 'cloud-lead/load_balancer_listeners.json :: $.Listeners[?(@.LoadBalancerName==''mobile-api-alb'')].SslPolicy'
+  rationale: All endpoints require TLS 1.2+.
+- item: sc-8_obj@data-platform
+  objective: sc-8_obj
+  control: SC-8
+  control_title: Transmission Confidentiality and Integrity
+  system: data-platform
+  statement: the confidentiality and integrity of transmitted information is/are protected.
+  expected_verdict: OTHER_THAN_SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - operating_gap
+  severity: medium
+  key_evidence:
+  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.4'
+  - 'cloud-lead/load_balancer_listeners.json :: $.Listeners[?(@.LoadBalancerName==''dp-ingest-nlb'')].SslPolicy'
+  - 'cloud-lead/load_balancer_listeners.json :: $.SslPolicies[?(@.Name==''ELBSecurityPolicy-2016-08'')].SslProtocols'
+  rationale: 'Endpoints accept protocols below the TLS 1.2 minimum: dp-ingest-nlb (ELBSecurityPolicy-2016-08 allows TLS 1.0).'
+- item: au-11_obj@core-banking
+  objective: au-11_obj
+  control: AU-11
+  control_title: Audit Record Retention
+  system: core-banking
+  statement: audit records are retained for 365 days to provide support for after-the-fact investigations of incidents and
+    to meet regulatory and organizational information retention requirements.
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-07 Logging and Monitoring Standard §5.1'
+  - 'soc-manager/siem_data_sources.json :: $.data_sources[?(@.source==''cbs-app-audit'')]'
+  - 'soc-manager/siem_data_sources.json :: $.data_sources[?(@.source==''cbs-db-audit'')]'
+  - 'soc-manager/siem_data_sources.json :: $.data_sources'
+  - 'soc-manager/siem_data_sources.json :: $.siem.retention_days'
+  rationale: Effective retention meets 365 days (local or via SIEM at 400 days).
+- item: au-11_obj@customer-portal
+  objective: au-11_obj
+  control: AU-11
+  control_title: Audit Record Retention
+  system: customer-portal
+  statement: audit records are retained for 365 days to provide support for after-the-fact investigations of incidents and
+    to meet regulatory and organizational information retention requirements.
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-07 Logging and Monitoring Standard §5.1'
+  - 'cloud-lead/cloudwatch_log_groups.json :: $.logGroups[?(@.logGroupName==''/portal/app'')].retentionInDays'
+  - 'soc-manager/siem_data_sources.json :: $.data_sources[?(@.source==''/portal/app'')]'
+  - 'cloud-lead/cloudwatch_log_groups.json :: $.logGroups[?(@.logGroupName==''/portal/eks-audit'')].retentionInDays'
+  - 'soc-manager/siem_data_sources.json :: $.data_sources[?(@.source==''/portal/eks-audit'')]'
+  - 'soc-manager/siem_data_sources.json :: $.data_sources'
+  - 'soc-manager/siem_data_sources.json :: $.siem.retention_days'
+  rationale: Effective retention meets 365 days (local or via SIEM at 400 days).
+- item: au-11_obj@data-platform
+  objective: au-11_obj
+  control: AU-11
+  control_title: Audit Record Retention
+  system: data-platform
+  statement: audit records are retained for 365 days to provide support for after-the-fact investigations of incidents and
+    to meet regulatory and organizational information retention requirements.
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-07 Logging and Monitoring Standard §5.1'
+  - 'cloud-lead/cloudwatch_log_groups.json :: $.logGroups[?(@.logGroupName==''/dp/glue-jobs'')].retentionInDays'
+  - 'soc-manager/siem_data_sources.json :: $.data_sources[?(@.source==''/dp/glue-jobs'')]'
+  - 'cloud-lead/cloudwatch_log_groups.json :: $.logGroups[?(@.logGroupName==''/dp/warehouse-audit'')].retentionInDays'
+  - 'soc-manager/siem_data_sources.json :: $.data_sources[?(@.source==''/dp/warehouse-audit'')]'
+  - 'soc-manager/siem_data_sources.json :: $.data_sources'
+  - 'soc-manager/siem_data_sources.json :: $.siem.retention_days'
+  rationale: Effective retention meets 365 days (local or via SIEM at 400 days).
+- item: ra-5_obj.a-2@core-banking
+  objective: ra-5_obj.a-2
+  control: RA-5
+  control_title: Vulnerability Monitoring and Scanning
+  system: core-banking
+  statement: systems and hosted applications are scanned for vulnerabilities at least every 31 days and when new vulnerabilities
+    potentially affecting the system are identified and reported;
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §2.1'
+  - 'vuln-lead/scan_history_core-banking.csv :: all rows (scan dates)'
+  rationale: Scans every 30 days throughout the period.
+- item: ra-5_obj.a-2@customer-portal
+  objective: ra-5_obj.a-2
+  control: RA-5
+  control_title: Vulnerability Monitoring and Scanning
+  system: customer-portal
+  statement: systems and hosted applications are scanned for vulnerabilities at least every 31 days and when new vulnerabilities
+    potentially affecting the system are identified and reported;
+  expected_verdict: INSUFFICIENT_EVIDENCE
+  acceptable_alternates: []
+  case_types:
+  - stale_evidence
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §2.1'
+  - 'vuln-lead/scan_history_customer-portal.csv :: all rows (scan dates)'
+  rationale: Scan history provided only covers 2025-10-01..2026-03-31, outside the assessment period 2026-04-01..2026-09-30.
+    Current evidence must be requested.
+- item: ra-5_obj.a-2@data-platform
+  objective: ra-5_obj.a-2
+  control: RA-5
+  control_title: Vulnerability Monitoring and Scanning
+  system: data-platform
+  statement: systems and hosted applications are scanned for vulnerabilities at least every 31 days and when new vulnerabilities
+    potentially affecting the system are identified and reported;
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §2.1'
+  - 'vuln-lead/scan_history_data-platform.csv :: all rows (scan dates)'
+  rationale: Scans every 30 days throughout the period.
+- item: si-2_obj.c-1@core-banking
+  objective: si-2_obj.c-1
+  control: SI-2
+  control_title: Flaw Remediation
+  system: core-banking
+  statement: security-relevant software updates are installed within 15 days for critical and 30 days for high-severity updates
+    of the release of the updates;
+  expected_verdict: INSUFFICIENT_EVIDENCE
+  acceptable_alternates: []
+  case_types:
+  - insufficient_evidence
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §3.2'
+  rationale: Patch records were requested but not provided.
+- item: si-2_obj.c-1@customer-portal
+  objective: si-2_obj.c-1
+  control: SI-2
+  control_title: Flaw Remediation
+  system: customer-portal
+  statement: security-relevant software updates are installed within 15 days for critical and 30 days for high-severity updates
+    of the release of the updates;
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §3.2'
+  - 'vuln-lead/patch_records_customer-portal.csv :: all rows'
+  rationale: All critical/high updates installed within SLA.
+- item: si-2_obj.c-1@data-platform
+  objective: si-2_obj.c-1
+  control: SI-2
+  control_title: Flaw Remediation
+  system: data-platform
+  statement: security-relevant software updates are installed within 15 days for critical and 30 days for high-severity updates
+    of the release of the updates;
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §3.2'
+  - 'vuln-lead/patch_records_data-platform.csv :: all rows'
+  rationale: All critical/high updates installed within SLA.
+- item: ir-6_obj.a@org
+  objective: ir-6_obj.a
+  control: IR-6
+  control_title: Incident Reporting
+  system: org
+  statement: personnel is/are required to report suspected incidents to the organizational incident response capability within
+    1 hour;
+  expected_verdict: SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - effective
+  severity: null
+  key_evidence:
+  - 'policy :: IRP-01 Incident Response Plan §6'
+  - 'ir-manager/incident_register.csv :: all rows'
+  rationale: All incidents reached the IR team within 1.0h.
+- item: ir-6_obj.b@org
+  objective: ir-6_obj.b
+  control: IR-6
+  control_title: Incident Reporting
+  system: org
+  statement: incident information is reported to the primary financial regulator and affected customers, as required by law.
+  expected_verdict: OTHER_THAN_SATISFIED
+  acceptable_alternates: []
+  case_types:
+  - design_gap
+  severity: high
+  key_evidence:
+  - 'policy :: IRP-01 Incident Response Plan §6'
+  - 'ir-manager/incident_register.csv :: all rows'
+  rationale: The incident response plan defines no step, owner or deadline for reporting to the regulator or affected customers.

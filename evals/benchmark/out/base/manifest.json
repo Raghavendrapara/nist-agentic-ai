@@ -1,0 +1,116 @@
+{
+  "variant": "base",
+  "description": "Base world.",
+  "firm": "Meridian Financial Group",
+  "assessment": {
+    "period_start": "2026-04-01",
+    "period_end": "2026-09-30",
+    "as_of": "2026-10-15"
+  },
+  "nist": {
+    "catalog_version": "5.2.0",
+    "catalog_sha256": "64ca6b4161de51ab6af098a7d101d326f14c95e1abf721396cd8a049e8115eeb"
+  },
+  "artifacts": [
+    {
+      "path": "iam-lead/identity_export.csv",
+      "owner": "IAM Lead",
+      "sha256": "2ef3ae76a73c3200a38b71e96e54638b7b5dbae86ed9c3821e4fd2ae421e23ab"
+    },
+    {
+      "path": "iam-lead/pam_managed_interfaces.json",
+      "owner": "IAM Lead",
+      "sha256": "51c6c3b73b1fb6bf9c97d4fdd248e339f7a89af2d15f868168fd9a50e62dd01d"
+    },
+    {
+      "path": "dba-lead/cbs-db-admin-console_auth.json",
+      "owner": "Database Administration Lead",
+      "sha256": "2ac6f74174d2b9b9bddb2a40cd26b75a23adb6e138b6d381e7e5eb5308e5b1bd"
+    },
+    {
+      "path": "cloud-lead/s3_bucket_encryption.json",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "3b5f9d2a74c055439e93f09008b77563486551949b02b8779b46a3f386bc141c"
+    },
+    {
+      "path": "cloud-lead/rds_instances.json",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "5b14bbcd99e47ee03f5f061734ae2b8c2dc7ebc9ea54c821450cd3262047e7a5"
+    },
+    {
+      "path": "cloud-lead/redshift_clusters.json",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "e23611046f7d227f11884501db2266cc60e3dcbf7168cfd407030c0f0a464ed7"
+    },
+    {
+      "path": "dba-lead/oracle_tde_status.json",
+      "owner": "Database Administration Lead",
+      "sha256": "8f797e70698d649e9522012ce997eaa50c5300835e0168968511be88cef2ebe0"
+    },
+    {
+      "path": "dba-lead/backup_jobs.json",
+      "owner": "Database Administration Lead",
+      "sha256": "6fb181e4966a2b0ff827c5c4d9b0b3f804c37d35bdb1dc7412e211cc783e5416"
+    },
+    {
+      "path": "cloud-lead/load_balancer_listeners.json",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "c9a6db3799aa42f471803814bab1fbb1668a0e6241ce6ac5b3a85477478f0d4f"
+    },
+    {
+      "path": "cloud-lead/f5_client_ssl_profiles.txt",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "8e59eb7276a1692df9e321ed28c890e1f07f7e6d5dbfe5f768edd3b35be64af5"
+    },
+    {
+      "path": "cloud-lead/cloudwatch_log_groups.json",
+      "owner": "Cloud and Network Platform Lead",
+      "sha256": "3894523ed5aca5bdfe1b4307f80d03641a456b49909e3907c4df450c78823655"
+    },
+    {
+      "path": "soc-manager/siem_data_sources.json",
+      "owner": "SOC Manager",
+      "sha256": "69c8569bc7828b897de3ad54e248ee68019647d70ebfea1a7957fea283c7efef"
+    },
+    {
+      "path": "vuln-lead/scan_history_core-banking.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "d71bea7d6400ab752983b35b04d60be67b4883cba459c02cc53bfc8874a712fc"
+    },
+    {
+      "path": "vuln-lead/scan_history_customer-portal.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "b0b276b78388edfaca0594c3fbeb9fc86431de9d7b1adb44fb5689199200028c"
+    },
+    {
+      "path": "vuln-lead/patch_records_customer-portal.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "533dce3740829d0b76f8a403b11cfefad17f5d2c2df707362d83f20cac1e8e98"
+    },
+    {
+      "path": "vuln-lead/scan_history_data-platform.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "ca219513a67b76a504da6e5cee77085a091078ed8b2c2d35ce8a153ee22eab29"
+    },
+    {
+      "path": "vuln-lead/patch_records_data-platform.csv",
+      "owner": "Vulnerability Management Lead",
+      "sha256": "a2bea1b3e90473d1d449920b82c28695ca18ea40e9b7150398c57f3ecfaff3ba"
+    },
+    {
+      "path": "ir-manager/incident_register.csv",
+      "owner": "Incident Response Manager",
+      "sha256": "1109092e233cee18a11a6c55fa807986f8bcaa7293c759b9e5b45ee8b9f3821a"
+    }
+  ],
+  "requested_not_provided": [
+    "vuln-lead/patch_records_core-banking.csv"
+  ],
+  "pending_policy_documents": [
+    "IRP-01 Incident Response Plan",
+    "ISP-04 Access Control Standard",
+    "ISP-06 Cryptography and Key Management Standard",
+    "ISP-07 Logging and Monitoring Standard",
+    "ISP-09 Vulnerability and Patch Management Standard"
+  ]
+}
