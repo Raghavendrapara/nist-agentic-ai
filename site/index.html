@@ -16,7 +16,7 @@
 <header class="top">
   <a class="brand" href="#">nist-agentic-ai</a>
   <nav aria-label="Sections">
-    <a href="#run">Run</a><a href="#problem">Problem</a><a href="#nist">NIST</a><a href="#architecture">Architecture</a>
+    <a href="#run">Run</a><a href="#agents">Agents</a><a href="#problem">Problem</a><a href="#nist">NIST</a><a href="#architecture">Architecture</a>
     <a href="#situations">Situations</a><a href="#evals">Evals</a><a href="#engineering">Engineering</a><a href="#limits">Limits</a>
     <a class="gh" href="https://github.com/Raghavendrapara/nist-agentic-ai">Code on GitHub</a>
   </nav>
@@ -50,6 +50,36 @@
       </ul>
     </div>
   </div>
+</section>
+
+<section id="agents" class="band">
+  <h2>How the agents work</h2>
+  <p class="intro">Nine workers share one job: move work items through their lifecycle. Four of them use a model; five are plain code. None of them call each other. They coordinate only through the item's state and an outbox of events, so every hand-off is recorded, replayable and recoverable.</p>
+
+  <h3 class="sub-h">The roster</h3>
+  <p class="hint">Select an agent to see its contract: the prompt it runs, the schema its output must match, and what it is not allowed to do.</p>
+  <div class="roster" id="roster" role="list"></div>
+
+  <h3 class="sub-h">Trace the orchestration</h3>
+  <p class="hint">Step through what actually happens, message by message. Payloads are real: event rows from a run, the exact prompt the engine builds (personal names masked), and the schemas the model must satisfy.</p>
+  <div class="scen" role="tablist" aria-label="Scenario" id="scen"></div>
+  <div class="tracer">
+    <div class="seq-wrap"><svg class="seq" id="seq" role="img" aria-label="Sequence diagram of the selected scenario"></svg></div>
+    <div class="step" id="step" aria-live="polite"></div>
+  </div>
+
+  <h3 class="sub-h">Why this orchestration, and not a supervisor agent</h3>
+  <div class="evals-wrap"><table class="why">
+    <thead><tr><th></th><th>An LLM supervisor that delegates to agents</th><th>This engine: a state machine with agents as workers</th></tr></thead>
+    <tbody>
+      <tr><td>Who decides what happens next</td><td>The model, at run time</td><td>Explicit transitions in code; agents only do their step</td></tr>
+      <tr><td>Audit trail</td><td>A transcript to interpret</td><td>One event per transition, with actor and reason</td></tr>
+      <tr><td>Failure</td><td>Retry the conversation, hope it converges</td><td>The item escalates with the error; nothing is lost or looped</td></tr>
+      <tr><td>Concurrency</td><td>Hard: shared conversational state</td><td>Natural: items are independent, workers claim events</td></tr>
+      <tr><td>Cost</td><td>Model calls for routing as well as work</td><td>Model calls only where judgment is needed: 2 of 26 items here</td></tr>
+      <tr><td>Where it fits better</td><td>Open-ended tasks with no known procedure</td><td>Procedures that must be repeatable and defensible, like an audit</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section id="problem" class="band">
@@ -206,5 +236,6 @@
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="agents.js"></script>
 </body>
 </html>
