@@ -60,11 +60,14 @@ python -m evals.harness --gate         # run + score all variants; fails on safe
 
 With a model (any one of these):
 ```bash
+export LLM_PROVIDER=deepseek DEEPSEEK_API_KEY=...              # defaults: deepseek-flash, verifier deepseek-v4-pro
 export LLM_PROVIDER=anthropic ANTHROPIC_API_KEY=...            # defaults: claude-sonnet-5-5, verifier claude-opus-5-5
 export LLM_PROVIDER=openai OPENAI_API_KEY=... LLM_MODEL=...    # or OPENAI_BASE_URL for Azure/vLLM/Ollama-compatible
 python -m evals.harness --provider env            # warm library: model only where judgment is needed
 python -m evals.harness --provider env --cold     # empty library: agents author every check, reviewer agent checks them
 ```
+Override models with `LLM_MODEL` / `LLM_VERIFIER_MODEL`. Hosted APIs are for the synthetic benchmark only: with real client
+evidence, the endpoint must be one the client approves, inside their boundary ([docs/05 §2](docs/05-production-readiness.md#2-deployment-model)).
 
 Run an engagement like a consultant would:
 ```bash

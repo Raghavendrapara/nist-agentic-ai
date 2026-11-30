@@ -59,27 +59,46 @@ class AnthropicProvider:
 
 
 class OpenAICompatibleProvider:
+    """OpenAI chat-completions format. json_mode:
+    - "json_schema": the server enforces the schema (OpenAI, Azure OpenAI, vLLM, ...)
+    - "json_object": the server only guarantees valid JSON (e.g. DeepSeek); the schema goes in the prompt
+      and Pydantic validation + the gateway's repair attempt enforce it.
+    """
+
     name = "openai"
 
-    def __init__(self, api_key: str, base_url: str = "https://api.openai.com/v1", timeout: float = 120):
+    def __init__(self, api_key: str, base_url: str = "https://api.openai.com/v1", timeout: float = 300,
+                 json_mode: str = "json_schema", name: str = "openai"):
         self.api_key, self.base_url, self.timeout = api_key, base_url.rstrip("/"), timeout
+        self.json_mode, self.name = json_mode, name
 
     def complete(self, model, system, user, schema, max_tokens):
+        if self.json_mode == "json_object":
+            system = (f"{system}\n\nRespond with one JSON object only (json, no prose, no code fences) that "
+                      f"conforms to this JSON Schema:\n{json.dumps(schema)}")
+            fmt = {"type": "json_object"}
+        else:
+            fmt = {"type": "json_schema", "json_schema": {"name": "result", "schema": schema}}
         try:
             resp = httpx.post(f"{self.base_url}/chat/completions", timeout=self.timeout,
                               headers={"authorization": f"Bearer {self.api_key}"},
                               json={"model": model, "max_tokens": max_tokens,
                                     "messages": [{"role": "system", "content": system},
                                                  {"role": "user", "content": user}],
-                                    "response_format": {"type": "json_schema",
-                                                        "json_schema": {"name": "result", "schema": schema}}})
+                                    "response_format": fmt})
         except httpx.TransportError as exc:
             raise TransientError(str(exc)) from exc
         _raise_for(resp)
         data = resp.json()
         usage = data.get("usage", {})
-        return (json.loads(data["choices"][0]["message"]["content"]), usage.get("prompt_tokens", 0),
-                usage.get("completion_tokens", 0))
+        content = (data["choices"][0]["message"].get("content") or "").strip()
+        if not content:  # DeepSeek blanks non-JSON output; a retry usually succeeds
+            raise TransientError(f"empty content (finish_reason={data['choices'][0].get('finish_reason')})")
+        try:
+            parsed = json.loads(content)
+        except json.JSONDecodeError as exc:
+            raise TransientError(f"non-JSON content: {content[:120]!r}") from exc
+        return parsed, usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
 
 
 class ScriptedProvider:

@@ -43,12 +43,16 @@ class GatewayConfig:
     @classmethod
     def from_env(cls) -> "GatewayConfig":
         provider = os.environ.get("LLM_PROVIDER", "none").lower()
-        defaults = {"anthropic": ("claude-sonnet-5-5", "claude-opus-5-5")}.get(provider, ("", ""))
+        defaults = {"anthropic": ("claude-sonnet-5-5", "claude-opus-5-5", 2_000),
+                    # maker and checker on different models; generous output budget because thinking mode
+                    # is DeepSeek's default and a truncated answer comes back blank
+                    "deepseek": ("deepseek-flash", "deepseek-v4-pro", 8_000)}.get(provider, ("", "", 2_000))
         model = os.environ.get("LLM_MODEL", defaults[0])
         return cls(provider=provider, model=model,
                    verifier_model=os.environ.get("LLM_VERIFIER_MODEL", defaults[1] or model),
                    max_tokens_per_engagement=int(os.environ.get("LLM_MAX_TOKENS_PER_ENGAGEMENT", 600_000)),
-                   max_calls_per_item=int(os.environ.get("LLM_MAX_CALLS_PER_ITEM", 8)))
+                   max_calls_per_item=int(os.environ.get("LLM_MAX_CALLS_PER_ITEM", 8)),
+                   max_output_tokens=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS", defaults[2])))
 
     def build_provider(self) -> Provider:
         if self.provider == "anthropic":
@@ -56,7 +60,12 @@ class GatewayConfig:
                                      os.environ.get("ANTHROPIC_API_URL", "https://api.anthropic.com"))
         if self.provider == "openai":
             return OpenAICompatibleProvider(os.environ.get("OPENAI_API_KEY", ""),
-                                            os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"))
+                                            os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
+                                            json_mode=os.environ.get("OPENAI_JSON_MODE", "json_schema"))
+        if self.provider == "deepseek":
+            return OpenAICompatibleProvider(os.environ["DEEPSEEK_API_KEY"],
+                                            os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
+                                            json_mode="json_object", name="deepseek")
         return NoProvider()
 
 

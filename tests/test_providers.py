@@ -52,3 +52,33 @@ def test_rate_limits_and_server_errors_are_retryable(monkeypatch, status):
     _capture(monkeypatch, httpx.Response(status, text="busy", request=httpx.Request("POST", "http://x")))
     with pytest.raises(TransientError):
         AnthropicProvider("k").complete("m", "s", "u", SCHEMA, 10)
+
+
+def test_deepseek_json_object_mode_puts_schema_in_prompt(monkeypatch):
+    import json
+    body = {"choices": [{"message": {"content": json.dumps(RESULT)}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 90, "completion_tokens": 20}}
+    seen = _capture(monkeypatch, httpx.Response(200, json=body, request=httpx.Request("POST", "http://x")))
+    p = OpenAICompatibleProvider("k", "https://api.deepseek.com", json_mode="json_object", name="deepseek")
+    out, _, _ = p.complete("deepseek-flash", "sys", "user", SCHEMA, 8000)
+    assert out == RESULT and seen["url"] == "https://api.deepseek.com/chat/completions"
+    assert seen["json"]["response_format"] == {"type": "json_object"}
+    system = seen["json"]["messages"][0]["content"]
+    assert "json" in system.lower() and '"verdict"' in system  # docs require the word json; schema is in the prompt
+
+
+@pytest.mark.parametrize("content", ["", "   ", "Sure! Here is the answer."])
+def test_blank_or_non_json_content_is_retryable(monkeypatch, content):
+    body = {"choices": [{"message": {"content": content}, "finish_reason": "stop"}], "usage": {}}
+    _capture(monkeypatch, httpx.Response(200, json=body, request=httpx.Request("POST", "http://x")))
+    with pytest.raises(TransientError):
+        OpenAICompatibleProvider("k", json_mode="json_object").complete("m", "s", "u", SCHEMA, 10)
+
+
+def test_deepseek_preset_from_env(monkeypatch):
+    from engine.gateway import GatewayConfig
+    monkeypatch.setenv("LLM_PROVIDER", "deepseek")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "k")
+    cfg = GatewayConfig.from_env()
+    assert (cfg.model, cfg.verifier_model, cfg.max_output_tokens) == ("deepseek-flash", "deepseek-v4-pro", 8000)
+    assert cfg.build_provider().name == "deepseek"
