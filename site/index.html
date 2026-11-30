@@ -16,7 +16,7 @@
 <header class="top">
   <a class="brand" href="#">nist-agentic-ai</a>
   <nav aria-label="Sections">
-    <a href="#run">Run</a><a href="#agents">Agents</a><a href="#problem">Problem</a><a href="#nist">NIST</a><a href="#architecture">Architecture</a>
+    <a href="#run">Run</a><a href="#system">System</a><a href="#agents">Agents</a><a href="#problem">Problem</a><a href="#nist">NIST</a><a href="#architecture">Architecture</a>
     <a href="#situations">Situations</a><a href="#evals">Evals</a><a href="#engineering">Engineering</a><a href="#limits">Limits</a>
     <a class="gh" href="https://github.com/Raghavendrapara/nist-agentic-ai">Code on GitHub</a>
   </nav>
@@ -50,6 +50,98 @@
       </ul>
     </div>
   </div>
+</section>
+
+<section id="system" class="band">
+  <h2>The system at a glance</h2>
+  <p class="intro">Agents never call each other. Every hand-off is an event on the outbox bus; code agents sit above it, model agents below it, and every model call goes through one gateway. Select any part.</p>
+  <figure class="bp" aria-labelledby="bp-cap">
+    <svg id="bp" viewBox="0 0 1100 620" role="img" aria-label="Agentic system: agents coordinating through an outbox event bus, with a model gateway and human endpoints">
+      <defs>
+        <pattern id="bpgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#9CCBFF" stroke-opacity=".08" stroke-width="1"/></pattern>
+        <pattern id="bpgrid2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#9CCBFF" stroke-opacity=".14" stroke-width="1"/></pattern>
+        <marker id="bpa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8EC5FF" stroke-width="1.6"/></marker>
+        <path id="busR" d="M210 312H900"/><path id="busL" d="M900 300H210"/>
+        <path id="toGw1" d="M430 530V560H850V530"/><path id="toGw2" d="M570 530V572H880V530"/>
+        <path id="toFlash" d="M940 470H990"/><path id="toPro" d="M940 500H990V530"/>
+        <path id="toOwners" d="M430 112V70H115V94"/><path id="fromOwners" d="M100 94V58H445V112"/>
+        <path id="toQueue" d="M850 168V196H1010V220M850 196H160V470" />
+      </defs>
+      <rect width="1100" height="620" fill="#0D2744"/>
+      <rect width="1100" height="620" fill="url(#bpgrid)"/><rect width="1100" height="620" fill="url(#bpgrid2)"/>
+      <text class="bp-k" x="24" y="30">nist-agentic-ai / runtime</text>
+      <text class="bp-k" x="1076" y="30" text-anchor="end">engagement meridian-base</text>
+
+      <!-- outbox bus -->
+      <rect x="200" y="290" width="710" height="34" rx="4" class="bp-bus"/>
+      <text class="bp-bus-t" x="950" y="304">outbox</text><text class="bp-bus-t" x="950" y="320">event bus</text>
+
+      <!-- stubs -->
+      <g class="bp-stub">
+        <path d="M290 168V290"/><path d="M430 168V290"/><path d="M570 168V290"/><path d="M710 168V290"/><path d="M850 168V290"/>
+        <path d="M290 324V470"/><path d="M430 324V470"/><path d="M570 324V470"/><path d="M710 324V470"/>
+        <path d="M190 307H200"/>
+      </g>
+      <g class="bp-link"><use href="#toGw1"/><use href="#toGw2"/><path d="M290 530V548H850V530"/><path d="M710 530V548"/>
+        <use href="#toFlash"/><use href="#toPro"/><path d="M430 112V70H115V94"/><path d="M850 168V196H1010V220"/><path d="M850 196H18V498H40"/></g>
+
+      <!-- people + store (left) -->
+      <g class="bp-n human" data-bp="owners" tabindex="0" role="button"><rect x="40" y="94" width="150" height="56" rx="4"/><text x="115" y="118" class="t1">Control owners</text><text x="115" y="136" class="t2">7 people · 24 files</text></g>
+      <g class="bp-n store" data-bp="store" tabindex="0" role="button"><rect x="30" y="262" width="160" height="92" rx="4"/><text x="110" y="290" class="t1">State store</text><text x="110" y="308" class="t2">items · versions</text><text x="110" y="324" class="t2">events · evidence vault</text><text x="110" y="340" class="t2">Postgres / SQLite</text></g>
+      <g class="bp-n human" data-bp="consultant" tabindex="0" role="button"><rect x="40" y="470" width="150" height="56" rx="4"/><text x="115" y="494" class="t1">Consultant</text><text x="115" y="512" class="t2">approve · override</text></g>
+
+      <!-- code agents (top) -->
+      <g class="bp-n code" data-bp="planner" tabindex="0" role="button"><rect x="230" y="112" width="120" height="56" rx="4"/><text x="290" y="136" class="t1">Planner</text><text x="290" y="154" class="t2">items from OSCAL</text></g>
+      <g class="bp-n code" data-bp="elicit" tabindex="0" role="button"><rect x="370" y="112" width="120" height="56" rx="4"/><text x="430" y="136" class="t1">Elicitation</text><text x="430" y="154" class="t2">ask · remind</text></g>
+      <g class="bp-n code" data-bp="router" tabindex="0" role="button"><rect x="510" y="112" width="120" height="56" rx="4"/><text x="570" y="136" class="t1">Router</text><text x="570" y="154" class="t2">SQL or prose?</text></g>
+      <g class="bp-n code" data-bp="runner" tabindex="0" role="button"><rect x="650" y="112" width="120" height="56" rx="4"/><text x="710" y="136" class="t1">Check runner</text><text x="710" y="154" class="t2">read-only SQL</text></g>
+      <g class="bp-n code" data-bp="rules" tabindex="0" role="button"><rect x="790" y="112" width="120" height="56" rx="4"/><text x="850" y="136" class="t1">Escalation</text><text x="850" y="154" class="t2">versioned rules</text></g>
+
+      <!-- outputs -->
+      <g class="bp-n out" data-bp="outputs" tabindex="0" role="button"><rect x="950" y="220" width="120" height="56" rx="4"/><text x="1010" y="244" class="t1">OSCAL + report</text><text x="1010" y="262" class="t2">schema-valid</text></g>
+
+      <!-- model agents (bottom) -->
+      <g class="bp-n model" data-bp="author" tabindex="0" role="button"><rect x="230" y="470" width="120" height="60" rx="4"/><text x="290" y="496" class="t1">Check author</text><text x="290" y="514" class="t2">writes SQL</text></g>
+      <g class="bp-n model" data-bp="assessor" tabindex="0" role="button"><rect x="370" y="470" width="120" height="60" rx="4"/><text x="430" y="496" class="t1">Assessor</text><text x="430" y="514" class="t2">maker</text></g>
+      <g class="bp-n model" data-bp="verifier" tabindex="0" role="button"><rect x="510" y="470" width="120" height="60" rx="4"/><text x="570" y="496" class="t1">Verifier</text><text x="570" y="514" class="t2">blind checker</text></g>
+      <g class="bp-n model" data-bp="reviewer" tabindex="0" role="button"><rect x="650" y="470" width="120" height="60" rx="4"/><text x="710" y="496" class="t1">Check reviewer</text><text x="710" y="514" class="t2">gates new SQL</text></g>
+
+      <!-- gateway + models (right) -->
+      <g class="bp-n gw" data-bp="gateway" tabindex="0" role="button"><rect x="792" y="440" width="152" height="90" rx="4"/><text x="868" y="464" class="t1">Model gateway</text><text x="868" y="482" class="t2">budget · mask PII</text><text x="868" y="498" class="t2">cache · retry</text><text x="868" y="514" class="t2">schema · trace</text></g>
+      <g class="bp-n llm" data-bp="flash" tabindex="0" role="button"><circle cx="1030" cy="470" r="40"/><circle class="ring" cx="1030" cy="470" r="40"/><text x="1030" y="467" class="t1">maker</text><text x="1030" y="483" class="t2">flash</text></g>
+      <g class="bp-n llm" data-bp="pro" tabindex="0" role="button"><circle cx="1030" cy="566" r="40"/><circle class="ring r2" cx="1030" cy="566" r="40"/><text x="1030" y="563" class="t1">checker</text><text x="1030" y="579" class="t2">v4-pro</text></g>
+      <path class="bp-link" d="M940 470H988M940 500H960V566H988"/>
+
+      <!-- moving event packets on the bus -->
+      <g class="pk-layer">
+        <g class="pk"><rect x="-34" y="-8" width="68" height="16" rx="3"/><text y="4">PLANNED</text><animateMotion dur="6s" repeatCount="indefinite" begin="0s"><mpath href="#busR"/></animateMotion></g>
+        <g class="pk"><rect x="-38" y="-8" width="76" height="16" rx="3"/><text y="4">REQUESTED</text><animateMotion dur="6s" repeatCount="indefinite" begin="1.5s"><mpath href="#busR"/></animateMotion></g>
+        <g class="pk"><rect x="-38" y="-8" width="76" height="16" rx="3"/><text y="4">EVIDENCE</text><animateMotion dur="6s" repeatCount="indefinite" begin="3s"><mpath href="#busR"/></animateMotion></g>
+        <g class="pk"><rect x="-36" y="-8" width="72" height="16" rx="3"/><text y="4">ASSESSED</text><animateMotion dur="6s" repeatCount="indefinite" begin="4.5s"><mpath href="#busR"/></animateMotion></g>
+        <g class="pk alt"><rect x="-36" y="-8" width="72" height="16" rx="3"/><text y="4">VERIFIED</text><animateMotion dur="7s" repeatCount="indefinite" begin="0.7s"><mpath href="#busL"/></animateMotion></g>
+        <g class="pk alt"><rect x="-32" y="-8" width="64" height="16" rx="3"/><text y="4">CLOSED</text><animateMotion dur="7s" repeatCount="indefinite" begin="3.2s"><mpath href="#busL"/></animateMotion></g>
+        <g class="pk esc"><rect x="-40" y="-8" width="80" height="16" rx="3"/><text y="4">ESCALATED</text><animateMotion dur="7s" repeatCount="indefinite" begin="5.4s"><mpath href="#busL"/></animateMotion></g>
+        <circle class="dot m" r="4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#toGw1"/></animateMotion></circle>
+        <circle class="dot m" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#toGw2"/></animateMotion></circle>
+        <circle class="dot m" r="4"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#toFlash"/></animateMotion></circle>
+        <circle class="dot m" r="4"><animateMotion dur="2s" repeatCount="indefinite" begin=".8s"><mpath href="#toPro"/></animateMotion></circle>
+        <circle class="dot h" r="4"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#toOwners"/></animateMotion></circle>
+        <circle class="dot h" r="4"><animateMotion dur="3.2s" repeatCount="indefinite" begin="1.6s"><mpath href="#fromOwners"/></animateMotion></circle>
+      </g>
+
+      <!-- legend + counters -->
+      <g class="bp-leg" transform="translate(560 604)">
+        <rect x="0" y="-10" width="12" height="12" class="lg code"/><text x="18" y="0">code agent</text>
+        <rect x="110" y="-10" width="12" height="12" class="lg model"/><text x="128" y="0">model agent</text>
+        <rect x="226" y="-10" width="12" height="12" class="lg human"/><text x="244" y="0">people</text>
+      </g>
+      <g class="bp-count" transform="translate(24 586)">
+        <text x="0" y="0">events <tspan class="n" data-to="160">0</tspan></text>
+        <text x="0" y="18">closed <tspan class="n" data-to="19">0</tspan>  escalated <tspan class="n" data-to="7">0</tspan>  model calls <tspan class="n" data-to="4">0</tspan></text>
+      </g>
+    </svg>
+    <figcaption id="bp-cap" class="bp-cap"><b>Outbox event bus.</b> Every state change is one transaction: the item update and an event. Workers claim events, run the right agent, and write the next transition. Nothing is lost if a worker dies.</figcaption>
+  </figure>
 </section>
 
 <section id="agents" class="band">
@@ -237,5 +329,6 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script src="agents.js"></script>
+<script src="blueprint.js"></script>
 </body>
 </html>
