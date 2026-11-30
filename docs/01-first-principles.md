@@ -1,17 +1,18 @@
 # 01 — First Principles: What Are We Actually Automating?
 
 Before any agents, RAG, or evals, this document builds the domain from the ground up:
-why cyber assessments exist, what NIST is, where it sits relative to Indian regulation,
-and what a consultant actually does all day. The problem statement
+why cyber assessments exist, what NIST is, where it sits relative to financial-services
+regulation, and what a consultant actually does all day. The problem statement
 ([02-problem-statement.md](02-problem-statement.md)) only makes sense on top of this.
 
 ---
 
 ## 1. Why assessments exist at all
 
-A bank is trusted with two things: **money** and **data**. If its systems are breached,
-customers lose both, and the financial system loses trust. So the regulator (RBI) makes the
-bank's **Board** accountable for cyber risk.
+A financial institution (bank, insurer, asset manager, payments firm) is trusted with two
+things: **money** and **data**. If its systems are breached, customers lose both, and the
+financial system loses trust. So regulators in every major jurisdiction make the firm's
+**Board** accountable for cyber risk.
 
 A Board can't inspect servers. It needs someone to answer one question with evidence:
 
@@ -44,20 +45,21 @@ This distinction is the key to where NIST fits.
 
 | | **Obligations** (must do — legal) | **Reference frameworks** (how to do it — voluntary) |
 |---|---|---|
-| Examples | RBI Directions, CERT-In Directions, DPDP Act & Rules | NIST CSF 2.0, NIST SP 800-53, ISO/IEC 27001 |
-| Written by | Regulators / Government of India | Standards bodies |
+| Examples | EU DORA, NYDFS 23 NYCRR 500, RBI Directions (India), MAS TRM (Singapore), PCI DSS for card data, privacy laws (GDPR, DPDP, GLBA) | NIST CSF 2.0, NIST SP 800-53, CRI Profile, ISO/IEC 27001 |
+| Written by | Regulators, legislators, card schemes | Standards bodies, industry consortia |
 | Style | Paragraphs of requirements, often principle-based ("adequate", "strong") | Structured, numbered, comprehensive control catalogs |
 | Consequence of gap | Regulatory action, penalties | Weaker security posture |
 | Changes | Frequently, and abruptly | Versioned, slower |
 
 **How banks reconcile them:** a bank maintains *one* internal control library, typically
 structured on a reference framework like NIST, and **maps every regulation onto it**.
-One control (e.g. "MFA for privileged access") can then satisfy RBI, CERT-In, ISO, and DPDP
-requirements at once. This is called a **crosswalk**, and the principle is *test once, comply many*.
+One control (e.g. "MFA for privileged access") can then satisfy DORA, NYDFS, RBI, PCI DSS
+and ISO requirements at once. This is called a **crosswalk**, and the principle is *test once, comply many*.
 
-NIST is the backbone; regulations are overlays. RBI's own 2026 cybersecurity directions
-cite NIST SP 800-53 Rev. 5 for definitions (e.g. "audit trail"). The regulator and the
-framework speak the same language.
+NIST is the backbone; regulations are **overlays**. This matters most for firms operating
+in several jurisdictions: many regulators, heavily overlapping asks, one evidence base.
+Regulators themselves lean on NIST. For example, RBI's 2026 cybersecurity directions for
+commercial banks cite NIST SP 800-53 Rev. 5 for definitions.
 
 ## 4. What NIST is
 
@@ -91,16 +93,28 @@ For every control: **assessment objectives** plus three **methods**:
 
 This is literally the assessor's playbook, and the single most important source for our agents.
 
-### 4.4 OSCAL — the machine-readable version
+### 4.4 CRI Profile — NIST CSF, specialised for financial services
+The **Cyber Risk Institute (CRI) Profile** (v2.0, Feb 2024) is a not-for-profit, industry-built
+extension of NIST CSF 2.0 for the financial sector.
+- Harmonizes 2,500+ regulatory expectations into ~300 **diagnostic statements** (control objectives).
+- Each statement is mapped to regulatory citations across jurisdictions.
+- Scaled by **impact tiers**, so a small credit union and a global bank aren't held to the same depth.
+- Usable as a common examination baseline by multiple regulators.
+
+In effect, it is a ready-made, sector-specific crosswalk hub. That makes it a natural backbone
+for a jurisdiction-agnostic FS assessment engine (licensing to be checked before redistributing its content).
+
+### 4.5 OSCAL — the machine-readable version
 NIST publishes the catalogs, baselines and assessment procedures as **OSCAL** (JSON/XML/YAML).
 Control structure is available as **data**, not just PDFs. That shapes our architecture (§7).
 
 ## 5. One requirement walked end-to-end
 
-**RBI 2026 Directions, para 110:** MFA is mandatory for privileged users of critical systems.
+**Regulatory requirement:** MFA for privileged users of critical systems. Nearly every FS
+regulator asks for this in some form (e.g. NYDFS 500.12, RBI 2026 para 110, PCI DSS req. 8).
 
 ```
-Obligation      RBI para 110 ─────────────┐
+Obligations     NYDFS 500.12 · RBI para 110 · PCI DSS 8 ─┐
                                           ▼ crosswalk
 Framework       CSF PR.AA-03  ◄──  SP 800-53 IA-2(1)  MFA to privileged accounts
                                           │
@@ -114,7 +128,7 @@ Client reality  Policy ISP-04 §3.1: "MFA for all admins"           ✅ design
                 DB admin console: local accounts, password-only     ❌
                                           │
 Verdict         IA-2(1): PARTIALLY EFFECTIVE — High
-                Breaches RBI para 110 for the DB console.
+                Gap reported once, against every mapped obligation.
                 Evidence: [ISP-04 §3.1], [pam_export.json L212], [db_console_auth.cfg L18]
 ```
 
@@ -147,7 +161,7 @@ NIST plays three distinct roles. Mixing them up is the most common design mistak
 2. **Knowledge (RAG).** The prose (control discussions, CSF implementation examples, topic
    guides such as SP 800-111 for storage encryption or SP 800-92 for log management) is retrieved to
    *interpret* a requirement in a client's context and to justify a verdict with citations.
-3. **Hub (crosswalk).** RBI, CERT-In and DPDP requirements are mapped onto NIST controls, so
+3. **Hub (crosswalk).** Regulatory overlays (DORA, NYDFS, RBI, PCI DSS, …), via the CRI Profile where possible, are mapped onto NIST controls, so
    one piece of evidence is tested once and reported against every obligation it satisfies.
 
 Client documents (policies, SOPs, config exports, logs) are a separate, untrusted, per-client corpus.
@@ -166,7 +180,8 @@ They're also retrieved, but never mixed with framework knowledge.
 | Finding / gap | A control that is missing, partial, or ineffective, with risk rating |
 | Workpaper | The documented record of how a control was tested and concluded |
 | POA&M | Plan of Action & Milestones — the remediation roadmap |
-| ITSC | IT Strategy Committee of the Board (RBI requirement) |
+| Overlay | A jurisdiction- or sector-specific set of obligations mapped onto the backbone |
+| Diagnostic statement | A CRI Profile control objective, mapped to regulatory citations |
 | OSCAL | NIST's machine-readable format for catalogs, baselines and assessments |
 
 ## Reading order (≈ in increasing depth)
@@ -174,8 +189,9 @@ They're also retrieved, but never mixed with framework knowledge.
 1. NIST CSF 2.0 core — the six functions and how subcategories read
 2. SP 800-53 Rev. 5 table of contents — get a feel for the 20 families
 3. Open `IA-2(1)` and `SC-28` in SP 800-53 and SP 800-53A side by side
-4. RBI *Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026* — Chapter V (baseline requirements)
-5. Skim the OSCAL catalog JSON for 800-53 — see the controls as data
+4. CRI Profile v2.0 — see how one diagnostic statement maps to many regulators
+5. One regulation of your choice (e.g. NYDFS Part 500 or DORA) — read it as an *overlay*
+6. Skim the OSCAL catalog JSON for 800-53 — see the controls as data
 
 ## References
 
@@ -183,5 +199,5 @@ They're also retrieved, but never mixed with framework knowledge.
 - NIST SP 800-53 Rev. 5 (Release 5.2.0, Aug 2025) — https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
 - NIST SP 800-53A Rev. 5 — https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
 - NIST OSCAL — https://pages.nist.gov/OSCAL/
-- RBI Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 (31 Jul 2026) — https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13643
-- DPDP Rules, 2025 (notified 13–14 Nov 2025; phased to May 2027) — https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+- Cyber Risk Institute Profile — https://cyberriskinstitute.org/the-profile/
+- Example overlay: RBI Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 — https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13643

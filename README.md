@@ -2,10 +2,11 @@
 
 **An autonomous multi-agent engine for regulatory cyber assessments in financial services.**
 
-Banks must prove to their Board and regulator that cyber risks are controlled. Today, consulting
-teams do this manually: they translate regulations (RBI, CERT-In, DPDP) and frameworks (NIST CSF 2.0 /
-SP 800-53) into evidence requests for dozens of people, chase answers for weeks, judge messy
-evidence by hand, and rebuild it all every engagement.
+Financial institutions must prove to their Board and their regulators that cyber risks are
+controlled. Today, consulting teams do this manually. They translate regulations and frameworks
+(NIST CSF 2.0 / SP 800-53, the CRI Profile) into evidence requests for dozens of people, chase
+answers for weeks, and judge messy evidence by hand. Then they repeat it per regulator and
+rebuild it all every engagement.
 
 This project turns that process into an event-driven system:
 - independent agents interpret requirements, elicit and assess evidence, and verify each other (maker-checker);
