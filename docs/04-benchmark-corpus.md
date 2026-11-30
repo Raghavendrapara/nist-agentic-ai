@@ -23,7 +23,7 @@ We invert it:
 world/meridian.yaml          ← single source of truth: systems, accounts, configs, processes, gap toggles
         │
         ├── generators (code)  → structured exports: IAM lists, PAM/KMS/DB/backup configs, log retention, scans, registers
-        ├── drafting (LLM + human edit) → prose: policies, standards, SOPs, minutes
+        ├── adapting (real public-domain policy text + world-model parameters) → policies, standards, SOPs, minutes
         └── labeller (code)    → ground truth per Assessment Item  (sealed)
 ```
 
@@ -63,7 +63,7 @@ world model's gap toggles or to the ground truth.
 
 ## 5. Artifact inventory (v1)
 
-**Prose (Markdown in v1):**
+**Prose (Markdown):** sourced as described in §5.1.
 - Information Security Policy (ISP-01), plus an **outdated v2** that is still lying around
 - Standards: Access Control (ISP-04), Cryptography & Key Management (ISP-06), Logging & Monitoring (ISP-07), Vulnerability & Patch Management (ISP-09)
 - Incident Response Plan (IRP-01) + escalation SOP
@@ -79,7 +79,30 @@ world model's gap toggles or to the ground truth.
 - Vulnerability scan summary; patch records
 - Incident register; access review sign-off records
 
-**Realism rules:**
+### 5.1 Where the policy text comes from: real, public-domain material, adapted
+
+Policies and standards are **not written from scratch**. They are adapted from real, published,
+NIST-aligned security policy documents:
+
+| Source | What it gives us | Licence |
+|---|---|---|
+| **US GSA IT Security Policy (CIO 2100.1) and its IT Security Procedural Guides** (Access Control, Identification & Authentication, System & Information Integrity, Configuration Management, …) | Real organisational policy: NIST SP 800-53 Rev. 5 aligned, with organisation-specific parameters, implementation statements, approvals and revision history | US federal government work: public domain |
+| **SANS / CRF policy templates** | Short, corporate-style policy skeletons (acceptable encryption, logging standard, password protection) | Free to use and customise; terms to be checked before redistributing in this repo |
+
+**Adapt, don't copy.** Real FS policies differ from a federal agency's in ways that matter:
+- **Strip NIST control IDs and reorganise by topic.** GSA guides are structured control by control.
+  A real bank's standard rarely cites `AC-2(3)`. Leaving IDs in would make the engine's mapping job artificially easy.
+- **Replace federal vocabulary** (FISMA, ATO, ISSO, PIV/HSPD-12) with FS equivalents (risk committee, system owner, MFA tokens).
+- **Take parameters from the world model, not the source text.** Values such as retention periods, MFA scope and
+  review frequency are set in `world/meridian.yaml` and written into the adapted text. **Design gaps** are edits to those statements.
+  This keeps the world model the single source of truth, and the labels stay derivable.
+
+A side benefit: LLMs may have seen the original GSA text during training. Because our adapted versions deliberately
+change key statements, the benchmark also catches an engine that "remembers" the source instead of reading the evidence.
+
+Structured exports (configs, account lists, registers) have no public real-world equivalent. They are always generated from the world model.
+
+### 5.2 Realism rules
 - Every document has an owner, version, approval date and revision history.
 - Boilerplate and irrelevant sections exist; the answer isn't always in the first paragraph.
 - Some documents reference annexes that don't exist; some are past their review date.
@@ -141,10 +164,11 @@ world_toggles: [db_console.mfa=false]
 ~3 systems × ~25 controls ≈ **150–250 Assessment Items** (determination-statement level).
 That's large enough for meaningful per-family metrics and small enough to label-check by hand.
 
-## 10. Open questions
+## 10. Decisions & open questions
 
 | # | Question | Leaning |
 |---|---|---|
-| C1 | Prose format: Markdown only, or also DOCX/PDF to exercise real parsing? | Markdown for v1; add PDF/DOCX renderings in v2 (same content, harder parsing) |
+| C1 | Prose format | ✅ **Decided: Markdown** for v1; PDF/DOCX renderings possible in v2 |
+| C4 | Policy text source | ✅ **Decided: adapt real public-domain policies** (GSA, SANS/CRF templates if licence permits), parameters from the world model (§5.1) |
 | C2 | Cloud specifics: AWS-flavoured exports, or provider-neutral? | AWS-flavoured. Realistic, recognisable, and the interviewer can sanity-check it |
 | C3 | How many benchmark variants for v1? | One base + 2 toggle variants, to detect overfitting early |
