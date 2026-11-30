@@ -35,3 +35,4 @@ include = ["knowledge*", "evals*", "engine*", "api*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
