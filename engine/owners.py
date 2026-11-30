@@ -42,10 +42,10 @@ class InboxChannel:
         folder = self.root / req.owner_id
         if not folder.is_dir():
             return None
-        files = [(str(p.relative_to(folder)), p.read_text()) for p in sorted(folder.rglob("*"))
+        files = [(str(p.relative_to(folder)), p.read_text(encoding="utf-8")) for p in sorted(folder.rglob("*"))
                  if p.is_file() and "answers" not in p.relative_to(folder).parts]
         ans = folder / "answers" / f"{req.item_key.replace('/', '_')}.txt"
-        return OwnerResponse(files, ans.read_text() if ans.exists() else None) if files or ans.exists() else None
+        return OwnerResponse(files, ans.read_text(encoding="utf-8") if ans.exists() else None) if files or ans.exists() else None
 
 
 class EvidenceSource(Protocol):

@@ -75,7 +75,7 @@ class Prompt:
     """Versioned prompt file: '<!-- version: N -->', system text, '---USER---', user template with {{vars}}."""
 
     def __init__(self, name: str):
-        raw = (PROMPTS / f"{name}.md").read_text()
+        raw = (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
         m = re.match(r"<!--\s*version:\s*(\S+)\s*-->\s*", raw)
         if not m:
             raise ValueError(f"prompt {name} has no version header")

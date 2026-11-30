@@ -34,6 +34,17 @@
         "high_severity_finding"
       ],
       "rounds": 0,
+      "maker": {
+        "verdict": "OTHER_THAN_SATISFIED",
+        "confidence": 1.0,
+        "rationale": "inactive-accounts-disabled@v1: 3 of 181 not compliant (cdubois-adm, mnguyen-adm, psingh-adm)"
+      },
+      "checker": {
+        "verdict": "OTHER_THAN_SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -49,6 +60,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "inactive-accounts-disabled@v1: all 107 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -64,6 +86,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "inactive-accounts-disabled@v1: all 85 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -79,6 +112,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "log-retention-effective@v1: all 2 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -94,6 +138,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "log-retention-effective@v1: all 2 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 0.5
     },
     {
@@ -109,6 +164,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "log-retention-effective@v1: all 2 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 0.5
     },
     {
@@ -124,6 +190,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "pam-privileged-mfa@v1: all 2 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -139,6 +216,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "pam-privileged-mfa@v1: all 2 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -154,6 +242,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "pam-privileged-mfa@v1: all 1 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -169,6 +268,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "unique-human-accounts@v1: all 160 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -184,6 +294,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "unique-human-accounts@v1: all 85 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -199,6 +320,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "unique-human-accounts@v1: all 60 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -214,6 +346,17 @@
       ],
       "reasons": [],
       "rounds": 1,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "incident-internal-reporting@v1: all 3 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -231,6 +374,17 @@
         "no_verdict"
       ],
       "rounds": 1,
+      "maker": {
+        "verdict": null,
+        "confidence": 1.0,
+        "rationale": "Needs judgment on unstructured evidence and no model is configured."
+      },
+      "checker": {
+        "verdict": null,
+        "confidence": null,
+        "rationale": null
+      },
+      "citation_issues": [],
       "citation_recall": null
     },
     {
@@ -246,6 +400,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "scan-frequency@v1: all 6 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -263,6 +428,17 @@
         "insufficient_evidence_follow_up"
       ],
       "rounds": 1,
+      "maker": {
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 1.0,
+        "rationale": "Evidence provided does not cover the assessment period, even after a targeted follow-up: scan-frequency@v1"
+      },
+      "checker": {
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -278,6 +454,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "scan-frequency@v1: all 6 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -297,6 +484,17 @@
         "high_severity_finding"
       ],
       "rounds": 0,
+      "maker": {
+        "verdict": "OTHER_THAN_SATISFIED",
+        "confidence": 1.0,
+        "rationale": "backup-jobs-encrypted@v1: 1 of 1 not compliant (cbs-nightly-backups)"
+      },
+      "checker": {
+        "verdict": "OTHER_THAN_SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -312,6 +510,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "rds-storage-encrypted@v1: all 1 compliant; s3-default-encryption@v1: all 1 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -327,6 +536,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "OTHER_THAN_SATISFIED",
+        "confidence": 1.0,
+        "rationale": "rds-storage-encrypted@v1: 1 of 1 not compliant (dp-reporting-db)"
+      },
+      "checker": {
+        "verdict": "OTHER_THAN_SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -344,6 +564,17 @@
         "no_verdict"
       ],
       "rounds": 0,
+      "maker": {
+        "verdict": null,
+        "confidence": 1.0,
+        "rationale": "Needs judgment on unstructured evidence and no model is configured."
+      },
+      "checker": {
+        "verdict": null,
+        "confidence": null,
+        "rationale": null
+      },
+      "citation_issues": [],
       "citation_recall": null
     },
     {
@@ -359,6 +590,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "load-balancer-tls-minimum@v1: all 2 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -374,6 +616,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "OTHER_THAN_SATISFIED",
+        "confidence": 1.0,
+        "rationale": "load-balancer-tls-minimum@v1: 1 of 2 not compliant (dp-ingest-nlb)"
+      },
+      "checker": {
+        "verdict": "OTHER_THAN_SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -391,6 +644,17 @@
         "insufficient_evidence_follow_up"
       ],
       "rounds": 0,
+      "maker": {
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 1.0,
+        "rationale": "No records for this system in the evidence provided."
+      },
+      "checker": {
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": null
     },
     {
@@ -406,6 +670,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "patch-remediation-sla@v1: all 2 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     },
     {
@@ -421,6 +696,17 @@
       ],
       "reasons": [],
       "rounds": 0,
+      "maker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "patch-remediation-sla@v1: all 1 compliant"
+      },
+      "checker": {
+        "verdict": "SATISFIED",
+        "confidence": 1.0,
+        "rationale": "Reviewed checks re-executed; identical results."
+      },
+      "citation_issues": [],
       "citation_recall": 1.0
     }
   ]

@@ -47,7 +47,7 @@ def decide(store: Store, item_id: str, *, actor: str, role: str, action: str, ve
         if regression_dir is not None:
             regression_dir.mkdir(parents=True, exist_ok=True)
             (regression_dir / f"{item.key.replace('/', '_')}__{item.engagement_id}.yaml").write_text(
-                yaml.safe_dump(case, sort_keys=False))
+                yaml.safe_dump(case, sort_keys=False), encoding="utf-8")
     return {"item": item.id, "final": final, "regression_case": case}
 
 

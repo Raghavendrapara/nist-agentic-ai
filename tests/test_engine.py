@@ -18,7 +18,7 @@ from tests.conftest import BASE
 
 def _corpus():
     root = BASE / "corpus"
-    return [classify(str(p.relative_to(root)), p.parts[-2], p.read_text()) for p in sorted(root.rglob("*")) if p.is_file()]
+    return [classify(str(p.relative_to(root)), p.parts[-2], p.read_text(encoding="utf-8")) for p in sorted(root.rglob("*")) if p.is_file()]
 
 
 # --------------------------------------------------------------------------- checks

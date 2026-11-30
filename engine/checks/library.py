@@ -22,7 +22,7 @@ class CheckLibrary:
         self._files: list[Check] = []
         if directory is not None:
             for p in sorted(directory.glob("*.yaml")):
-                self._files.append(Check.model_validate({**yaml.safe_load(p.read_text()), "status": "reviewed"}))
+                self._files.append(Check.model_validate({**yaml.safe_load(p.read_text(encoding="utf-8")), "status": "reviewed"}))
 
     def for_objective(self, objective: str) -> list[Check]:
         checks = [c for c in self._files if c.objective == objective]

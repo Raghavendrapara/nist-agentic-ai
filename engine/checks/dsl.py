@@ -157,7 +157,7 @@ def run_check(check: Check, bound: dict[str, list[tuple[Artifact, list[dict]]]],
                         loc = inp.locator.format_map(_Default({k: v for k, v in r.items()}))
                         rows.append({**r, "_artifact": art.path, "_loc": loc})
                 path = os.path.join(tmp, f"{inp.name}.ndjson")
-                with open(path, "w") as fh:
+                with open(path, "w", encoding="utf-8") as fh:
                     fh.write("\n".join(json.dumps(r, default=str) for r in rows))
                 con.execute(f"CREATE TABLE {inp.name} AS SELECT * FROM read_json_auto(?, format='newline_delimited')",
                             [path])

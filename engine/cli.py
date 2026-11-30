@@ -72,7 +72,7 @@ def main(argv: list[str] | None = None) -> None:
     store = _store(args.db)
 
     if args.cmd == "run":
-        scope = EngagementScope.model_validate(yaml.safe_load(args.engagement_file.read_text()))
+        scope = EngagementScope.model_validate(yaml.safe_load(args.engagement_file.read_text(encoding="utf-8")))
         engine = Engine(store, Gateway(store, GatewayConfig.from_env()), InboxChannel(args.inbox), args.vault,
                         workers=args.workers)
         eid = engine.start(scope)

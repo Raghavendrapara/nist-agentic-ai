@@ -94,20 +94,20 @@ def build_variant(variant: str, profile: dict) -> dict:
     for a in artifacts:
         p = out / "corpus" / a.path
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(a.content)
+        p.write_text(a.content, encoding="utf-8", newline="\n")  # byte-identical on Windows too
     gt = {"variant": variant, "profile": profile["name"],
           "assessment_period": f"{world.assessment.period_start}..{world.assessment.period_end}",
           "items": [lb.to_dict() for lb in labels]}
-    (out / "ground_truth.yaml").write_text(yaml.safe_dump(gt, sort_keys=False, width=120, allow_unicode=True))
-    (out / "engagement.yaml").write_text(yaml.safe_dump(engagement_scope(world, profile, variant), sort_keys=False))
+    (out / "ground_truth.yaml").write_text(yaml.safe_dump(gt, sort_keys=False, width=120, allow_unicode=True), encoding="utf-8")
+    (out / "engagement.yaml").write_text(yaml.safe_dump(engagement_scope(world, profile, variant), sort_keys=False), encoding="utf-8")
     sim = out / "simulation"
     sim.mkdir()
     (sim / "owners.yaml").write_text(yaml.safe_dump({
         "owners": [{"id": o.id, "persona": o.persona} for o in world.owners],
         "claims": [c.model_dump() for c in world.persona_claims],
-    }, sort_keys=False, width=120))
+    }, sort_keys=False, width=120), encoding="utf-8")
     owners = {o.id: o.role for o in world.owners}
-    description = yaml.safe_load(VARIANTS[variant].read_text())["description"] if VARIANTS[variant] else "Base world."
+    description = yaml.safe_load(VARIANTS[variant].read_text(encoding="utf-8"))["description"] if VARIANTS[variant] else "Base world."
     manifest = {
         "variant": variant,
         "description": description,
@@ -119,7 +119,7 @@ def build_variant(variant: str, profile: dict) -> dict:
         "requested_not_provided": sorted(world.withheld),
         "pending_policy_documents": sorted({r.doc for r in world.policy.statements.values()}),
     }
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return {"variant": variant, "items": len(labels), "artifacts": len(artifacts),
             "verdicts": Counter(lb.expected_verdict for lb in labels),
             "cases": Counter(c for lb in labels for c in lb.case_types)}
@@ -130,7 +130,7 @@ def main() -> None:
     ap.add_argument("--variant", choices=[*VARIANTS, "all"], default="all")
     ap.add_argument("--profile", default="demo")
     args = ap.parse_args()
-    profile = yaml.safe_load((HERE / "profiles" / f"{args.profile}.yaml").read_text())
+    profile = yaml.safe_load((HERE / "profiles" / f"{args.profile}.yaml").read_text(encoding="utf-8"))
     for v in (VARIANTS if args.variant == "all" else [args.variant]):
         r = build_variant(v, profile)
         verdicts = ", ".join(f"{k}={n}" for k, n in sorted(r["verdicts"].items()))

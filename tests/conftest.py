@@ -32,7 +32,7 @@ def scripted_model(disagree_on: set = frozenset(), wrong_quote: bool = False):
     for c in CheckLibrary(directory=Path("engine/checks/library")).all():
         library.setdefault(c.objective, []).append(c)
     statements = {}
-    eng = yaml.safe_load((BASE / "engagement.yaml").read_text())
+    eng = yaml.safe_load((BASE / "engagement.yaml").read_text(encoding="utf-8"))
     from knowledge.oscal import load_catalog
     cat = load_catalog()
     for o in eng["scope"]["system_objectives"] + eng["scope"]["org_objectives"]:

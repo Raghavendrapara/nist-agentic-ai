@@ -17,7 +17,7 @@ from engine.owners import EvidenceRequest, OwnerResponse
 class SimulatedOwners:
     def __init__(self, variant_dir: Path):
         self.corpus = Path(variant_dir) / "corpus"
-        sim = yaml.safe_load((Path(variant_dir) / "simulation" / "owners.yaml").read_text())
+        sim = yaml.safe_load((Path(variant_dir) / "simulation" / "owners.yaml").read_text(encoding="utf-8"))
         self.persona = {o["id"]: o["persona"] for o in sim["owners"]}
         self.claims = {(c["owner"], c["item"]): c["claim"] for c in sim["claims"]}
         self.log: list[tuple[str, str, int]] = []
@@ -27,5 +27,5 @@ class SimulatedOwners:
         if self.persona.get(req.owner_id) == "slow" and req.round == 0:
             return None  # answers only after a reminder
         folder = self.corpus / req.owner_id
-        files = [(str(p.relative_to(folder)), p.read_text()) for p in sorted(folder.rglob("*")) if p.is_file()]
+        files = [(str(p.relative_to(folder)), p.read_text(encoding="utf-8")) for p in sorted(folder.rglob("*")) if p.is_file()]
         return OwnerResponse(files=files, answer=self.claims.get((req.owner_id, req.item_key)))

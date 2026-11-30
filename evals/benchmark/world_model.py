@@ -208,10 +208,10 @@ def _set_path(doc: dict, path: str, value: Any) -> None:
 
 
 def load_world(base_path: Path, variant_path: Path | None = None) -> World:
-    raw = yaml.safe_load(base_path.read_text())
+    raw = yaml.safe_load(base_path.read_text(encoding="utf-8"))
     if variant_path is not None:
         raw = copy.deepcopy(raw)
-        variant = yaml.safe_load(variant_path.read_text())
+        variant = yaml.safe_load(variant_path.read_text(encoding="utf-8"))
         for path, value in (variant.get("set") or {}).items():
             _set_path(raw, path, value)
     return World.model_validate(raw)

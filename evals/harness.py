@@ -48,14 +48,14 @@ def run_engine(variant: str, config: GatewayConfig, provider: Provider | None = 
     library = CheckLibrary(store, directory=None) if cold else CheckLibrary(store)
     engine = Engine(store, Gateway(store, config, provider), SimulatedOwners(vd), run_dir / "vault",
                     library=library, workers=workers)
-    eid = engine.start(EngagementScope.model_validate(yaml.safe_load((vd / "engagement.yaml").read_text())))
+    eid = engine.start(EngagementScope.model_validate(yaml.safe_load((vd / "engagement.yaml").read_text(encoding="utf-8"))))
     engine.run(eid)
     write_outputs(store, eid, run_dir / "out")
     return store, eid, run_dir
 
 
 def score(store: Store, eid: str, variant: str) -> dict:
-    gt = {i["item"]: i for i in yaml.safe_load((OUT / variant / "ground_truth.yaml").read_text())["items"]}
+    gt = {i["item"]: i for i in yaml.safe_load((OUT / variant / "ground_truth.yaml").read_text(encoding="utf-8"))["items"]}
     rows, c = [], Counter()
     for it in store.items(eid):
         exp = gt[it.key]
@@ -70,6 +70,9 @@ def score(store: Store, eid: str, variant: str) -> dict:
                      "state": it.state.value, "auto_closed": auto, "method": out["method"],
                      "cases": exp["case_types"], "reasons": it.data.get("escalation_reasons", []),
                      "rounds": it.data.get("round", 0),
+                     "maker": {k: (it.data.get("maker") or {}).get(k) for k in ("verdict", "confidence", "rationale")},
+                     "checker": {k: (it.data.get("checker") or {}).get(k) for k in ("verdict", "confidence", "rationale")},
+                     "citation_issues": it.data.get("citation_issues", []),
                      "citation_recall": (len(expected_ops & cited) / len(expected_ops)) if expected_ops and v else None})
         c["decided"] += v is not None
         c["correct"] += ok
@@ -120,6 +123,18 @@ def to_markdown(res: dict, label: str) -> str:
     for r in res["items"]:
         out.append(f"| {r['item']} | {r['expected']} | {r['verdict'] or '—'} | {'✅' if r['correct'] else '❌'} | "
                    f"{r['state']} | {r['method']} | {', '.join(r['reasons'])} |")
+    judged = [r for r in res["items"] if r["method"] == "llm" or not r["correct"]]
+    if judged:
+        out += ["", "## Model-judged items and misses", ""]
+        for r in judged:
+            mk, ck = r["maker"], r["checker"]
+            out += [f"### {r['item']} — expected {r['expected']}, engine {r['verdict'] or 'none'} "
+                    f"{'✅' if r['correct'] else '❌'}", "",
+                    f"- **Maker** ({mk.get('verdict')}, confidence {mk.get('confidence')}): {mk.get('rationale')}",
+                    f"- **Checker** ({ck.get('verdict')}, confidence {ck.get('confidence')}): {ck.get('rationale')}"]
+            if r["citation_issues"]:
+                out.append(f"- **Citation issues:** {'; '.join(r['citation_issues'])}")
+            out.append("")
     return "\n".join(out) + "\n"
 
 
@@ -145,8 +160,8 @@ def main() -> None:
         store, eid, run_dir = run_engine(v, config, cold=args.cold)
         res = score(store, eid, v)
         stem = f"{v}__{config.provider}{'__cold' if args.cold else ''}"
-        (RESULTS / f"{stem}.json").write_text(json.dumps(res, indent=2, default=str) + "\n")
-        (RESULTS / f"{stem}.md").write_text(to_markdown(res, label))
+        (RESULTS / f"{stem}.json").write_text(json.dumps(res, indent=2, default=str) + "\n", encoding="utf-8")
+        (RESULTS / f"{stem}.md").write_text(to_markdown(res, label), encoding="utf-8")
         m = res["metrics"]
         print(f"[{v}] accuracy {m['accuracy']} (decided {m['accuracy_when_decided']}, coverage {m['verdict_coverage']}) "
               f"| gaps R={m['gap_recall']} P={m['gap_precision']} | false-satisfied {m['false_satisfied']} "

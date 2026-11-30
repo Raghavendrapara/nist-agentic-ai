@@ -10,7 +10,7 @@ from evals.benchmark.oracle import Evidence, label_all
 from evals.benchmark.world_model import _set_path, load_world
 from knowledge.oscal import load_catalog
 
-PROFILE = yaml.safe_load((build.HERE / "profiles" / "demo.yaml").read_text())
+PROFILE = yaml.safe_load((build.HERE / "profiles" / "demo.yaml").read_text(encoding="utf-8"))
 
 
 def _labels(variant):
@@ -31,7 +31,7 @@ def test_rendering_is_deterministic(variant):
 @pytest.mark.parametrize("variant", list(build.VARIANTS))
 def test_committed_corpus_matches_world_model(variant):
     """Generated outputs are never hand-edited: they must equal a fresh render."""
-    manifest = json.loads((build.OUT / variant / "manifest.json").read_text())
+    manifest = json.loads((build.OUT / variant / "manifest.json").read_text(encoding="utf-8"))
     _, artifacts, _ = _labels(variant)
     fresh = {a.path: hashlib.sha256(a.content.encode()).hexdigest() for a in artifacts}
     assert fresh == {a["path"]: a["sha256"] for a in manifest["artifacts"]}

@@ -113,7 +113,7 @@ def load_catalog() -> Catalog:
 @lru_cache(maxsize=None)
 def load_baseline(level: str) -> frozenset[str]:
     """Control IDs selected by an SP 800-53B baseline ('low' | 'moderate' | 'high')."""
-    profile = json.loads(_fetch(BASELINE_URLS[level]).read_text())["profile"]
+    profile = json.loads(_fetch(BASELINE_URLS[level]).read_text(encoding="utf-8"))["profile"]
     return frozenset(
         cid
         for imp in profile.get("imports", [])

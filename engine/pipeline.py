@@ -50,11 +50,11 @@ class EvidenceVault:
         p = self.root / engagement_id / sha
         if not p.exists():
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(content)
+            p.write_text(content, encoding="utf-8")
         return sha
 
     def get(self, engagement_id: str, sha: str) -> str:
-        return (self.root / engagement_id / sha).read_text()
+        return (self.root / engagement_id / sha).read_text(encoding="utf-8")
 
 
 class Engine:
@@ -65,7 +65,7 @@ class Engine:
         self.vault = EvidenceVault(vault_dir)
         self.library = library if library is not None else CheckLibrary(store)
         self.catalog = catalog or load_catalog()
-        self.plans = yaml.safe_load(PLANS.read_text())
+        self.plans = yaml.safe_load(PLANS.read_text(encoding="utf-8"))
         self.max_followups = max_followups
         self.router = router or RouterConfig()
         self._scopes: dict[str, EngagementScope] = {}
@@ -267,7 +267,7 @@ class Engine:
             existing = self.library.for_objective(item.objective_id)
             if existing:
                 return existing
-            example = Check.model_validate({**yaml.safe_load(EXAMPLE_CHECK.read_text()), "status": "reviewed"})
+            example = Check.model_validate({**yaml.safe_load(EXAMPLE_CHECK.read_text(encoding="utf-8")), "status": "reviewed"})
             structures = [describe_structure(a) for a in structured]
             error = None
             for _ in range(2):  # one repair round with the execution errors

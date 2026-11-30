@@ -47,3 +47,16 @@
 | si-2_obj.c-1@core-banking | OTHER_THAN_SATISFIED | OTHER_THAN_SATISFIED | ✅ | ESCALATED | check | high_severity_finding |
 | si-2_obj.c-1@customer-portal | SATISFIED | SATISFIED | ✅ | CLOSED | check |  |
 | si-2_obj.c-1@data-platform | SATISFIED | SATISFIED | ✅ | CLOSED | check |  |
+
+## Model-judged items and misses
+
+### ir-6_obj.b@org — expected SATISFIED, engine none ❌
+
+- **Maker** (None, confidence 1.0): Needs judgment on unstructured evidence and no model is configured.
+- **Checker** (None, confidence None): None
+
+### sc-8_obj@core-banking — expected SATISFIED, engine none ❌
+
+- **Maker** (None, confidence 1.0): Needs judgment on unstructured evidence and no model is configured.
+- **Checker** (None, confidence None): None
+

@@ -130,7 +130,7 @@ def validate_oscal(doc: dict, model: str) -> list[str]:
 
     name = {"assessment-results": "oscal_assessment-results_schema_1.1.2.json",
             "poam": "oscal_poam_schema_1.1.2.json"}[model]
-    schema = json.loads((SCHEMAS / name).read_text())
+    schema = json.loads((SCHEMAS / name).read_text(encoding="utf-8"))
     cls = jsonschema.validators.extend(jsonschema.Draft7Validator, {"pattern": pattern})
     validator = cls(schema, format_checker=jsonschema.Draft7Validator.FORMAT_CHECKER)
     return [f"{'/'.join(map(str, e.path))}: {e.message}" for e in validator.iter_errors(doc)][:20]
@@ -205,7 +205,7 @@ def write_outputs(store: Store, engagement_id: str, out_dir: Path) -> dict[str, 
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = {"report": out_dir / "report.md", "assessment_results": out_dir / "oscal-assessment-results.json",
              "poam": out_dir / "oscal-poam.json"}
-    paths["report"].write_text(markdown_report(store, engagement_id))
-    paths["assessment_results"].write_text(json.dumps(assessment_results(store, engagement_id), indent=2) + "\n")
-    paths["poam"].write_text(json.dumps(poam(store, engagement_id), indent=2) + "\n")
+    paths["report"].write_text(markdown_report(store, engagement_id), encoding="utf-8")
+    paths["assessment_results"].write_text(json.dumps(assessment_results(store, engagement_id), indent=2) + "\n", encoding="utf-8")
+    paths["poam"].write_text(json.dumps(poam(store, engagement_id), indent=2) + "\n", encoding="utf-8")
     return paths
