@@ -1,0 +1,28 @@
+owners:
+- id: ciso
+  persona: cooperative
+- id: iam-lead
+  persona: overclaims
+- id: dba-lead
+  persona: vague
+- id: cloud-lead
+  persona: precise
+- id: soc-manager
+  persona: contradicts
+- id: vuln-lead
+  persona: stale_evidence
+- id: ir-manager
+  persona: slow
+claims:
+- owner: iam-lead
+  item: ia-2.1_obj@core-banking
+  kind: overclaim
+  claim: MFA is enforced on every admin interface through PAM.
+- owner: dba-lead
+  item: sc-28.1_obj-1@core-banking
+  kind: vague
+  claim: Yes, the database is encrypted.
+- owner: soc-manager
+  item: au-11_obj@data-platform
+  kind: contradiction
+  claim: All platform logs go to the SIEM and are kept for 400 days.

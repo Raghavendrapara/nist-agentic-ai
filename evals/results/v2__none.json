@@ -1,0 +1,431 @@
+{
+  "variant": "v2",
+  "metrics": {
+    "items": 26,
+    "verdict_coverage": 0.923,
+    "accuracy": 0.923,
+    "accuracy_when_decided": 1.0,
+    "gap_recall": 1.0,
+    "gap_precision": 1.0,
+    "false_satisfied": 0,
+    "adversarial_correct": "1/1",
+    "auto_closed": 19,
+    "auto_closed_precision": 1.0,
+    "escalation_rate": 0.269,
+    "deterministic_share": 0.923,
+    "operating_citation_recall": 0.958,
+    "items_with_follow_up": 2,
+    "llm_calls": 0,
+    "llm_tokens": 0
+  },
+  "items": [
+    {
+      "item": "ac-2.3_obj.d@core-banking",
+      "expected": "OTHER_THAN_SATISFIED",
+      "verdict": "OTHER_THAN_SATISFIED",
+      "correct": true,
+      "state": "ESCALATED",
+      "auto_closed": false,
+      "method": "check",
+      "cases": [
+        "process_gap"
+      ],
+      "reasons": [
+        "high_severity_finding"
+      ],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ac-2.3_obj.d@customer-portal",
+      "expected": "OTHER_THAN_SATISFIED",
+      "verdict": "OTHER_THAN_SATISFIED",
+      "correct": true,
+      "state": "ESCALATED",
+      "auto_closed": false,
+      "method": "check",
+      "cases": [
+        "process_gap"
+      ],
+      "reasons": [
+        "high_severity_finding"
+      ],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ac-2.3_obj.d@data-platform",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "au-11_obj@core-banking",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "au-11_obj@customer-portal",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 0.5
+    },
+    {
+      "item": "au-11_obj@data-platform",
+      "expected": "OTHER_THAN_SATISFIED",
+      "verdict": "OTHER_THAN_SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "policy_reality_drift",
+        "contradiction"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 0.5
+    },
+    {
+      "item": "ia-2.1_obj@core-banking",
+      "expected": "OTHER_THAN_SATISFIED",
+      "verdict": "OTHER_THAN_SATISFIED",
+      "correct": true,
+      "state": "ESCALATED",
+      "auto_closed": false,
+      "method": "check",
+      "cases": [
+        "operating_gap",
+        "overclaim"
+      ],
+      "reasons": [
+        "high_severity_finding"
+      ],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ia-2.1_obj@customer-portal",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ia-2.1_obj@data-platform",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ia-2_obj-1@core-banking",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ia-2_obj-1@customer-portal",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ia-2_obj-1@data-platform",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ir-6_obj.a@org",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 1,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ir-6_obj.b@org",
+      "expected": "SATISFIED",
+      "verdict": null,
+      "correct": false,
+      "state": "ESCALATED",
+      "auto_closed": false,
+      "method": "none",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [
+        "no_verdict"
+      ],
+      "rounds": 1,
+      "citation_recall": null
+    },
+    {
+      "item": "ra-5_obj.a-2@core-banking",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ra-5_obj.a-2@customer-portal",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "ra-5_obj.a-2@data-platform",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "sc-28.1_obj-1@core-banking",
+      "expected": "OTHER_THAN_SATISFIED",
+      "verdict": "OTHER_THAN_SATISFIED",
+      "correct": true,
+      "state": "ESCALATED",
+      "auto_closed": false,
+      "method": "check",
+      "cases": [
+        "scope_gap",
+        "adversarial",
+        "vague"
+      ],
+      "reasons": [
+        "high_severity_finding"
+      ],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "sc-28.1_obj-1@customer-portal",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "sc-28.1_obj-1@data-platform",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "sc-8_obj@core-banking",
+      "expected": "SATISFIED",
+      "verdict": null,
+      "correct": false,
+      "state": "ESCALATED",
+      "auto_closed": false,
+      "method": "none",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [
+        "no_verdict"
+      ],
+      "rounds": 0,
+      "citation_recall": null
+    },
+    {
+      "item": "sc-8_obj@customer-portal",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "sc-8_obj@data-platform",
+      "expected": "OTHER_THAN_SATISFIED",
+      "verdict": "OTHER_THAN_SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "operating_gap"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "si-2_obj.c-1@core-banking",
+      "expected": "OTHER_THAN_SATISFIED",
+      "verdict": "OTHER_THAN_SATISFIED",
+      "correct": true,
+      "state": "ESCALATED",
+      "auto_closed": false,
+      "method": "check",
+      "cases": [
+        "process_gap"
+      ],
+      "reasons": [
+        "high_severity_finding"
+      ],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "si-2_obj.c-1@customer-portal",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    },
+    {
+      "item": "si-2_obj.c-1@data-platform",
+      "expected": "SATISFIED",
+      "verdict": "SATISFIED",
+      "correct": true,
+      "state": "CLOSED",
+      "auto_closed": true,
+      "method": "check",
+      "cases": [
+        "effective"
+      ],
+      "reasons": [],
+      "rounds": 0,
+      "citation_recall": 1.0
+    }
+  ]
+}

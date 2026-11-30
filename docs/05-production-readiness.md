@@ -125,6 +125,6 @@ retention, TLS settings) and run the engine against it. **An assessment tool tha
 
 | Tier | What | Status |
 |---|---|---|
-| **Build (v1)** | Item state machine + outbox; planner, elicitation, check author/runner + check library, prose extractor, assessor, verifier, escalation router; model gateway (routing, budgets, pseudonymisation, tracing); upload source; OSCAL Assessment Results + POA&M export; API with OIDC/RBAC; minimal UI; Docker Compose; CI eval gate | Benchmark and NIST knowledge layer done; engine next |
+| **Build (v1)** | Item state machine + outbox; planner, elicitation, check author/runner + check library, assessor, verifier, escalation router; model gateway (routing, budgets, pseudonymisation, tracing); upload source; OSCAL Assessment Results + POA&M export; API with RBAC; CLI; Docker Compose; CI eval gate | **Done**, except OIDC (header auth in the demo) and a UI beyond Swagger. Status table in the README. |
 | **Seam + stub** | AWS / IdP / ITSM connectors; Helm chart + Terraform module; PDF and screenshot ingestion (one path implemented); full findings lifecycle; sampling table; client control library mapping UI | Interfaces defined in the architecture |
 | **Document only** | Air-gapped install guide, multi-region DR, platform SOC 2 readiness, forwarding platform logs to the client's SIEM | This document |

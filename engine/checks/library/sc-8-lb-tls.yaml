@@ -1,0 +1,20 @@
+id: load-balancer-tls-minimum
+version: 1
+objective: sc-8_obj
+description: Load balancer listeners only negotiate TLS 1.2 or higher.
+inputs:
+  - name: listeners
+    format: json
+    rows: Listeners
+    fields: [LoadBalancerName, System, SslPolicy]
+    locator: "$.Listeners[?(@.LoadBalancerName=='{LoadBalancerName}')].SslPolicy"
+  - name: policies
+    format: json
+    rows: SslPolicies
+    fields: [Name, SslProtocols]
+    locator: "$.SslPolicies[?(@.Name=='{Name}')].SslProtocols"
+population: |
+  SELECT l.LoadBalancerName AS subject, l._artifact, l._loc,
+         coalesce(NOT (list_contains(p.SslProtocols, 'TLSv1') OR list_contains(p.SslProtocols, 'TLSv1.1')), false) AS ok
+  FROM listeners l LEFT JOIN policies p ON p.Name = l.SslPolicy
+  WHERE l.System = '{system}'

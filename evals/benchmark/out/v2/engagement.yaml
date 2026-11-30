@@ -1,0 +1,74 @@
+engagement: meridian-v2
+client: Meridian Financial Group
+period:
+  start: '2026-04-01'
+  end: '2026-09-30'
+as_of: '2026-10-15'
+systems:
+- id: core-banking
+  name: Core Banking Platform
+  criticality: high
+- id: customer-portal
+  name: Customer Portal and Mobile Banking
+  criticality: high
+- id: data-platform
+  name: Data and Analytics Platform
+  criticality: moderate
+owners:
+- id: ciso
+  role: Chief Information Security Officer
+  name: Elena Varga
+- id: iam-lead
+  role: IAM Lead
+  name: Daniel Osei
+- id: dba-lead
+  role: Database Administration Lead
+  name: Priya Raman
+- id: cloud-lead
+  role: Cloud and Network Platform Lead
+  name: Tomas Herrera
+- id: soc-manager
+  role: SOC Manager
+  name: Grace Liu
+- id: vuln-lead
+  role: Vulnerability Management Lead
+  name: Marcus Bell
+- id: ir-manager
+  role: Incident Response Manager
+  name: Hannah Fischer
+parameters:
+  odp:
+    ac-02.03_odp.01: 24 hours
+    ac-02.03_odp.02: 90 days
+    au-11_odp: 365 days
+    ir-06_odp.01: 1 hour
+    ir-06_odp.02: the primary financial regulator and affected customers, as required
+      by law
+    ra-05_odp.02: at least every 31 days
+    si-02_odp: 15 days for critical and 30 days for high-severity updates
+    sc-08_odp: confidentiality and integrity
+    sc-28.01_odp.01: customer, account and transaction data
+    sc-28.01_odp.02: all production data stores and their backups
+  values:
+    inactivity_days: 90
+    disable_within_hours: 24
+    log_retention_days: 365
+    internal_report_hours: 1.0
+    scan_interval_days: 31
+    patch_sla_days:
+      critical: 15
+      high: 30
+    min_tls: '1.2'
+scope:
+  system_objectives:
+  - ia-2_obj-1
+  - ia-2.1_obj
+  - ac-2.3_obj.d
+  - sc-28.1_obj-1
+  - sc-8_obj
+  - au-11_obj
+  - ra-5_obj.a-2
+  - si-2_obj.c-1
+  org_objectives:
+  - ir-6_obj.a
+  - ir-6_obj.b

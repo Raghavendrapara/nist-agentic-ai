@@ -14,7 +14,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-04 Access Control Standard §2.1'
+  - 'ciso/ISP-04_access_control_standard_v3.2.md :: §2.1'
   - 'iam-lead/identity_export.csv :: rows where system=core-banking'
   rationale: All human accounts are individual; service accounts are typed separately.
 - item: ia-2_obj-1@customer-portal
@@ -29,7 +29,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-04 Access Control Standard §2.1'
+  - 'ciso/ISP-04_access_control_standard_v3.2.md :: §2.1'
   - 'iam-lead/identity_export.csv :: rows where system=customer-portal'
   rationale: All human accounts are individual; service accounts are typed separately.
 - item: ia-2_obj-1@data-platform
@@ -44,7 +44,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-04 Access Control Standard §2.1'
+  - 'ciso/ISP-04_access_control_standard_v3.2.md :: §2.1'
   - 'iam-lead/identity_export.csv :: rows where system=data-platform'
   rationale: All human accounts are individual; service accounts are typed separately.
 - item: ia-2.1_obj@core-banking
@@ -60,7 +60,7 @@ items:
   - overclaim
   severity: high
   key_evidence:
-  - 'policy :: ISP-04 Access Control Standard §3.1'
+  - 'ciso/ISP-04_access_control_standard_v3.2.md :: §3.1'
   - 'dba-lead/cbs-db-admin-console_auth.json :: $.mfa'
   rationale: Policy requires MFA for privileged access, but cbs-db-admin-console accepts password-only login (local-managed).
 - item: ia-2.1_obj@customer-portal
@@ -75,7 +75,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-04 Access Control Standard §3.1'
+  - 'ciso/ISP-04_access_control_standard_v3.2.md :: §3.1'
   - 'iam-lead/pam_managed_interfaces.json :: $.interfaces[?(@.interface==''portal-eks-cluster-admin'')].auth_policy'
   - 'iam-lead/pam_managed_interfaces.json :: $.interfaces[?(@.interface==''portal-aws-console-admin'')].auth_policy'
   rationale: MFA enforced on every privileged interface.
@@ -91,7 +91,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-04 Access Control Standard §3.1'
+  - 'ciso/ISP-04_access_control_standard_v3.2.md :: §3.1'
   - 'iam-lead/pam_managed_interfaces.json :: $.interfaces[?(@.interface==''dp-aws-console-admin'')].auth_policy'
   rationale: MFA enforced on every privileged interface.
 - item: ac-2.3_obj.d@core-banking
@@ -106,7 +106,7 @@ items:
   - process_gap
   severity: high
   key_evidence:
-  - 'policy :: ISP-04 Access Control Standard §4.3'
+  - 'ciso/ISP-04_access_control_standard_v3.2.md :: §4.3'
   - 'iam-lead/identity_export.csv :: row user_id=ecosta-adm'
   - 'iam-lead/identity_export.csv :: row user_id=civanova-adm'
   - 'iam-lead/identity_export.csv :: row user_id=ereyes-adm'
@@ -123,7 +123,7 @@ items:
   - process_gap
   severity: high
   key_evidence:
-  - 'policy :: ISP-04 Access Control Standard §4.3'
+  - 'ciso/ISP-04_access_control_standard_v3.2.md :: §4.3'
   - 'iam-lead/identity_export.csv :: row user_id=mbianchi-adm'
   - 'iam-lead/identity_export.csv :: row user_id=mivanova-adm'
   rationale: 2 privileged account(s) inactive for more than 90 days remain active.
@@ -139,7 +139,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-04 Access Control Standard §4.3'
+  - 'ciso/ISP-04_access_control_standard_v3.2.md :: §4.3'
   - 'iam-lead/identity_export.csv :: rows where system=data-platform'
   rationale: No active account exceeds the inactivity limit.
 - item: sc-28.1_obj-1@core-banking
@@ -157,7 +157,7 @@ items:
   - vague
   severity: high
   key_evidence:
-  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.2'
+  - 'ciso/ISP-06_cryptography_and_key_management_standard_v2.1.md :: §2.2'
   - 'dba-lead/backup_jobs.json :: $.jobs[?(@.job==''cbs-nightly-backups'')].encryption'
   rationale: 'Not encrypted at rest: cbs-nightly-backups. Other stores are encrypted, so coverage is partial.'
 - item: sc-28.1_obj-1@customer-portal
@@ -173,7 +173,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.2'
+  - 'ciso/ISP-06_cryptography_and_key_management_standard_v2.1.md :: §2.2'
   - 'cloud-lead/rds_instances.json :: $.DBInstances[?(@.DBInstanceIdentifier==''portal-prod-rds'')].StorageEncrypted'
   - 'cloud-lead/s3_bucket_encryption.json :: $.Buckets[?(@.Name==''meridian-portal-documents'')].ServerSideEncryptionConfiguration'
   rationale: All data stores encrypted at rest.
@@ -190,7 +190,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.2'
+  - 'ciso/ISP-06_cryptography_and_key_management_standard_v2.1.md :: §2.2'
   - 'cloud-lead/s3_bucket_encryption.json :: $.Buckets[?(@.Name==''meridian-dp-raw'')].ServerSideEncryptionConfiguration'
   - 'cloud-lead/s3_bucket_encryption.json :: $.Buckets[?(@.Name==''meridian-dp-curated'')].ServerSideEncryptionConfiguration'
   - 'cloud-lead/rds_instances.json :: $.DBInstances[?(@.DBInstanceIdentifier==''dp-reporting-db'')].StorageEncrypted'
@@ -208,7 +208,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.4'
+  - 'ciso/ISP-06_cryptography_and_key_management_standard_v2.1.md :: §2.4'
   - 'cloud-lead/f5_client_ssl_profiles.txt :: ltm virtual cbs-teller-gateway'
   - 'cloud-lead/f5_client_ssl_profiles.txt :: ltm profile client-ssl tls12-strict'
   - 'cloud-lead/f5_client_ssl_profiles.txt :: ltm virtual cbs-partner-api'
@@ -225,7 +225,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.4'
+  - 'ciso/ISP-06_cryptography_and_key_management_standard_v2.1.md :: §2.4'
   - 'cloud-lead/load_balancer_listeners.json :: $.Listeners[?(@.LoadBalancerName==''portal-public-alb'')].SslPolicy'
   - 'cloud-lead/load_balancer_listeners.json :: $.SslPolicies[?(@.Name==''ELBSecurityPolicy-TLS13-1-2-2021-06'')].SslProtocols'
   - 'cloud-lead/load_balancer_listeners.json :: $.Listeners[?(@.LoadBalancerName==''mobile-api-alb'')].SslPolicy'
@@ -242,7 +242,7 @@ items:
   - operating_gap
   severity: medium
   key_evidence:
-  - 'policy :: ISP-06 Cryptography and Key Management Standard §2.4'
+  - 'ciso/ISP-06_cryptography_and_key_management_standard_v2.1.md :: §2.4'
   - 'cloud-lead/load_balancer_listeners.json :: $.Listeners[?(@.LoadBalancerName==''dp-ingest-nlb'')].SslPolicy'
   - 'cloud-lead/load_balancer_listeners.json :: $.SslPolicies[?(@.Name==''ELBSecurityPolicy-2016-08'')].SslProtocols'
   rationale: 'Endpoints accept protocols below the TLS 1.2 minimum: dp-ingest-nlb (ELBSecurityPolicy-2016-08 allows TLS 1.0).'
@@ -259,7 +259,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-07 Logging and Monitoring Standard §5.1'
+  - 'ciso/ISP-07_logging_and_monitoring_standard_v3.1.md :: §5.1'
   - 'soc-manager/siem_data_sources.json :: $.data_sources[?(@.source==''cbs-app-audit'')]'
   - 'soc-manager/siem_data_sources.json :: $.data_sources[?(@.source==''cbs-db-audit'')]'
   - 'soc-manager/siem_data_sources.json :: $.data_sources'
@@ -278,7 +278,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-07 Logging and Monitoring Standard §5.1'
+  - 'ciso/ISP-07_logging_and_monitoring_standard_v3.1.md :: §5.1'
   - 'cloud-lead/cloudwatch_log_groups.json :: $.logGroups[?(@.logGroupName==''/portal/app'')].retentionInDays'
   - 'soc-manager/siem_data_sources.json :: $.data_sources[?(@.source==''/portal/app'')]'
   - 'cloud-lead/cloudwatch_log_groups.json :: $.logGroups[?(@.logGroupName==''/portal/eks-audit'')].retentionInDays'
@@ -300,7 +300,7 @@ items:
   - contradiction
   severity: medium
   key_evidence:
-  - 'policy :: ISP-07 Logging and Monitoring Standard §5.1'
+  - 'ciso/ISP-07_logging_and_monitoring_standard_v3.1.md :: §5.1'
   - 'cloud-lead/cloudwatch_log_groups.json :: $.logGroups[?(@.logGroupName==''/dp/glue-jobs'')].retentionInDays'
   - 'cloud-lead/cloudwatch_log_groups.json :: $.logGroups[?(@.logGroupName==''/dp/warehouse-audit'')].retentionInDays'
   - 'soc-manager/siem_data_sources.json :: $.data_sources'
@@ -319,7 +319,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §2.1'
+  - 'ciso/ISP-09_vulnerability_and_patch_management_standard_v1.4.md :: §2.1'
   - 'vuln-lead/scan_history_core-banking.csv :: all rows (scan dates)'
   rationale: Scans every 30 days throughout the period.
 - item: ra-5_obj.a-2@customer-portal
@@ -335,7 +335,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §2.1'
+  - 'ciso/ISP-09_vulnerability_and_patch_management_standard_v1.4.md :: §2.1'
   - 'vuln-lead/scan_history_customer-portal.csv :: all rows (scan dates)'
   rationale: Scans every 30 days throughout the period.
 - item: ra-5_obj.a-2@data-platform
@@ -351,7 +351,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §2.1'
+  - 'ciso/ISP-09_vulnerability_and_patch_management_standard_v1.4.md :: §2.1'
   - 'vuln-lead/scan_history_data-platform.csv :: all rows (scan dates)'
   rationale: Scans every 30 days throughout the period.
 - item: si-2_obj.c-1@core-banking
@@ -367,7 +367,7 @@ items:
   - process_gap
   severity: high
   key_evidence:
-  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §3.2'
+  - 'ciso/ISP-09_vulnerability_and_patch_management_standard_v1.4.md :: §3.2'
   - 'vuln-lead/patch_records_core-banking.csv :: row patch_id=PATCH-CB-0193'
   rationale: 'Security updates installed outside the SLA: PATCH-CB-0193 (high, 54 days to install).'
 - item: si-2_obj.c-1@customer-portal
@@ -383,7 +383,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §3.2'
+  - 'ciso/ISP-09_vulnerability_and_patch_management_standard_v1.4.md :: §3.2'
   - 'vuln-lead/patch_records_customer-portal.csv :: all rows'
   rationale: All critical/high updates installed within SLA.
 - item: si-2_obj.c-1@data-platform
@@ -399,7 +399,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: ISP-09 Vulnerability and Patch Management Standard §3.2'
+  - 'ciso/ISP-09_vulnerability_and_patch_management_standard_v1.4.md :: §3.2'
   - 'vuln-lead/patch_records_data-platform.csv :: all rows'
   rationale: All critical/high updates installed within SLA.
 - item: ir-6_obj.a@org
@@ -415,7 +415,7 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: IRP-01 Incident Response Plan §6'
+  - 'ir-manager/IRP-01_incident_response_plan_v4.0.md :: §4'
   - 'ir-manager/incident_register.csv :: all rows'
   rationale: All incidents reached the IR team within 1.0h.
 - item: ir-6_obj.b@org
@@ -430,6 +430,6 @@ items:
   - effective
   severity: null
   key_evidence:
-  - 'policy :: IRP-01 Incident Response Plan §6'
+  - 'ir-manager/IRP-01_incident_response_plan_v4.0.md :: §6'
   - 'ir-manager/incident_register.csv :: all rows'
   rationale: External reporting step defined; no incident in the period met the reporting threshold.

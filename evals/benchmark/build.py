@@ -5,7 +5,9 @@
 
 Outputs (deterministic, safe to commit):
     evals/benchmark/out/<variant>/corpus/<owner>/<file>   what the client hands over
+    evals/benchmark/out/<variant>/engagement.yaml         engagement scope: the engine's other input
     evals/benchmark/out/<variant>/ground_truth.yaml       sealed: never readable by the engine
+    evals/benchmark/out/<variant>/simulation/owners.yaml  eval-only: how simulated owners behave
     evals/benchmark/out/<variant>/manifest.json           provenance and hashes
 """
 
@@ -59,6 +61,24 @@ def validate(world: World, profile: dict, catalog: Catalog, artifacts: list[Arti
     return errors
 
 
+def engagement_scope(world: World, profile: dict, variant: str) -> dict:
+    """What a real engagement starts with: scope, period, owners and agreed parameter values.
+
+    Parameter values are the client's organization-defined parameters (ODPs), as documented in their
+    policies and agreed at planning. Nothing here reveals the state of any control.
+    """
+    return {
+        "engagement": f"meridian-{variant}",
+        "client": world.firm.name,
+        "period": {"start": world.assessment.period_start.isoformat(), "end": world.assessment.period_end.isoformat()},
+        "as_of": world.assessment.as_of.isoformat(),
+        "systems": [{"id": s.id, "name": s.name, "criticality": s.criticality} for s in world.systems],
+        "owners": [{"id": o.id, "role": o.role, "name": o.name} for o in world.owners],
+        "parameters": {"odp": dict(world.policy.params), "values": world.policy.values.model_dump()},
+        "scope": {"system_objectives": profile["system_objectives"], "org_objectives": profile.get("org_objectives", [])},
+    }
+
+
 def build_variant(variant: str, profile: dict) -> dict:
     world = load_world(WORLD, VARIANTS[variant])
     catalog = load_catalog()
@@ -79,6 +99,13 @@ def build_variant(variant: str, profile: dict) -> dict:
           "assessment_period": f"{world.assessment.period_start}..{world.assessment.period_end}",
           "items": [lb.to_dict() for lb in labels]}
     (out / "ground_truth.yaml").write_text(yaml.safe_dump(gt, sort_keys=False, width=120, allow_unicode=True))
+    (out / "engagement.yaml").write_text(yaml.safe_dump(engagement_scope(world, profile, variant), sort_keys=False))
+    sim = out / "simulation"
+    sim.mkdir()
+    (sim / "owners.yaml").write_text(yaml.safe_dump({
+        "owners": [{"id": o.id, "persona": o.persona} for o in world.owners],
+        "claims": [c.model_dump() for c in world.persona_claims],
+    }, sort_keys=False, width=120))
     owners = {o.id: o.role for o in world.owners}
     description = yaml.safe_load(VARIANTS[variant].read_text())["description"] if VARIANTS[variant] else "Base world."
     manifest = {

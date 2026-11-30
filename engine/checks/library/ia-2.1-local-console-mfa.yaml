@@ -1,0 +1,14 @@
+id: local-console-mfa
+version: 1
+objective: ia-2.1_obj
+description: Administrative consoles that authenticate locally (outside PAM) still enforce MFA.
+inputs:
+  - name: consoles
+    format: json
+    rows: "[@]"
+    fields: [console, system, auth_source, mfa.enabled]
+    locator: "$.mfa"
+population: |
+  SELECT console AS subject, _artifact, _loc, coalesce(mfa_enabled, false) AS ok
+  FROM consoles
+  WHERE system = '{system}'

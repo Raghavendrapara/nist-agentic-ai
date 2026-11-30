@@ -1,0 +1,14 @@
+id: pam-privileged-mfa
+version: 1
+objective: ia-2.1_obj
+description: Every privileged interface brokered by the PAM vault enforces a second authentication factor.
+inputs:
+  - name: pam
+    format: json
+    rows: interfaces
+    fields: [system, interface, auth_policy.enforced]
+    locator: "$.interfaces[?(@.interface=='{interface}')].auth_policy"
+population: |
+  SELECT interface AS subject, _artifact, _loc, coalesce(auth_policy_enforced, false) AS ok
+  FROM pam
+  WHERE system = '{system}'

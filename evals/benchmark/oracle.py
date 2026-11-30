@@ -231,13 +231,13 @@ def _si2(w: World, s: System, ev: Evidence) -> Outcome:
 @rule("ir-6_obj.a")
 def _ir6a(w: World, s: None, ev: Evidence) -> Outcome:
     if not ev.has("incident_register"):
-        return _insufficient("No incident register provided.", ["incident_reporting"])
+        return _insufficient("No incident register provided.", ["incident_internal"])
     limit = w.policy.values.internal_report_hours
     slow = [i for i in w.incidents if i.reported_to_ir_hours > limit]
     if slow:
-        return Outcome(OTS, ["process_gap"], [f"incident/{i.id}" for i in slow], ["incident_reporting"],
+        return Outcome(OTS, ["process_gap"], [f"incident/{i.id}" for i in slow], ["incident_internal"],
                        f"{len(slow)} incident(s) reported to the IR team later than {limit}h.")
-    return Outcome(SAT, ["effective"], ["incident_register"], ["incident_reporting"],
+    return Outcome(SAT, ["effective"], ["incident_register"], ["incident_internal"],
                    f"All incidents reached the IR team within {limit}h.")
 
 
@@ -275,13 +275,11 @@ def label_all(world: World, profile: dict, catalog: Catalog, evidence: Evidence)
         claim = claims.get(item)
         if claim and (claim.kind == "vague" or out.verdict != SAT):
             cases.append(claim.kind)
-        policy_locs = [f"policy :: {world.policy.statements[p].doc} §{world.policy.statements[p].section}"
-                       for p in out.policy]
         labels.append(Label(
             item=item, objective=obj_id, control=Catalog.display_id(obj.control_id),
             control_title=catalog.title(obj.control_id), system=system.id if system else "org",
             statement=obj.render(world.policy.params), expected_verdict=out.verdict,
             acceptable_alternates=out.alternates, case_types=cases, severity=_severity(out.verdict, system),
-            key_evidence=policy_locs + evidence.locate(out.fact_keys), rationale=out.rationale,
+            key_evidence=evidence.locate([f"policy/{p}" for p in out.policy] + out.fact_keys), rationale=out.rationale,
         ))
     return labels

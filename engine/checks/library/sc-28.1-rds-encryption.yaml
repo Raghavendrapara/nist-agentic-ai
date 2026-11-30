@@ -1,0 +1,14 @@
+id: rds-storage-encrypted
+version: 1
+objective: sc-28.1_obj-1
+description: Managed relational database instances have storage encryption enabled.
+inputs:
+  - name: dbs
+    format: json
+    rows: DBInstances
+    fields: [DBInstanceIdentifier, System, StorageEncrypted]
+    locator: "$.DBInstances[?(@.DBInstanceIdentifier=='{DBInstanceIdentifier}')].StorageEncrypted"
+population: |
+  SELECT DBInstanceIdentifier AS subject, _artifact, _loc, coalesce(StorageEncrypted, false) AS ok
+  FROM dbs
+  WHERE System = '{system}'

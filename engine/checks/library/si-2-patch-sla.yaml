@@ -1,0 +1,16 @@
+id: patch-remediation-sla
+version: 1
+objective: si-2_obj.c-1
+description: Critical and high security updates were installed within the remediation SLA (open items count against today).
+inputs:
+  - name: patches
+    format: csv
+    fields: [patch_id, system, severity, vendor_released, installed]
+    locator: "row patch_id={patch_id}"
+population: |
+  SELECT patch_id AS subject, _artifact, _loc,
+         date_diff('day', TRY_CAST(vendor_released AS DATE),
+                   coalesce(TRY_CAST(installed AS DATE), DATE '{as_of}'))
+           <= CASE severity WHEN 'critical' THEN {v[patch_sla_days][critical]} ELSE {v[patch_sla_days][high]} END AS ok
+  FROM patches
+  WHERE system = '{system}' AND severity IN ('critical', 'high')

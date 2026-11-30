@@ -1,0 +1,14 @@
+id: oracle-tde-tablespaces
+version: 1
+objective: sc-28.1_obj-1
+description: Every tablespace of the production Oracle database is TDE-encrypted.
+inputs:
+  - name: dbs
+    format: json
+    rows: "databases[].{database: database, system: system, unencrypted_tablespaces: length(tablespaces[?encrypted!='YES'])}"
+    fields: [database, system]
+    locator: "$.databases[?(@.database=='{database}')].tablespaces"
+population: |
+  SELECT database AS subject, _artifact, _loc, unencrypted_tablespaces = 0 AS ok
+  FROM dbs
+  WHERE system = '{system}'

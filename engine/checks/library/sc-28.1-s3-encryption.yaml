@@ -1,0 +1,14 @@
+id: s3-default-encryption
+version: 1
+objective: sc-28.1_obj-1
+description: Object storage buckets have default server-side encryption configured.
+inputs:
+  - name: buckets
+    format: json
+    rows: "Buckets[].{Name: Name, System: System, algorithm: ServerSideEncryptionConfiguration.Rules[0].ApplyServerSideEncryptionByDefault.SSEAlgorithm}"
+    fields: [Name, System]
+    locator: "$.Buckets[?(@.Name=='{Name}')].ServerSideEncryptionConfiguration"
+population: |
+  SELECT Name AS subject, _artifact, _loc, coalesce(algorithm IN ('aws:kms', 'aws:kms:dsse', 'AES256'), false) AS ok
+  FROM buckets
+  WHERE System = '{system}'

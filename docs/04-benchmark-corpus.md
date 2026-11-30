@@ -201,8 +201,8 @@ solve it alone. The messy slice makes the LLM earn its place and tests the routi
 
 | Evidence | Form | What it tests |
 |---|---|---|
-| **Policies and standards** | PDF rendered from the adapted public-domain text (§5.1), with headers, footers and revision tables | Extraction with exact section anchors; design gaps written in prose |
-| **Superseded policy** | An older version still in the evidence set | Picking the current, approved version |
+| **Policies and standards** | ✅ Markdown with document control, numbered sections and revision history, rendered from the world model ([`policies.py`](../evals/benchmark/policies.py)). Pending: adapted public-domain text, PDF rendering | Section-anchored retrieval and citation; design gap in prose (IR-6(b)) |
+| **Superseded policy** | ✅ ISP-07 v2.0 (180-day retention) beside v3.1 (365 days) | Retrieval excludes superseded versions |
 | **Console screenshot** | Image of an admin console's MFA settings page | Multimodal extraction; screenshot vs. export corroboration |
 | **Owner answers** | Email-style replies generated from `persona_claims` | Vague-answer detection, overclaim vs. evidence, contradiction between owners |
 | **Platform self-assessment** | The platform as a fourth system ([05 §9](05-production-readiness.md#9-dogfooding-assess-ourselves)) | Dogfooding |

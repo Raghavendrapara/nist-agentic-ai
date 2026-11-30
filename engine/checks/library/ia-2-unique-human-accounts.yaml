@@ -1,0 +1,14 @@
+id: unique-human-accounts
+version: 1
+objective: ia-2_obj-1
+description: Every active interactive account on the system belongs to exactly one person (no shared logins, no duplicate IDs).
+inputs:
+  - name: ids
+    format: csv
+    fields: [user_id, account_type, system, status]
+    locator: "row user_id={user_id}"
+population: |
+  SELECT user_id AS subject, _artifact, _loc,
+         account_type <> 'shared' AND count(*) OVER (PARTITION BY user_id) = 1 AS ok
+  FROM ids
+  WHERE system = '{system}' AND status = 'active' AND account_type IN ('human', 'shared')

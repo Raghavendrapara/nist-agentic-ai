@@ -1,0 +1,14 @@
+id: warehouse-encrypted
+version: 1
+objective: sc-28.1_obj-1
+description: Analytics warehouse clusters are encrypted at rest.
+inputs:
+  - name: clusters
+    format: json
+    rows: Clusters
+    fields: [ClusterIdentifier, System, Encrypted]
+    locator: "$.Clusters[?(@.ClusterIdentifier=='{ClusterIdentifier}')].Encrypted"
+population: |
+  SELECT ClusterIdentifier AS subject, _artifact, _loc, coalesce(Encrypted, false) AS ok
+  FROM clusters
+  WHERE System = '{system}'

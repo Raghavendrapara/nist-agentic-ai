@@ -1,0 +1,19 @@
+id: scan-frequency
+version: 1
+objective: ra-5_obj.a-2
+description: Authenticated scans ran throughout the assessment period with no gap longer than the required interval.
+inputs:
+  - name: scans
+    format: csv
+    fields: [scan_id, system, started]
+    locator: "row scan_id={scan_id}"
+coverage: |
+  SELECT count(*) = 0 OR max(TRY_CAST(started AS DATE)) >= DATE '{period_start}'
+  FROM scans WHERE system = '{system}'
+population: |
+  WITH s AS (SELECT scan_id, _artifact, _loc, TRY_CAST(started AS DATE) AS d FROM scans WHERE system = '{system}'),
+       w AS (SELECT *, lag(d) OVER (ORDER BY d) AS prev FROM s)
+  SELECT scan_id AS subject, _artifact, _loc,
+         prev IS NULL OR date_diff('day', prev, d) <= {v[scan_interval_days]} AS ok
+  FROM w
+  WHERE d BETWEEN DATE '{period_start}' AND DATE '{period_end}'

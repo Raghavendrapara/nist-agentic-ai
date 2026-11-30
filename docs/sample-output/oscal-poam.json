@@ -1,0 +1,123 @@
+{
+  "plan-of-action-and-milestones": {
+    "uuid": "72320e98-9d04-58a2-86e1-5ae2fd6a0f66",
+    "metadata": {
+      "title": "POA&M \u2014 Meridian Financial Group",
+      "last-modified": "2026-10-15T00:00:00Z",
+      "version": "1.0",
+      "oscal-version": "1.1.2"
+    },
+    "poam-items": [
+      {
+        "uuid": "d78cecf5-d0e0-5b03-811f-26733172995d",
+        "title": "Remediate AC-2(3) on core-banking",
+        "description": "inactive-accounts-disabled@v1: 3 of 181 not compliant (psato-adm, hsmith-adm, mkowalski-adm)",
+        "props": [
+          {
+            "name": "severity",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "high"
+          },
+          {
+            "name": "objective-id",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "ac-2.3_obj.d"
+          },
+          {
+            "name": "decision-status",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "pending_review"
+          }
+        ]
+      },
+      {
+        "uuid": "656d4fe6-de2e-58c1-9671-82d4d98a7164",
+        "title": "Remediate AU-11 on data-platform",
+        "description": "log-retention-effective@v1: 2 of 2 not compliant (/dp/glue-jobs, /dp/warehouse-audit)",
+        "props": [
+          {
+            "name": "severity",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "medium"
+          },
+          {
+            "name": "objective-id",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "au-11_obj"
+          },
+          {
+            "name": "decision-status",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "final"
+          }
+        ]
+      },
+      {
+        "uuid": "30f49684-6e97-5766-bcb5-fc2d19ebfd14",
+        "title": "Remediate IA-2(1) on core-banking",
+        "description": "local-console-mfa@v1: 1 of 1 not compliant (cbs-db-admin-console)",
+        "props": [
+          {
+            "name": "severity",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "high"
+          },
+          {
+            "name": "objective-id",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "ia-2.1_obj"
+          },
+          {
+            "name": "decision-status",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "pending_review"
+          }
+        ]
+      },
+      {
+        "uuid": "43ea7719-e932-5df0-b36f-94168d7be03a",
+        "title": "Remediate SC-28(1) on core-banking",
+        "description": "backup-jobs-encrypted@v1: 1 of 1 not compliant (cbs-nightly-backups)",
+        "props": [
+          {
+            "name": "severity",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "high"
+          },
+          {
+            "name": "objective-id",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "sc-28.1_obj-1"
+          },
+          {
+            "name": "decision-status",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "pending_review"
+          }
+        ]
+      },
+      {
+        "uuid": "4209f29b-b7b2-5dda-898b-a42736dfe17a",
+        "title": "Remediate SC-8 on data-platform",
+        "description": "load-balancer-tls-minimum@v1: 1 of 2 not compliant (dp-ingest-nlb)",
+        "props": [
+          {
+            "name": "severity",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "medium"
+          },
+          {
+            "name": "objective-id",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "sc-8_obj"
+          },
+          {
+            "name": "decision-status",
+            "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+            "value": "final"
+          }
+        ]
+      }
+    ]
+  }
+}

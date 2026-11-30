@@ -1,0 +1,32 @@
+id: log-retention-effective
+version: 1
+objective: au-11_obj
+description: Every log source of the system is retained for the required period, locally or via active SIEM forwarding.
+inputs:
+  - name: groups
+    format: json
+    rows: logGroups
+    fields: [logGroupName, retentionInDays, tags.system]
+    locator: "$.logGroups[?(@.logGroupName=='{logGroupName}')].retentionInDays"
+  - name: siem_sources
+    format: json
+    rows: data_sources
+    fields: [source, system, status]
+    locator: "$.data_sources[?(@.source=='{source}')]"
+  - name: siem_cfg
+    format: json
+    rows: "[siem]"
+    fields: [retention_days]
+    locator: "$.siem.retention_days"
+population: |
+  WITH srcs AS (
+    SELECT logGroupName AS name, retentionInDays AS local_days, _artifact, _loc FROM groups WHERE tags_system = '{system}'
+    UNION ALL
+    SELECT source, NULL, _artifact, _loc FROM siem_sources
+    WHERE system = '{system}' AND source NOT IN (SELECT logGroupName FROM groups)
+  )
+  SELECT s.name AS subject, s._artifact, s._loc,
+         greatest(coalesce(s.local_days, 0),
+                  CASE WHEN EXISTS (SELECT 1 FROM siem_sources f WHERE f.source = s.name AND f.status = 'active')
+                       THEN (SELECT max(retention_days) FROM siem_cfg) ELSE 0 END) >= {v[log_retention_days]} AS ok
+  FROM srcs s

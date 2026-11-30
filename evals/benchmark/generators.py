@@ -104,7 +104,7 @@ def identities(world: World, rng: random.Random) -> list[Artifact]:
             sys_rows.append([f"svc-{sys.id}-{i + 1:02d}", f"Service account {i + 1}", "service", "IT Operations",
                              sys.id, "service", "no", "n/a", "active", "", "", created().isoformat()])
         for i in range(ids.shared_human):
-            sys_rows.append([f"{sys.id}-shared-{i + 1}", "Shared operator login", "human", depts[0], sys.id,
+            sys_rows.append([f"{sys.id}-shared-{i + 1}", "Operator login", "shared", depts[0], sys.id,
                              "user", "no", "no", "active", as_of.isoformat(), "", created().isoformat()])
         rng.shuffle(sys_rows)
         rows.extend(sys_rows)
@@ -244,7 +244,8 @@ def logging(world: World, rng: random.Random) -> list[Artifact]:
             key = f"log_source/{sys.id}/{ls.name}"
             if ls.platform == "cloudwatch":
                 groups.append({"logGroupName": ls.name, "retentionInDays": ls.retention_days,
-                               "storedBytes": rng.randint(5, 900) * 1_000_000_000})
+                               "storedBytes": rng.randint(5, 900) * 1_000_000_000,
+                               "tags": {"system": sys.id, "data-classification": "internal"}})
                 cw.point(key, f"$.logGroups[?(@.logGroupName=='{ls.name}')].retentionInDays")
             if ls.siem_forwarded:
                 sources.append({"source": ls.name, "system": sys.id, "transport": ls.platform, "status": "active"})
@@ -315,7 +316,12 @@ def incidents(world: World, rng: random.Random) -> list[Artifact]:
     return [art]
 
 
-GENERATORS = [identities, admin_interfaces, data_stores, endpoints, logging, vulnerability, incidents]
+def policies(world: World, rng: random.Random) -> list[Artifact]:
+    from .policies import render_policies  # local import: policies.py imports Artifact from here
+    return render_policies(world, rng)
+
+
+GENERATORS = [identities, admin_interfaces, data_stores, endpoints, logging, vulnerability, incidents, policies]
 
 
 def render(world: World, variant: str) -> tuple[list[Artifact], dict[str, list[str]]]:

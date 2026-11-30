@@ -3,22 +3,38 @@
     {
       "logGroupName": "/portal/app",
       "retentionInDays": 400,
-      "storedBytes": 610000000000
+      "storedBytes": 610000000000,
+      "tags": {
+        "system": "customer-portal",
+        "data-classification": "internal"
+      }
     },
     {
       "logGroupName": "/portal/eks-audit",
       "retentionInDays": 400,
-      "storedBytes": 749000000000
+      "storedBytes": 749000000000,
+      "tags": {
+        "system": "customer-portal",
+        "data-classification": "internal"
+      }
     },
     {
       "logGroupName": "/dp/glue-jobs",
       "retentionInDays": 90,
-      "storedBytes": 285000000000
+      "storedBytes": 285000000000,
+      "tags": {
+        "system": "data-platform",
+        "data-classification": "internal"
+      }
     },
     {
       "logGroupName": "/dp/warehouse-audit",
       "retentionInDays": 90,
-      "storedBytes": 236000000000
+      "storedBytes": 236000000000,
+      "tags": {
+        "system": "data-platform",
+        "data-classification": "internal"
+      }
     }
   ]
 }

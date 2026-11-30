@@ -65,7 +65,7 @@
     {
       "path": "cloud-lead/cloudwatch_log_groups.json",
       "owner": "Cloud and Network Platform Lead",
-      "sha256": "3894523ed5aca5bdfe1b4307f80d03641a456b49909e3907c4df450c78823655"
+      "sha256": "cdcf5d70c3835697636c3d71abc899c4d72d55065ec393fd70e9b2533cfa811d"
     },
     {
       "path": "soc-manager/siem_data_sources.json",
@@ -101,6 +101,36 @@
       "path": "ir-manager/incident_register.csv",
       "owner": "Incident Response Manager",
       "sha256": "1109092e233cee18a11a6c55fa807986f8bcaa7293c759b9e5b45ee8b9f3821a"
+    },
+    {
+      "path": "ciso/ISP-04_access_control_standard_v3.2.md",
+      "owner": "Chief Information Security Officer",
+      "sha256": "20ca31a774e5c5cf0f3ae073be9ecfd8c225852f4a2595ef3bed9882d166de8f"
+    },
+    {
+      "path": "ciso/ISP-06_cryptography_and_key_management_standard_v2.1.md",
+      "owner": "Chief Information Security Officer",
+      "sha256": "26cc09f64ce49ab6989c7345f33dffa36ee6911783d18ce4a520a8ae9bab3513"
+    },
+    {
+      "path": "ciso/ISP-07_logging_and_monitoring_standard_v3.1.md",
+      "owner": "Chief Information Security Officer",
+      "sha256": "5b97f56aec7ac3052d4cc43df39c1f46fc1602de6dc9515e850ffd4c9c6bd9a0"
+    },
+    {
+      "path": "ciso/ISP-09_vulnerability_and_patch_management_standard_v1.4.md",
+      "owner": "Chief Information Security Officer",
+      "sha256": "b91dfe2b8877590475f7743376501eb458b69f07ac42041d08b93167c8263867"
+    },
+    {
+      "path": "ir-manager/IRP-01_incident_response_plan_v4.0.md",
+      "owner": "Incident Response Manager",
+      "sha256": "10363d8883ac673b1caa476ff3cd08f55629973e53187ee686213044c3a0ec95"
+    },
+    {
+      "path": "ciso/ISP-07_logging_and_monitoring_standard_v2.0.md",
+      "owner": "Chief Information Security Officer",
+      "sha256": "be953908603999e640c54b13292d687f26f9f9fbd64c6fb2589d5453b553000b"
     }
   ],
   "requested_not_provided": [

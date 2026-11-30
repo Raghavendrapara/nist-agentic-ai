@@ -1,0 +1,1781 @@
+{
+  "assessment-results": {
+    "uuid": "d3186f5d-15fa-5063-9621-e7faacbf0e30",
+    "metadata": {
+      "title": "Assessment results \u2014 Meridian Financial Group",
+      "last-modified": "2026-10-15T00:00:00Z",
+      "version": "1.0",
+      "oscal-version": "1.1.2"
+    },
+    "import-ap": {
+      "href": "#assessment-plan-meridian-base"
+    },
+    "results": [
+      {
+        "uuid": "28500a24-2612-5cc0-93c3-837932e6e643",
+        "title": "NIST SP 800-53 assessment 2026-04-01 to 2026-09-30",
+        "description": "Automated assessment by nist-agentic-ai; engagement meridian-base.",
+        "start": "2026-04-01T00:00:00Z",
+        "end": "2026-09-30T00:00:00Z",
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "include-controls": [
+                {
+                  "control-id": "ac-2.3"
+                },
+                {
+                  "control-id": "au-11"
+                },
+                {
+                  "control-id": "ia-2"
+                },
+                {
+                  "control-id": "ia-2.1"
+                },
+                {
+                  "control-id": "ir-6"
+                },
+                {
+                  "control-id": "ra-5"
+                },
+                {
+                  "control-id": "sc-28.1"
+                },
+                {
+                  "control-id": "sc-8"
+                },
+                {
+                  "control-id": "si-2"
+                }
+              ]
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": "83b056cf-5133-5fe3-96de-807b7ea3b921",
+            "title": "ac-2.3_obj.d@core-banking",
+            "description": "inactive-accounts-disabled@v1: 3 of 181 not compliant (psato-adm, hsmith-adm, mkowalski-adm)",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=psato-adm"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=hsmith-adm"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=mkowalski-adm"
+              }
+            ]
+          },
+          {
+            "uuid": "b1e2e4e3-b227-5485-b7d1-a8f2ef1f42d0",
+            "title": "ac-2.3_obj.d@customer-portal",
+            "description": "inactive-accounts-disabled@v1: all 107 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=eahmed"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=livanova"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=mcosta"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=svc-customer-portal-12"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=atanaka3"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=esato2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=nmehta2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=zmehta"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=svc-customer-portal-05"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=anovak"
+              }
+            ]
+          },
+          {
+            "uuid": "bb9f4b79-3a6f-5712-b9e0-e614be27af8d",
+            "title": "ac-2.3_obj.d@data-platform",
+            "description": "inactive-accounts-disabled@v1: all 85 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=ajohnson3"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=smoreau2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=svc-data-platform-15"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=arossi"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=svc-data-platform-14"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=svc-data-platform-07"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=mlopez"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=rahmed"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=akim2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=rsato2"
+              }
+            ]
+          },
+          {
+            "uuid": "b492cfbf-1693-5409-a460-5bef0e35074c",
+            "title": "au-11_obj@core-banking",
+            "description": "log-retention-effective@v1: all 2 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/soc-manager/siem_data_sources.json",
+                "description": "$.data_sources[?(@.source=='cbs-app-audit')]"
+              },
+              {
+                "href": "evidence/soc-manager/siem_data_sources.json",
+                "description": "$.data_sources[?(@.source=='cbs-db-audit')]"
+              }
+            ]
+          },
+          {
+            "uuid": "d6e9089e-7f32-51b9-8f62-8f04eed90db0",
+            "title": "au-11_obj@customer-portal",
+            "description": "log-retention-effective@v1: all 2 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/cloud-lead/cloudwatch_log_groups.json",
+                "description": "$.logGroups[?(@.logGroupName=='/portal/app')].retentionInDays"
+              },
+              {
+                "href": "evidence/cloud-lead/cloudwatch_log_groups.json",
+                "description": "$.logGroups[?(@.logGroupName=='/portal/eks-audit')].retentionInDays"
+              }
+            ]
+          },
+          {
+            "uuid": "adea7982-034e-5d3d-8a7a-f755d30f9422",
+            "title": "au-11_obj@data-platform",
+            "description": "log-retention-effective@v1: 2 of 2 not compliant (/dp/glue-jobs, /dp/warehouse-audit)",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/cloud-lead/cloudwatch_log_groups.json",
+                "description": "$.logGroups[?(@.logGroupName=='/dp/glue-jobs')].retentionInDays"
+              },
+              {
+                "href": "evidence/cloud-lead/cloudwatch_log_groups.json",
+                "description": "$.logGroups[?(@.logGroupName=='/dp/warehouse-audit')].retentionInDays"
+              }
+            ]
+          },
+          {
+            "uuid": "5fc0b990-18da-5621-8da9-7de3743f5fd3",
+            "title": "ia-2.1_obj@core-banking",
+            "description": "local-console-mfa@v1: 1 of 1 not compliant (cbs-db-admin-console)",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/dba-lead/cbs-db-admin-console_auth.json",
+                "description": "$.mfa"
+              }
+            ]
+          },
+          {
+            "uuid": "b4e650a2-cbc5-5758-8fbe-53889b3be206",
+            "title": "ia-2.1_obj@customer-portal",
+            "description": "pam-privileged-mfa@v1: all 2 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/iam-lead/pam_managed_interfaces.json",
+                "description": "$.interfaces[?(@.interface=='portal-eks-cluster-admin')].auth_policy"
+              },
+              {
+                "href": "evidence/iam-lead/pam_managed_interfaces.json",
+                "description": "$.interfaces[?(@.interface=='portal-aws-console-admin')].auth_policy"
+              }
+            ]
+          },
+          {
+            "uuid": "ff0438fb-c486-5da0-a001-ba3796e99dd2",
+            "title": "ia-2.1_obj@data-platform",
+            "description": "pam-privileged-mfa@v1: all 1 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/iam-lead/pam_managed_interfaces.json",
+                "description": "$.interfaces[?(@.interface=='dp-aws-console-admin')].auth_policy"
+              }
+            ]
+          },
+          {
+            "uuid": "e3dfb363-b96e-5609-a721-6b24f7c59bd7",
+            "title": "ia-2_obj-1@core-banking",
+            "description": "unique-human-accounts@v1: all 160 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=epatel"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=cfischer"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=rlopez"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=ntanaka"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=akowalski3"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=zjohnson"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=kkowalski"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=nsmith"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=cjohnson"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=anguyen-adm"
+              }
+            ]
+          },
+          {
+            "uuid": "de36d769-0b90-560a-91a2-18bd861cfd8c",
+            "title": "ia-2_obj-1@customer-portal",
+            "description": "unique-human-accounts@v1: all 85 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=eahmed"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=livanova"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=mcosta"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=atanaka3"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=esato2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=nmehta2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=anovak"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=areyes"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=mmensah2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=nnovak"
+              }
+            ]
+          },
+          {
+            "uuid": "3b60545d-a3cd-512c-9a71-3e421b393274",
+            "title": "ia-2_obj-1@data-platform",
+            "description": "unique-human-accounts@v1: all 60 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=ajohnson3"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=smoreau2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=arossi"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=mlopez"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=rahmed"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=akim2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=rsato2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=slarsen"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=olarsen2"
+              },
+              {
+                "href": "evidence/iam-lead/identity_export.csv",
+                "description": "row user_id=njohnson"
+              }
+            ]
+          },
+          {
+            "uuid": "1725242e-b0e3-599c-a44c-fd98eb3b6781",
+            "title": "ir-6_obj.a@org",
+            "description": "incident-internal-reporting@v1: all 3 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/ir-manager/incident_register.csv",
+                "description": "row incident_id=INC-2026-0042"
+              },
+              {
+                "href": "evidence/ir-manager/incident_register.csv",
+                "description": "row incident_id=INC-2026-0057"
+              },
+              {
+                "href": "evidence/ir-manager/incident_register.csv",
+                "description": "row incident_id=INC-2026-0063"
+              }
+            ]
+          },
+          {
+            "uuid": "3654abca-0b1b-5837-828a-dd2f7f460ff4",
+            "title": "ra-5_obj.a-2@core-banking",
+            "description": "scan-frequency@v1: all 6 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/vuln-lead/scan_history_core-banking.csv",
+                "description": "row scan_id=SCAN-CO-0004"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_core-banking.csv",
+                "description": "row scan_id=SCAN-CO-0005"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_core-banking.csv",
+                "description": "row scan_id=SCAN-CO-0006"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_core-banking.csv",
+                "description": "row scan_id=SCAN-CO-0007"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_core-banking.csv",
+                "description": "row scan_id=SCAN-CO-0008"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_core-banking.csv",
+                "description": "row scan_id=SCAN-CO-0009"
+              }
+            ]
+          },
+          {
+            "uuid": "ea9b5dd5-aaca-5859-a013-b16daae984fa",
+            "title": "ra-5_obj.a-2@customer-portal",
+            "description": "Evidence provided does not cover the assessment period, even after a targeted follow-up: scan-frequency@v1",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/vuln-lead/scan_history_core-banking.csv",
+                "description": "scan-frequency coverage"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_customer-portal.csv",
+                "description": "scan-frequency coverage"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_data-platform.csv",
+                "description": "scan-frequency coverage"
+              }
+            ]
+          },
+          {
+            "uuid": "9422ed05-4178-515c-8056-52ad3329da9a",
+            "title": "ra-5_obj.a-2@data-platform",
+            "description": "scan-frequency@v1: all 6 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/vuln-lead/scan_history_data-platform.csv",
+                "description": "row scan_id=SCAN-DA-0004"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_data-platform.csv",
+                "description": "row scan_id=SCAN-DA-0005"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_data-platform.csv",
+                "description": "row scan_id=SCAN-DA-0006"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_data-platform.csv",
+                "description": "row scan_id=SCAN-DA-0007"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_data-platform.csv",
+                "description": "row scan_id=SCAN-DA-0008"
+              },
+              {
+                "href": "evidence/vuln-lead/scan_history_data-platform.csv",
+                "description": "row scan_id=SCAN-DA-0009"
+              }
+            ]
+          },
+          {
+            "uuid": "c37eea7e-8bfd-5130-af17-287321b4f2d3",
+            "title": "sc-28.1_obj-1@core-banking",
+            "description": "backup-jobs-encrypted@v1: 1 of 1 not compliant (cbs-nightly-backups)",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/dba-lead/backup_jobs.json",
+                "description": "$.jobs[?(@.job=='cbs-nightly-backups')].encryption"
+              }
+            ]
+          },
+          {
+            "uuid": "9c526af9-e61d-5503-aa43-8d18258c7f55",
+            "title": "sc-28.1_obj-1@customer-portal",
+            "description": "rds-storage-encrypted@v1: all 1 compliant; s3-default-encryption@v1: all 1 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/cloud-lead/rds_instances.json",
+                "description": "$.DBInstances[?(@.DBInstanceIdentifier=='portal-prod-rds')].StorageEncrypted"
+              },
+              {
+                "href": "evidence/cloud-lead/s3_bucket_encryption.json",
+                "description": "$.Buckets[?(@.Name=='meridian-portal-documents')].ServerSideEncryptionConfiguration"
+              }
+            ]
+          },
+          {
+            "uuid": "4da9effc-89bb-5413-9c3c-e10d5a1eb728",
+            "title": "sc-28.1_obj-1@data-platform",
+            "description": "rds-storage-encrypted@v1: all 1 compliant; s3-default-encryption@v1: all 2 compliant; warehouse-encrypted@v1: all 1 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/cloud-lead/rds_instances.json",
+                "description": "$.DBInstances[?(@.DBInstanceIdentifier=='dp-reporting-db')].StorageEncrypted"
+              },
+              {
+                "href": "evidence/cloud-lead/s3_bucket_encryption.json",
+                "description": "$.Buckets[?(@.Name=='meridian-dp-raw')].ServerSideEncryptionConfiguration"
+              },
+              {
+                "href": "evidence/cloud-lead/s3_bucket_encryption.json",
+                "description": "$.Buckets[?(@.Name=='meridian-dp-curated')].ServerSideEncryptionConfiguration"
+              },
+              {
+                "href": "evidence/cloud-lead/redshift_clusters.json",
+                "description": "$.Clusters[?(@.ClusterIdentifier=='dp-warehouse')].Encrypted"
+              }
+            ]
+          },
+          {
+            "uuid": "77926473-672c-56e1-bcd3-d8d05c10f837",
+            "title": "sc-8_obj@customer-portal",
+            "description": "load-balancer-tls-minimum@v1: all 2 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/cloud-lead/load_balancer_listeners.json",
+                "description": "$.Listeners[?(@.LoadBalancerName=='portal-public-alb')].SslPolicy"
+              },
+              {
+                "href": "evidence/cloud-lead/load_balancer_listeners.json",
+                "description": "$.Listeners[?(@.LoadBalancerName=='mobile-api-alb')].SslPolicy"
+              }
+            ]
+          },
+          {
+            "uuid": "0d836c75-480d-54a6-b4a3-7fc8e38071f5",
+            "title": "sc-8_obj@data-platform",
+            "description": "load-balancer-tls-minimum@v1: 1 of 2 not compliant (dp-ingest-nlb)",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/cloud-lead/load_balancer_listeners.json",
+                "description": "$.Listeners[?(@.LoadBalancerName=='dp-ingest-nlb')].SslPolicy"
+              }
+            ]
+          },
+          {
+            "uuid": "96868bee-0d53-52bf-9d00-b951fe00ac44",
+            "title": "si-2_obj.c-1@core-banking",
+            "description": "No records for this system in the evidence provided.",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ]
+          },
+          {
+            "uuid": "1001f772-50b9-571d-82ef-99cb63edf1a0",
+            "title": "si-2_obj.c-1@customer-portal",
+            "description": "patch-remediation-sla@v1: all 2 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/vuln-lead/patch_records_customer-portal.csv",
+                "description": "row patch_id=PATCH-CP-0442"
+              },
+              {
+                "href": "evidence/vuln-lead/patch_records_customer-portal.csv",
+                "description": "row patch_id=PATCH-CP-0457"
+              }
+            ]
+          },
+          {
+            "uuid": "2ef9cca1-8b2f-589d-afc0-25d4654a8ed4",
+            "title": "si-2_obj.c-1@data-platform",
+            "description": "patch-remediation-sla@v1: all 1 compliant",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-10-15T00:00:00Z",
+            "props": [
+              {
+                "name": "assessment-method",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "check"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "href": "evidence/vuln-lead/patch_records_data-platform.csv",
+                "description": "row patch_id=PATCH-DP-0118"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "uuid": "69a23434-e448-52a1-a809-bf2a4f3a89fb",
+            "title": "AC-2(3) Disable Accounts \u2014 core-banking",
+            "description": "accounts are disabled within 24 hours when the accounts have been inactive for 90 days.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "OTHER_THAN_SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "pending_review"
+              },
+              {
+                "name": "severity",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "high"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ac-2.3_obj.d",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "core-banking"
+                }
+              ],
+              "status": {
+                "state": "not-satisfied",
+                "reason": "fail"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "83b056cf-5133-5fe3-96de-807b7ea3b921"
+              }
+            ]
+          },
+          {
+            "uuid": "3400c37b-5f8f-5141-99fd-15ca354be473",
+            "title": "AC-2(3) Disable Accounts \u2014 customer-portal",
+            "description": "accounts are disabled within 24 hours when the accounts have been inactive for 90 days.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ac-2.3_obj.d",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "customer-portal"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "b1e2e4e3-b227-5485-b7d1-a8f2ef1f42d0"
+              }
+            ]
+          },
+          {
+            "uuid": "78c50474-811b-56d0-a006-5a6f46a5ff2f",
+            "title": "AC-2(3) Disable Accounts \u2014 data-platform",
+            "description": "accounts are disabled within 24 hours when the accounts have been inactive for 90 days.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ac-2.3_obj.d",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "data-platform"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "bb9f4b79-3a6f-5712-b9e0-e614be27af8d"
+              }
+            ]
+          },
+          {
+            "uuid": "9fc76a1a-1e1b-5c6d-a325-c60f99c1d7fe",
+            "title": "AU-11 Audit Record Retention \u2014 core-banking",
+            "description": "audit records are retained for 365 days to provide support for after-the-fact investigations of incidents and to meet regulatory and organizational information retention requirements.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "au-11_obj",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "core-banking"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "b492cfbf-1693-5409-a460-5bef0e35074c"
+              }
+            ]
+          },
+          {
+            "uuid": "5a237d1f-2681-59a0-ba5e-1e227f23b52b",
+            "title": "AU-11 Audit Record Retention \u2014 customer-portal",
+            "description": "audit records are retained for 365 days to provide support for after-the-fact investigations of incidents and to meet regulatory and organizational information retention requirements.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "au-11_obj",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "customer-portal"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "d6e9089e-7f32-51b9-8f62-8f04eed90db0"
+              }
+            ]
+          },
+          {
+            "uuid": "cee6196e-5a77-50d1-8ed1-d73d18f508aa",
+            "title": "AU-11 Audit Record Retention \u2014 data-platform",
+            "description": "audit records are retained for 365 days to provide support for after-the-fact investigations of incidents and to meet regulatory and organizational information retention requirements.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "OTHER_THAN_SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              },
+              {
+                "name": "severity",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "medium"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "au-11_obj",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "data-platform"
+                }
+              ],
+              "status": {
+                "state": "not-satisfied",
+                "reason": "fail"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "adea7982-034e-5d3d-8a7a-f755d30f9422"
+              }
+            ]
+          },
+          {
+            "uuid": "8cb98bca-1899-5aa2-be0d-9efb1989ed49",
+            "title": "IA-2(1) Multi-factor Authentication to Privileged Accounts \u2014 core-banking",
+            "description": "multi-factor authentication is implemented for access to privileged accounts.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "OTHER_THAN_SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "pending_review"
+              },
+              {
+                "name": "severity",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "high"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ia-2.1_obj",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "core-banking"
+                }
+              ],
+              "status": {
+                "state": "not-satisfied",
+                "reason": "fail"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "5fc0b990-18da-5621-8da9-7de3743f5fd3"
+              }
+            ]
+          },
+          {
+            "uuid": "bebfe023-8e38-53f6-8538-294048483a44",
+            "title": "IA-2(1) Multi-factor Authentication to Privileged Accounts \u2014 customer-portal",
+            "description": "multi-factor authentication is implemented for access to privileged accounts.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ia-2.1_obj",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "customer-portal"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "b4e650a2-cbc5-5758-8fbe-53889b3be206"
+              }
+            ]
+          },
+          {
+            "uuid": "0e85e5e8-b48e-5f17-9ab8-8a0bc7de788e",
+            "title": "IA-2(1) Multi-factor Authentication to Privileged Accounts \u2014 data-platform",
+            "description": "multi-factor authentication is implemented for access to privileged accounts.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ia-2.1_obj",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "data-platform"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "ff0438fb-c486-5da0-a001-ba3796e99dd2"
+              }
+            ]
+          },
+          {
+            "uuid": "98ddc5cf-c320-5d90-8534-48f7b3239921",
+            "title": "IA-2 Identification and Authentication (Organizational Users) \u2014 core-banking",
+            "description": "organizational users are uniquely identified and authenticated;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ia-2_obj-1",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "core-banking"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "e3dfb363-b96e-5609-a721-6b24f7c59bd7"
+              }
+            ]
+          },
+          {
+            "uuid": "d876e20e-4850-5e3b-bd67-9f0664c1aae5",
+            "title": "IA-2 Identification and Authentication (Organizational Users) \u2014 customer-portal",
+            "description": "organizational users are uniquely identified and authenticated;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ia-2_obj-1",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "customer-portal"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "de36d769-0b90-560a-91a2-18bd861cfd8c"
+              }
+            ]
+          },
+          {
+            "uuid": "0b0ce841-6ad9-5afb-be08-977297aa7c6e",
+            "title": "IA-2 Identification and Authentication (Organizational Users) \u2014 data-platform",
+            "description": "organizational users are uniquely identified and authenticated;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ia-2_obj-1",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "data-platform"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "3b60545d-a3cd-512c-9a71-3e421b393274"
+              }
+            ]
+          },
+          {
+            "uuid": "3f9f7e66-c93d-5a40-9157-96266bfe80cd",
+            "title": "IR-6 Incident Reporting \u2014 org",
+            "description": "personnel is/are required to report suspected incidents to the organizational incident response capability within 1 hour;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ir-6_obj.a",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "org"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "1725242e-b0e3-599c-a44c-fd98eb3b6781"
+              }
+            ]
+          },
+          {
+            "uuid": "de812b44-a26f-5eca-9d63-16abd4f7d48d",
+            "title": "RA-5 Vulnerability Monitoring and Scanning \u2014 core-banking",
+            "description": "systems and hosted applications are scanned for vulnerabilities at least every 31 days and when new vulnerabilities potentially affecting the system are identified and reported;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ra-5_obj.a-2",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "core-banking"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "3654abca-0b1b-5837-828a-dd2f7f460ff4"
+              }
+            ]
+          },
+          {
+            "uuid": "249a7971-3dcc-53b4-8b00-3e2d6a71a7d8",
+            "title": "RA-5 Vulnerability Monitoring and Scanning \u2014 customer-portal",
+            "description": "systems and hosted applications are scanned for vulnerabilities at least every 31 days and when new vulnerabilities potentially affecting the system are identified and reported;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "INSUFFICIENT_EVIDENCE"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "pending_review"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ra-5_obj.a-2",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "customer-portal"
+                }
+              ],
+              "status": {
+                "state": "not-satisfied",
+                "reason": "other"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "ea9b5dd5-aaca-5859-a013-b16daae984fa"
+              }
+            ]
+          },
+          {
+            "uuid": "e0d9768d-8047-5fc3-b571-9d1c088cad8d",
+            "title": "RA-5 Vulnerability Monitoring and Scanning \u2014 data-platform",
+            "description": "systems and hosted applications are scanned for vulnerabilities at least every 31 days and when new vulnerabilities potentially affecting the system are identified and reported;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "ra-5_obj.a-2",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "data-platform"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "9422ed05-4178-515c-8056-52ad3329da9a"
+              }
+            ]
+          },
+          {
+            "uuid": "09079514-f30b-53e5-86a7-3f138a41efa4",
+            "title": "SC-28(1) Cryptographic Protection \u2014 core-banking",
+            "description": "cryptographic mechanisms are implemented to prevent unauthorized disclosure of customer, account and transaction data at rest on all production data stores and their backups;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "OTHER_THAN_SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "pending_review"
+              },
+              {
+                "name": "severity",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "high"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-28.1_obj-1",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "core-banking"
+                }
+              ],
+              "status": {
+                "state": "not-satisfied",
+                "reason": "fail"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "c37eea7e-8bfd-5130-af17-287321b4f2d3"
+              }
+            ]
+          },
+          {
+            "uuid": "015c4e9b-76de-5da9-a85a-ae156bfbecea",
+            "title": "SC-28(1) Cryptographic Protection \u2014 customer-portal",
+            "description": "cryptographic mechanisms are implemented to prevent unauthorized disclosure of customer, account and transaction data at rest on all production data stores and their backups;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-28.1_obj-1",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "customer-portal"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "9c526af9-e61d-5503-aa43-8d18258c7f55"
+              }
+            ]
+          },
+          {
+            "uuid": "d9abde83-3896-5c40-94a4-7db514b71035",
+            "title": "SC-28(1) Cryptographic Protection \u2014 data-platform",
+            "description": "cryptographic mechanisms are implemented to prevent unauthorized disclosure of customer, account and transaction data at rest on all production data stores and their backups;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-28.1_obj-1",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "data-platform"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "4da9effc-89bb-5413-9c3c-e10d5a1eb728"
+              }
+            ]
+          },
+          {
+            "uuid": "71aa5349-bd9c-51bd-8efb-03afee17d3d3",
+            "title": "SC-8 Transmission Confidentiality and Integrity \u2014 customer-portal",
+            "description": "the confidentiality and integrity of transmitted information is/are protected.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-8_obj",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "customer-portal"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "77926473-672c-56e1-bcd3-d8d05c10f837"
+              }
+            ]
+          },
+          {
+            "uuid": "15d6989d-8a4a-52b2-9c32-bc0b7f7bb738",
+            "title": "SC-8 Transmission Confidentiality and Integrity \u2014 data-platform",
+            "description": "the confidentiality and integrity of transmitted information is/are protected.",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "OTHER_THAN_SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              },
+              {
+                "name": "severity",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "medium"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-8_obj",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "data-platform"
+                }
+              ],
+              "status": {
+                "state": "not-satisfied",
+                "reason": "fail"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "0d836c75-480d-54a6-b4a3-7fc8e38071f5"
+              }
+            ]
+          },
+          {
+            "uuid": "6ab48c0a-12eb-505b-ab10-7d519c2c7963",
+            "title": "SI-2 Flaw Remediation \u2014 core-banking",
+            "description": "security-relevant software updates are installed within 15 days for critical and 30 days for high-severity updates of the release of the updates;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "INSUFFICIENT_EVIDENCE"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "pending_review"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "si-2_obj.c-1",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "core-banking"
+                }
+              ],
+              "status": {
+                "state": "not-satisfied",
+                "reason": "other"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "96868bee-0d53-52bf-9d00-b951fe00ac44"
+              }
+            ]
+          },
+          {
+            "uuid": "129fd527-402e-5945-b870-5ccf838244c0",
+            "title": "SI-2 Flaw Remediation \u2014 customer-portal",
+            "description": "security-relevant software updates are installed within 15 days for critical and 30 days for high-severity updates of the release of the updates;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "si-2_obj.c-1",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "customer-portal"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "1001f772-50b9-571d-82ef-99cb63edf1a0"
+              }
+            ]
+          },
+          {
+            "uuid": "cfa22187-6619-5b2b-ab94-625e28e682b2",
+            "title": "SI-2 Flaw Remediation \u2014 data-platform",
+            "description": "security-relevant software updates are installed within 15 days for critical and 30 days for high-severity updates of the release of the updates;",
+            "props": [
+              {
+                "name": "verdict",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "SATISFIED"
+              },
+              {
+                "name": "decision-status",
+                "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                "value": "final"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "si-2_obj.c-1",
+              "props": [
+                {
+                  "name": "system",
+                  "ns": "https://github.com/Raghavendrapara/nist-agentic-ai/ns/oscal",
+                  "value": "data-platform"
+                }
+              ],
+              "status": {
+                "state": "satisfied",
+                "reason": "pass"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "2ef9cca1-8b2f-589d-afc0-25d4654a8ed4"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

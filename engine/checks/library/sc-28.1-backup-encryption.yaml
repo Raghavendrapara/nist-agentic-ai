@@ -1,0 +1,15 @@
+id: backup-jobs-encrypted
+version: 1
+objective: sc-28.1_obj-1
+description: Backup jobs encrypt their output (in the backup tool or at the target). Free-text notes are ignored.
+inputs:
+  - name: jobs
+    format: json
+    rows: jobs
+    fields: [job, system, encryption.rman_encryption, encryption.target_side]
+    locator: "$.jobs[?(@.job=='{job}')].encryption"
+population: |
+  SELECT job AS subject, _artifact, _loc,
+         coalesce(encryption_rman_encryption = 'ON' OR encryption_target_side NOT IN ('none', ''), false) AS ok
+  FROM jobs
+  WHERE system = '{system}'

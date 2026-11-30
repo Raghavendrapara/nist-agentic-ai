@@ -1,0 +1,16 @@
+id: inactive-accounts-disabled
+version: 1
+objective: ac-2.3_obj.d
+description: No active interactive account has been unused for longer than the inactivity limit plus the disable window.
+inputs:
+  - name: ids
+    format: csv
+    fields: [user_id, system, status, last_login, account_type]
+    locator: "row user_id={user_id}"
+population: |
+  SELECT user_id AS subject, _artifact, _loc,
+         NOT coalesce(status = 'active' AND account_type <> 'service'
+                      AND TRY_CAST(last_login AS DATE) < DATE '{as_of}' - INTERVAL '{v[inactivity_days]} days' - INTERVAL '1 day',
+                      false) AS ok
+  FROM ids
+  WHERE system = '{system}'

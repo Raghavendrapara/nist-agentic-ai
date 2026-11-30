@@ -81,6 +81,14 @@ class Catalog:
     def title(self, control_id: str) -> str:
         return self._controls[control_id]["title"]
 
+    def guidance(self, control_id: str, limit: int = 1500) -> str:
+        """The SP 800-53 'discussion' text for a control, abridged."""
+        for part in self._controls[control_id].get("parts", []):
+            if part.get("name") == "guidance":
+                text = re.sub(r"\s+", " ", part.get("prose", "")).strip()
+                return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + " ..."
+        return ""
+
     def objective(self, objective_id: str) -> Objective:
         return self._objectives[objective_id]
 

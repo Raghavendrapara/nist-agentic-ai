@@ -1,0 +1,14 @@
+id: incident-internal-reporting
+version: 1
+objective: ir-6_obj.a
+description: Incidents in the period reached the incident response team within the required time.
+inputs:
+  - name: incidents
+    format: csv
+    fields: [incident_id, detected, reported_to_ir_within_hours]
+    locator: "row incident_id={incident_id}"
+population: |
+  SELECT incident_id AS subject, _artifact, _loc,
+         TRY_CAST(reported_to_ir_within_hours AS DOUBLE) <= {v[internal_report_hours]} AS ok
+  FROM incidents
+  WHERE TRY_CAST(detected AS DATE) BETWEEN DATE '{period_start}' AND DATE '{period_end}'

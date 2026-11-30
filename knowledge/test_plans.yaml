@@ -1,0 +1,55 @@
+# Test plans per 800-53A determination statement: who to ask, what to ask for, and terms
+# for retrieving the relevant policy sections. Owners are matched by role keywords so the
+# same plan works for any client's org chart. Policy owners (CISO) are always asked.
+# approach: "check" = testable with a deterministic check over structured evidence (authored if missing);
+#           "judgment" = needs reading prose (plans, procedures) -> model judgment, never check authoring.
+ia-2_obj-1:
+  approach: check
+  ask: [IAM]
+  evidence: Export of all accounts for {system} with account type, status and last login.
+  policy_terms: unique identification shared generic accounts
+ia-2.1_obj:
+  approach: check
+  ask: [IAM, Database, Cloud]
+  evidence: Authentication configuration of every privileged or administrative interface of {system}, including consoles outside the PAM vault.
+  policy_terms: privileged access multi-factor authentication administration consoles
+ac-2.3_obj.d:
+  approach: check
+  ask: [IAM]
+  evidence: Export of all accounts for {system} with status and last-login dates.
+  policy_terms: inactive accounts disabled days
+sc-28.1_obj-1:
+  approach: check
+  ask: [Database, Cloud]
+  evidence: Encryption-at-rest configuration for every data store of {system}, including backups and replicas.
+  policy_terms: data at rest encryption backups replicas keys
+sc-8_obj:
+  approach: check
+  ask: [Cloud]
+  evidence: TLS configuration of every endpoint of {system}, internal and external.
+  policy_terms: data in transit TLS version endpoints
+au-11_obj:
+  approach: check
+  ask: [Cloud, SOC]
+  evidence: Retention settings of every log source of {system} and SIEM forwarding configuration.
+  policy_terms: log retention period days SIEM
+ra-5_obj.a-2:
+  approach: check
+  ask: [Vulnerability]
+  evidence: Vulnerability scan history for {system} covering {period_start} to {period_end}.
+  policy_terms: vulnerability scanning frequency days
+si-2_obj.c-1:
+  approach: check
+  ask: [Vulnerability]
+  evidence: Patch records for {system} with vendor release and installation dates.
+  policy_terms: security updates installed remediation timelines critical high
+ir-6_obj.a:
+  approach: check
+  ask: [Incident]
+  evidence: Incident register for the assessment period with time-to-report for each incident.
+  policy_terms: report suspected incidents internal reporting hour
+ir-6_obj.b:
+  approach: judgment
+  ask: [Incident]
+  evidence: Incident response plan and incident register, including any external notifications made.
+  policy_terms: incident external notification regulator customers authorities escalation communication
