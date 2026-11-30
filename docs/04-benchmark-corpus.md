@@ -1,7 +1,7 @@
 # 04 — Benchmark Corpus: the Synthetic Firm
 
-> **Status: FINAL (v1.0).** Implemented in [`evals/benchmark/`](../evals/benchmark/) for structured evidence;
-> adapting the policy documents (§5.1) is the remaining step.
+> **Status: FINAL (v1.1).** Implemented in [`evals/benchmark/`](../evals/benchmark/) for structured evidence.
+> v1.1 adds the messy-evidence slice (§11), which needs the adapted policy documents (§5.1).
 > Implements requirement R3 (continuous evaluation) from the [problem statement](02-problem-statement.md)
 > and the evaluation layer in the [architecture](03-architecture.md#8-evaluation-layer-r3).
 
@@ -193,3 +193,19 @@ pytest                               # determinism, answer key, variant deltas, 
 | C4 | Policy text source | ✅ **Decided: adapt real public-domain policies** (GSA, SANS/CRF templates if licence permits), parameters from the world model (§5.1) |
 | C2 | Cloud specifics | ✅ **Decided: AWS-flavoured** exports (real ELB policy names, AWS API field names) |
 | C3 | Benchmark variants | ✅ **Decided: base + 2 variants** |
+
+## 11. Messy-evidence slice (v1.1, next)
+
+A benchmark made only of clean JSON and CSV would not justify an LLM. Deterministic checks (architecture §5) could
+solve it alone. The messy slice makes the LLM earn its place and tests the routing between checks and judgment.
+
+| Evidence | Form | What it tests |
+|---|---|---|
+| **Policies and standards** | PDF rendered from the adapted public-domain text (§5.1), with headers, footers and revision tables | Extraction with exact section anchors; design gaps written in prose |
+| **Superseded policy** | An older version still in the evidence set | Picking the current, approved version |
+| **Console screenshot** | Image of an admin console's MFA settings page | Multimodal extraction; screenshot vs. export corroboration |
+| **Owner answers** | Email-style replies generated from `persona_claims` | Vague-answer detection, overclaim vs. evidence, contradiction between owners |
+| **Platform self-assessment** | The platform as a fourth system ([05 §9](05-production-readiness.md#9-dogfooding-assess-ourselves)) | Dogfooding |
+
+New metric for this slice: **deterministic share**, the fraction of verdicts produced by executed checks.
+It should be high on structured items and near zero on prose-only items. Either extreme everywhere signals bad routing.

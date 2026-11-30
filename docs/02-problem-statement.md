@@ -1,6 +1,6 @@
 # 02 — Problem Statement
 
-> **Status: FINAL (v1.0).** Changes from here on go through a recorded decision.
+> **Status: FINAL (v1.1).** v1.1 adds production and deployment requirements (R7–R10, decisions D6–D9).
 > Read [01-first-principles.md](01-first-principles.md) first if NIST, controls, or baselines are unfamiliar.
 
 ## 1. The scenario
@@ -76,6 +76,10 @@ An **autonomous multi-agent assessment engine**. It is not a chatbot.
 | R4 | **Generalization.** A new client, system, or NIST release is configuration and data, never code changes. |
 | R5 | **Traceability.** Full lineage per finding: control (+ NIST release) → 800-53A objective → evidence (+ location) → agent decisions → human decision. |
 | R6 | **Separation of knowledge.** NIST knowledge (trusted, versioned, public) is strictly separated from client data (untrusted, per-tenant, confidential). |
+| R7 | **Client-deployable.** Runs inside the client's own cloud account or data centre, with the client's choice of LLM endpoint. No client evidence leaves the client's boundary unless they configure it to. |
+| R8 | **Secure by design.** The platform holds a bank's configurations and identity data, so it must itself meet the controls it assesses: SSO and role-based access, tenant isolation, encryption, PII minimisation before LLM calls, immutable audit log. |
+| R9 | **Audit methodology.** Population vs. sample testing, inherited and compensating controls, not-applicable justifications, and a findings lifecycle (management response → remediation → retest). |
+| R10 | **Interoperability.** Works in the client's own control vocabulary (internal control library mapped to NIST) and exports to the standard NIST OSCAL formats (Assessment Plan, Assessment Results, POA&M), so results flow into existing GRC tools. |
 
 ## 6. Success metrics
 
@@ -87,6 +91,8 @@ An **autonomous multi-agent assessment engine**. It is not a chatbot.
 | Auto-closure rate at target accuracy | How much work genuinely needs no human |
 | Override rate across runs | Should trend down. Each override becomes an eval case. |
 | Change-impact precision | When a control or evidence changes, are exactly the right verdicts re-opened? |
+| Cost per Assessment Item | LLM spend should fall over time as the reusable check library grows |
+| Deterministic share | Share of verdicts produced by executed checks rather than free-form LLM judgment |
 
 ## 7. Scope for v1
 
@@ -105,7 +111,7 @@ An **autonomous multi-agent assessment engine**. It is not a chatbot.
 
 - Regulatory crosswalks (DORA, NYDFS, RBI, PCI DSS, …) and non-NIST frameworks (CRI Profile, ISO 27001); a possible later extension
 - Certifying compliance or replacing the consultant's final sign-off
-- Live access to client systems (evidence arrives as exports and uploads)
+- Write access of any kind to client systems (evidence sources are read-only; v1 implements file upload, connectors are designed behind one interface)
 - VAPT / penetration testing
 - A conversational chatbot interface
 
@@ -118,6 +124,10 @@ An **autonomous multi-agent assessment engine**. It is not a chatbot.
 | D3 | Not a chatbot: event-driven multi-agent engine, humans as endpoints | The value is in automated assessment, not conversation |
 | D4 | Maker-checker separation between assessing and verifying agents | Mirrors audit practice; prevents self-grading |
 | D5 | Crosswalks / regulatory overlays deferred | Keep v1 narrow and deep |
+| D6 | Deterministic checks for structured evidence, LLM judgment for unstructured | Cheaper, reproducible, auditable; the LLM does what only an LLM can do |
+| D7 | Deployable into the client's environment with bring-your-own model endpoint | FS clients do not ship evidence to third-party SaaS |
+| D8 | Audit methodology is in scope (sampling, inherited/compensating controls, findings lifecycle) | Without it the output is not an audit-grade assessment |
+| D9 | OSCAL as the output contract; client control library supported | Fits existing GRC tooling and the client's own vocabulary |
 
 **Deferred to the architecture phase** (solution design, not problem definition):
 simulated control-owner agents for fully automated eval runs; confidence calibration and escalation thresholds.
