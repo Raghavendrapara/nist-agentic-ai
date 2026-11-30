@@ -1,6 +1,6 @@
 # nist-agentic-ai
 
-**An autonomous multi-agent engine for regulatory cyber assessments in financial services.**
+**An autonomous multi-agent engine for NIST cyber control assessments in financial services.**
 
 Financial institutions must prove to their Board and their regulators that cyber risks are
 controlled. Today, consulting teams assess them against NIST (CSF 2.0 / SP 800-53) manually.
@@ -18,7 +18,7 @@ This project turns that process into an event-driven system:
 
 ## Docs
 
-1. [First principles](docs/01-first-principles.md) — why assessments exist, what NIST is, how it relates to RBI regulation, and where it fits in the system
+1. [First principles](docs/01-first-principles.md) — why assessments exist, what NIST is, why we target NIST only, and where it fits in the system
 2. [Problem statement](docs/02-problem-statement.md) — **final**: scenario, problem, requirements, metrics, scope, decision log
 
 *Next: agent topology & architecture → synthetic evidence corpus → eval harness → implementation.*
