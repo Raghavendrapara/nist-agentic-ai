@@ -1,8 +1,8 @@
 # 01 — First Principles: What Are We Actually Automating?
 
 Before any agents, RAG, or evals, this document builds the domain from the ground up:
-why cyber assessments exist, what NIST is, where it sits relative to financial-services
-regulation, and what a consultant actually does all day. The problem statement
+why cyber assessments exist, what NIST is and why we target it,
+and what a consultant actually does all day. The problem statement
 ([02-problem-statement.md](02-problem-statement.md)) only makes sense on top of this.
 
 ---
@@ -11,7 +11,7 @@ regulation, and what a consultant actually does all day. The problem statement
 
 A financial institution (bank, insurer, asset manager, payments firm) is trusted with two
 things: **money** and **data**. If its systems are breached, customers lose both, and the
-financial system loses trust. So regulators in every major jurisdiction make the firm's
+financial system loses trust. So regulators everywhere make the firm's
 **Board** accountable for cyber risk.
 
 A Board can't inspect servers. It needs someone to answer one question with evidence:
@@ -39,32 +39,29 @@ Two tests per control:
 
 Most real findings are **"policy says yes, reality says partly."**
 
-## 3. Two kinds of documents: obligations vs. reference frameworks
+## 3. Why NIST: regulations vs. reference frameworks
 
-This distinction is the key to where NIST fits.
+Two kinds of documents govern cyber controls in financial services:
 
-| | **Obligations** (must do — legal) | **Reference frameworks** (how to do it — voluntary) |
+| | **Regulations** (must do — legal) | **Reference frameworks** (how to do it) |
 |---|---|---|
-| Examples | EU DORA, NYDFS 23 NYCRR 500, RBI Directions (India), MAS TRM (Singapore), PCI DSS for card data, privacy laws (GDPR, DPDP, GLBA) | NIST CSF 2.0, NIST SP 800-53, CRI Profile, ISO/IEC 27001 |
-| Written by | Regulators, legislators, card schemes | Standards bodies, industry consortia |
-| Style | Paragraphs of requirements, often principle-based ("adequate", "strong") | Structured, numbered, comprehensive control catalogs |
-| Consequence of gap | Regulatory action, penalties | Weaker security posture |
-| Changes | Frequently, and abruptly | Versioned, slower |
+| Examples | DORA (EU), NYDFS Part 500 (US), RBI Directions (India), PCI DSS | **NIST CSF 2.0 / SP 800-53**, ISO/IEC 27001 |
+| Style | Principle-based clauses ("adequate", "strong"), differ by jurisdiction | Structured, numbered, comprehensive, jurisdiction-neutral |
 
-**How banks reconcile them:** a bank maintains *one* internal control library, typically
-structured on a reference framework like NIST, and **maps every regulation onto it**.
-One control (e.g. "MFA for privileged access") can then satisfy DORA, NYDFS, RBI, PCI DSS
-and ISO requirements at once. This is called a **crosswalk**, and the principle is *test once, comply many*.
+Financial institutions typically build their internal control library on a reference
+framework and map each regulation onto it. NIST is the most widely used backbone, and
+regulators themselves lean on it.
 
-NIST is the backbone; regulations are **overlays**. This matters most for firms operating
-in several jurisdictions: many regulators, heavily overlapping asks, one evidence base.
-Regulators themselves lean on NIST. For example, RBI's 2026 cybersecurity directions for
-commercial banks cite NIST SP 800-53 Rev. 5 for definitions.
+**This project targets NIST only.** The question it answers is:
+*"How well does this firm implement NIST, with evidence?"* Mapping NIST results onto specific
+regulations (a **crosswalk**) is a later extension, deliberately out of scope. This keeps the
+problem jurisdiction-agnostic, keeps every knowledge source public-domain, and focuses the work on
+the hard part: assessing evidence against controls.
 
 ## 4. What NIST is
 
 NIST (US National Institute of Standards and Technology) publishes free, widely adopted
-cybersecurity frameworks. Three publications matter for this project.
+cybersecurity frameworks. Three publications (plus a data format) matter for this project.
 Analogy: **syllabus → textbook → marking scheme.**
 
 ### 4.1 CSF 2.0 — the syllabus: *what outcomes* you need
@@ -93,30 +90,18 @@ For every control: **assessment objectives** plus three **methods**:
 
 This is literally the assessor's playbook, and the single most important source for our agents.
 
-### 4.4 CRI Profile — NIST CSF, specialised for financial services
-The **Cyber Risk Institute (CRI) Profile** (v2.0, Feb 2024) is a not-for-profit, industry-built
-extension of NIST CSF 2.0 for the financial sector.
-- Harmonizes 2,500+ regulatory expectations into ~300 **diagnostic statements** (control objectives).
-- Each statement is mapped to regulatory citations across jurisdictions.
-- Scaled by **impact tiers**, so a small credit union and a global bank aren't held to the same depth.
-- Usable as a common examination baseline by multiple regulators.
-
-In effect, it is a ready-made, sector-specific crosswalk hub. That makes it a natural backbone
-for a jurisdiction-agnostic FS assessment engine (licensing to be checked before redistributing its content).
-
-### 4.5 OSCAL — the machine-readable version
+### 4.4 OSCAL — the machine-readable version
 NIST publishes the catalogs, baselines and assessment procedures as **OSCAL** (JSON/XML/YAML).
 Control structure is available as **data**, not just PDFs. That shapes our architecture (§7).
 
 ## 5. One requirement walked end-to-end
 
-**Regulatory requirement:** MFA for privileged users of critical systems. Nearly every FS
-regulator asks for this in some form (e.g. NYDFS 500.12, RBI 2026 para 110, PCI DSS req. 8).
+**Requirement:** multi-factor authentication for privileged accounts.
 
 ```
-Obligations     NYDFS 500.12 · RBI para 110 · PCI DSS 8 ─┐
-                                          ▼ crosswalk
-Framework       CSF PR.AA-03  ◄──  SP 800-53 IA-2(1)  MFA to privileged accounts
+Outcome         CSF 2.0 PR.AA-03  (users, services, hardware are authenticated)
+                                          ▲ rolls up to
+Control         SP 800-53 IA-2(1)  MFA to privileged accounts
                                           │
 Test procedure  SP 800-53A IA-2(1):
                   Examine   → IAM/PAM policy, MFA configuration, privileged-account list
@@ -128,7 +113,7 @@ Client reality  Policy ISP-04 §3.1: "MFA for all admins"           ✅ design
                 DB admin console: local accounts, password-only     ❌
                                           │
 Verdict         IA-2(1): PARTIALLY EFFECTIVE — High
-                Gap reported once, against every mapped obligation.
+                Rolls up to CSF PR.AA-03 → affects the Protect function's maturity.
                 Evidence: [ISP-04 §3.1], [pam_export.json L212], [db_console_auth.cfg L18]
 ```
 
@@ -139,8 +124,8 @@ That's an engagement.
 
 | Step | Manual today | Pain |
 |---|---|---|
-| 1. Scope | Pick systems, baseline, applicable regulations | Judgment-heavy, done once, rarely revisited |
-| 2. Map | Crosswalk each regulatory paragraph to controls in Excel | Tedious, error-prone, redone every engagement |
+| 1. Scope | Pick in-scope systems, rate their criticality, select the 800-53B baseline | Judgment-heavy, done once, rarely revisited |
+| 2. Tailor | Turn generic baseline controls into system- and owner-specific test plans in Excel | Tedious, error-prone, redone every engagement |
 | 3. Request evidence | "PBC list" (Provided-By-Client) spreadsheet of hundreds of requests, chased by email | Weeks of coordination; the critical-path bottleneck |
 | 4. Test | Read policies, configs, logs; compare against 800-53A procedures | Inconsistent between assessors; vague answers accepted |
 | 5. Review | Manager challenges workpapers | Bottlenecked on senior time |
@@ -153,7 +138,7 @@ The intellectual core is a **two-way translation**:
 
 ## 7. Where NIST fits in our system
 
-NIST plays three distinct roles. Mixing them up is the most common design mistake.
+NIST plays two distinct roles. Mixing them up is the most common design mistake.
 
 1. **Backbone (structured lookup, not RAG).** The control catalog, baselines and 800-53A
    procedures are loaded from OSCAL as a typed graph: controls, enhancements, related controls,
@@ -161,9 +146,6 @@ NIST plays three distinct roles. Mixing them up is the most common design mistak
 2. **Knowledge (RAG).** The prose (control discussions, CSF implementation examples, topic
    guides such as SP 800-111 for storage encryption or SP 800-92 for log management) is retrieved to
    *interpret* a requirement in a client's context and to justify a verdict with citations.
-3. **Hub (crosswalk).** Regulatory overlays (DORA, NYDFS, RBI, PCI DSS, …), via the CRI Profile where possible, are mapped onto NIST controls, so
-   one piece of evidence is tested once and reported against every obligation it satisfies.
-
 Client documents (policies, SOPs, config exports, logs) are a separate, untrusted, per-client corpus.
 They're also retrieved, but never mixed with framework knowledge.
 
@@ -174,14 +156,12 @@ They're also retrieved, but never mixed with framework knowledge.
 | Control | A safeguard (technical, process, or people) that reduces a risk |
 | Control owner | The client person accountable for a control (e.g. IAM lead) |
 | Baseline | The set of controls applicable at a criticality level (Low/Moderate/High) |
-| Crosswalk | Mapping between requirements of different frameworks/regulations |
+| Crosswalk | Mapping between frameworks/regulations (out of scope for this project) |
 | PBC list | "Provided by client" — evidence request tracker |
 | Test of design / operating effectiveness | Does the policy say it? / Does reality do it? |
 | Finding / gap | A control that is missing, partial, or ineffective, with risk rating |
 | Workpaper | The documented record of how a control was tested and concluded |
 | POA&M | Plan of Action & Milestones — the remediation roadmap |
-| Overlay | A jurisdiction- or sector-specific set of obligations mapped onto the backbone |
-| Diagnostic statement | A CRI Profile control objective, mapped to regulatory citations |
 | OSCAL | NIST's machine-readable format for catalogs, baselines and assessments |
 
 ## Reading order (≈ in increasing depth)
@@ -189,9 +169,7 @@ They're also retrieved, but never mixed with framework knowledge.
 1. NIST CSF 2.0 core — the six functions and how subcategories read
 2. SP 800-53 Rev. 5 table of contents — get a feel for the 20 families
 3. Open `IA-2(1)` and `SC-28` in SP 800-53 and SP 800-53A side by side
-4. CRI Profile v2.0 — see how one diagnostic statement maps to many regulators
-5. One regulation of your choice (e.g. NYDFS Part 500 or DORA) — read it as an *overlay*
-6. Skim the OSCAL catalog JSON for 800-53 — see the controls as data
+4. Skim the OSCAL catalog JSON for 800-53 — see the controls as data
 
 ## References
 
@@ -199,5 +177,4 @@ They're also retrieved, but never mixed with framework knowledge.
 - NIST SP 800-53 Rev. 5 (Release 5.2.0, Aug 2025) — https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
 - NIST SP 800-53A Rev. 5 — https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
 - NIST OSCAL — https://pages.nist.gov/OSCAL/
-- Cyber Risk Institute Profile — https://cyberriskinstitute.org/the-profile/
-- Example overlay: RBI Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 — https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13643
+- NIST SP 800-53B (control baselines) — https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final
