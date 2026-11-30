@@ -1,6 +1,8 @@
 # nist-agentic-ai
 
 **An autonomous multi-agent engine for NIST cyber control assessments in financial services.**
+
+**[Interactive walkthrough: replay a real run and open any item's working paper](https://raghavendrapara.github.io/nist-agentic-ai/)**
 It is deployable inside the client's own environment, every verdict cites its evidence, and humans are involved only where risk demands it.
 
 Financial institutions must prove to their Board and regulators that cyber risks are controlled.
@@ -149,3 +151,5 @@ end-to-end tests with a scripted model. The first live run is one command: `pyth
 4. [Benchmark corpus](docs/04-benchmark-corpus.md): world model, gap toggles, case mix, sealed ground truth
 5. [Production readiness](docs/05-production-readiness.md): deployment, RBAC, data protection, threat model, AI governance
 6. [Demo guide](docs/06-demo-guide.md): a walkthrough for presenting the system, and its known limitations
+
+The project site lives in [`site/`](site/): `python site/build_data.py` regenerates its data from a fresh engine run.
