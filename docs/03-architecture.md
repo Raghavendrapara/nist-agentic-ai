@@ -1,6 +1,6 @@
 # 03 — Architecture
 
-> **Status: DRAFT.** Open decisions are marked ⚖️ and listed in §11.
+> **Status: FINAL (v1.0).** Design decisions are recorded in §11 (marked ⚖️ where referenced).
 > Builds on the final [problem statement](02-problem-statement.md); requirement IDs (R1–R6) and sub-problems (P1–P6) refer to it.
 
 ## 1. Design principles
@@ -221,11 +221,11 @@ nist-agentic-ai/
 └── infra/              # docker-compose, migrations
 ```
 
-## 11. Open decisions
+## 11. Decision log
 
-| ID | Question | Options | Leaning |
-|---|---|---|---|
-| D-A1 | How does the verifier check the maker? | (a) **Blind re-assessment**: forms its own verdict without seeing the maker's, then compare. (b) **Critique**: reviews the maker's reasoning. | (a). Critique tends to anchor on the maker's reasoning and rubber-stamp it. Blind re-assessment costs ~2× LLM calls on assessment, but disagreement becomes a clean, measurable signal. |
-| D-A2 | Event backbone | (a) **Postgres outbox + workers**. (b) Kafka / Redis Streams. | (a) for v1: one store, transactional state + event. Kafka is the scale-out story, not a v1 need. |
-| D-A3 | Where does LangGraph sit? | (a) **Inside agents only**; item lifecycle is our own state machine in Postgres. (b) LangGraph orchestrates everything. | (a). Business state (audit trail, invalidation, replay) shouldn't be coupled to a framework's checkpoint format. |
-| D-A4 | Assessment Item granularity | (a) **Determination statement × system**. (b) Control × system. | (a). Precise verdicts and cleaner evals; roll-up is cheap code. |
+| ID | Decision | Chosen | Alternative considered | Rationale |
+|---|---|---|---|---|
+| D-A1 | How the verifier checks the maker | **Blind re-assessment**: the verifier forms its own verdict without seeing the maker's; then the two are compared | Critique of the maker's reasoning | Critique anchors on the maker and tends to rubber-stamp. Blind disagreement is a clean, measurable escalation signal. Cost: ~2× LLM calls on assessment. |
+| D-A2 | Event backbone | **Postgres transactional outbox + workers** | Kafka / Redis Streams | One durable store for state + events + vectors; atomic state transition and event write. Kafka is the scale-out path, not a v1 need. |
+| D-A3 | Role of LangGraph | **Inside agents only**; the item lifecycle is our own state machine in Postgres | LangGraph orchestrates everything | Business state (audit trail, invalidation, replay) must not depend on a framework's checkpoint format. |
+| D-A4 | Assessment Item granularity | **800-53A determination statement × system** | Control × system | Precise verdicts and cleaner evals; roll-up to control/CSF is cheap code. |
