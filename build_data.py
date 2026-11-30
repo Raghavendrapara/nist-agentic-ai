@@ -22,6 +22,12 @@ sys.path.insert(0, str(ROOT))
 from engine.checks import CheckLibrary  # noqa: E402
 from engine.gateway import GatewayConfig  # noqa: E402
 from evals.harness import RESULTS, run_engine, score  # noqa: E402
+from engine.agents.llm_agents import AuthoredCheckSet, CheckReview, ModelVerdict  # noqa: E402
+from engine.checks.dsl import describe_structure  # noqa: E402
+from engine.gateway import Gateway, Prompt  # noqa: E402
+from engine.gateway.providers import inline_refs  # noqa: E402
+from engine.pipeline import Engine  # noqa: E402
+from evals.simulation import SimulatedOwners  # noqa: E402
 
 BASE = ROOT / "evals" / "benchmark" / "out" / "base"
 
@@ -58,6 +64,61 @@ def excerpt(content: str, locator: str) -> str:
             end = min(len(lines), i + 13)
             return "\n".join(lines[start:end])
     return "\n".join(lines[:10])
+
+
+def _clip(text: str, n: int) -> str:
+    return text if len(text) <= n else text[:n].rsplit("\n", 1)[0] + "\n[... truncated for display ...]"
+
+
+def agent_payloads(store, eid: str, run_dir: Path) -> dict:
+    """Real artefacts the agents work with: prompts, schemas, a rendered prompt, real event rows."""
+    gw = Gateway(store, GatewayConfig())
+    engine = Engine(store, gw, SimulatedOwners(BASE), run_dir / "vault")
+    scope = engine.scope(eid)
+    pseudo = gw.pseudonymizer(eid)
+    pseudo.add_terms([o.name for o in scope.owners])
+
+    # the exact assessor prompt the engine builds for IR-6(b), masked as the gateway would send it
+    item = store.item(f"{eid}:ir-6_obj.b@org")
+    arts = engine._artifacts(item)
+    for a in arts:
+        engine._register_identifiers(eid, a)
+    ctx = engine._context(item, arts, [])
+    system, user = Prompt("assessor").render({k: pseudo.mask(v) for k, v in ctx.items()})
+
+    # the exact check-author prompt for a cold start on IA-2(1)
+    item2 = store.item(f"{eid}:ia-2.1_obj@core-banking")
+    arts2 = engine._artifacts(item2)
+    structures = [describe_structure(a) for a in arts2 if a.kind.startswith("structured")]
+    ex = CheckLibrary().all()[0]
+    _, author_user = Prompt("check_author").render({
+        "objective": item2.data["statement"], "values": json.dumps(scope.parameters.values),
+        "structures": json.dumps(structures, indent=1, default=str)[:12000],
+        "example": yaml.safe_dump(ex.model_dump(exclude={"status", "authored_by"}), sort_keys=False)})
+
+    from sqlalchemy import select
+    from engine.store import events
+    with store.engine.connect() as c:
+        rows = c.execute(select(events).where(events.c.item_id == item.id).order_by(events.c.id)).all()
+        total = c.execute(select(events).where(events.c.engagement_id == eid)).all()
+    ev = [{"id": r.id, "item_id": r.item_id.split(":")[-1], "from": r.from_state, "to": r.to_state, "reason": r.reason,
+           "actor": r.actor, "created_at": r.created_at, "claimed_at": r.claimed_at, "processed_at": r.processed_at}
+          for r in rows]
+    prompts = {}
+    for name in ("assessor", "verifier", "check_author", "check_reviewer"):
+        pr = Prompt(name)
+        prompts[name] = {"version": pr.version, "system": pr.system.strip(), "user": pr.user.strip()}
+    return {
+        "prompts": prompts,
+        "schemas": {"ModelVerdict": inline_refs(ModelVerdict.model_json_schema()),
+                    "AuthoredCheckSet": inline_refs(AuthoredCheckSet.model_json_schema()),
+                    "CheckReview": inline_refs(CheckReview.model_json_schema())},
+        "ir6b_prompt": {"system": system, "user": _clip(user, 5200)},
+        "author_prompt": _clip(author_user, 3800),
+        "ir6b_events": ev,
+        "event_count": len(total),
+        "masked_example": pseudo.mask("Requests went to Hannah Fischer (Incident Response Manager) and Elena Varga (CISO)."),
+    }
 
 
 def main() -> None:
@@ -103,6 +164,7 @@ def main() -> None:
     data = {"items": items, "metrics": metrics, "this_run": scored, "live": LIVE,
             "evidence_files": sorted(str(p.relative_to(corpus)).replace("\\", "/")
                                      for p in corpus.rglob("*") if p.is_file())}
+    data["agents"] = agent_payloads(store, eid, run_dir)
     out = ROOT / "site" / "data.js"
     out.write_text("window.RUN = " + json.dumps(data, indent=1, default=str) + ";\n", encoding="utf-8")
     print(f"wrote {out} ({len(items)} items)")
