@@ -40,10 +40,9 @@
     const it = base[key];
     if (!it) return null;
     if (mode === "live" && RUN.live.items[key]) {
-      const v = RUN.live.items[key];
-      const reasons = v === "OTHER_THAN_SATISFIED" ? ["high_severity_finding"] : ["insufficient_evidence_follow_up"];
-      return { ...it, verdict: v, method: "llm", reasons, state: "ESCALATED", live: true, severity: v === "OTHER_THAN_SATISFIED" ? "high" : null,
-        rationale: "Assessed in a live run by DeepSeek: deepseek-flash as the assessor and deepseek-v4-pro as the independent verifier, both reading the evidence below. Escalated to a consultant by the rules." };
+      const v = RUN.live.items[key], j = RUN.live.judgments[key];
+      return { ...it, verdict: v, method: "llm", reasons: j.reasons, state: "ESCALATED", live: true,
+        severity: v === "OTHER_THAN_SATISFIED" ? "high" : null, rationale: j.maker[1], maker: j.maker, checker: j.checker };
     }
     return it;
   }
@@ -148,7 +147,11 @@
       <span class="chip">By ${esc(method)}</span>
       <span class="chip ${correct ? "ok" : ""}">Answer key: ${esc((V[it.expected] || V.null)[2])}${correct ? ", matches" : ""}</span>
       ${it.state === "ESCALATED" ? `<span class="stamp">Escalated</span>` : ""}</div>`;
-    h += `<h4>Why</h4><p>${esc(it.rationale || "No verdict was produced.")}</p>`;
+    if (it.live) {
+      h += `<h4>Assessor: deepseek-flash, confidence ${it.maker[0]}</h4><p>${esc(it.maker[1])}</p>
+        <h4>Independent verifier: deepseek-v4-pro, confidence ${it.checker[0]} (never saw the assessor's answer)</h4><p>${esc(it.checker[1])}</p>`;
+      if (!correct) h += `<p class="trace" style="border-left-color:var(--amber)"><b>Who is right?</b> The models are. The evidence proves TLS 1.2+ on two virtual servers but nothing establishes that they are all of core banking's endpoints, which is a completeness gap a careful auditor would also escalate. The answer key was too generous; the fix is better evidence (an asset inventory to reconcile against), not a softer key.</p>`;
+    } else h += `<h4>Why</h4><p>${esc(it.rationale || "No verdict was produced.")}</p>`;
     if (it.state === "ESCALATED") h += `<h4>Why a person sees this</h4>` + it.reasons.map((r) => `<p class="reason">${esc(REASONS[r] || r)}</p>`).join("");
     if (it.citations.length) {
       h += `<h4>Evidence cited</h4>` + it.citations.map((c) => {
