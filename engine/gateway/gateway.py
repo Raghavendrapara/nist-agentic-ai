@@ -99,8 +99,13 @@ _VERIFIER_TASKS = {"verifier", "check_reviewer"}
 
 
 class Gateway:
-    def __init__(self, store: Store, config: GatewayConfig, provider: Provider | None = None):
+    def __init__(self, store: Store, config: GatewayConfig, provider: Provider | None = None,
+                 cache: Store | None = None):
+        """`cache` holds validated model responses keyed by provider, model, prompt version and the exact
+        (pseudonymised) input. Defaults to the engagement store; pass a long-lived store so an interrupted
+        run can be restarted without paying again for the calls that already succeeded."""
         self.store, self.config = store, config
+        self.cache = cache or store
         self.provider = provider or config.build_provider()
         self._pseudo: dict[str, Pseudonymizer] = {}
         self._lock = threading.Lock()
@@ -136,7 +141,7 @@ class Gateway:
         trace = dict(engagement_id=engagement_id, item_id=item_id, task=task, provider=self.provider.name,
                      model=model, prompt_version=f"{prompt.name}@{prompt.version}", input_hash=key[:16])
 
-        cached = self.store.cache_get(key)
+        cached = self.cache.cache_get(key)
         if cached is not None:
             self.store.log_llm_call(**trace, input_tokens=cached["input_tokens"], output_tokens=cached["output_tokens"],
                                     cached=True, latency_ms=0, status="ok", error=None)
@@ -156,7 +161,7 @@ class Gateway:
                 continue
             self.store.log_llm_call(**trace, input_tokens=tin, output_tokens=tout, cached=False, latency_ms=ms,
                                     status="ok", error=None)
-            self.store.cache_put(key, raw, tin, tout)
+            self.cache.cache_put(key, raw, tin, tout)
             return output.model_validate(pseudo.unmask(result.model_dump(mode="json")))
         raise ValueError(f"model output failed validation twice: {last_error}")
 

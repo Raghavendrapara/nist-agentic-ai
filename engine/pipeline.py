@@ -12,7 +12,6 @@ from __future__ import annotations
 import hashlib
 import logging
 import threading
-from collections import defaultdict
 from pathlib import Path
 
 import yaml
@@ -69,9 +68,10 @@ class Engine:
         self.max_followups = max_followups
         self.router = router or RouterConfig()
         self._scopes: dict[str, EngagementScope] = {}
-        self._author_locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
+        self._author_locks: dict[str, threading.RLock] = {}
+        self._locks_guard = threading.Lock()
         self._reviews: dict[str, object] = {}  # one agent review per authored check per engagement
-        self._review_locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
+        self._review_locks: dict[str, threading.Lock] = {}
         self.dispatcher = Dispatcher(store, {
             State.PLANNED: self.on_planned,
             State.REQUESTED: self.on_requested,
@@ -167,9 +167,16 @@ class Engine:
     def on_evidence_received(self, item: Item) -> None:
         scope = self.scope(item.engagement_id)
         arts = self._artifacts(item)
-        checks = self.library.for_objective(item.objective_id)
-        if not checks and self.plans[item.objective_id].get("approach", "check") == "check":
-            checks = self._author_checks(item, arts)
+        if self.plans[item.objective_id].get("approach", "check") == "check":
+            # read under the objective's authoring lock so a half-saved check set is never seen
+            with self._author_lock(item.objective_id):
+                checks = self.library.for_objective(item.objective_id)
+                if not any(bind(c, arts) for c in checks):
+                    # no check reads this item's evidence: a cold start, or this system exports a structure
+                    # the objective's existing checks were not written for
+                    checks = self._author_checks(item, arts) or checks
+        else:
+            checks = self.library.for_objective(item.objective_id)
         results = self._run_checks(checks, arts, item)
         stale = [r for r in results if r.status == "NO_COVERAGE"]
         if stale and item.data["round"] < self.max_followups and not item.data.get("coverage_followup"):
@@ -260,15 +267,23 @@ class Engine:
             "checks": checks, "policies": policies, "operating": op_text, "answers": answers or "None.",
         }
 
+    def _lock_for(self, table: dict, key: str):
+        with self._locks_guard:  # a bare defaultdict can hand two threads two different locks
+            return table.setdefault(key, threading.RLock())
+
+    def _author_lock(self, objective: str) -> threading.RLock:
+        return self._lock_for(self._author_locks, objective)
+
     def _author_checks(self, item: Item, arts: list[Artifact]) -> list[Check]:
-        """Cold start: no reviewed check exists for this objective, so an agent writes one (once per objective)."""
+        """No existing check reads this item's evidence, so an agent writes checks for its evidence structures.
+        Serialised per objective; a system whose structures are already covered reuses what exists."""
         structured = [a for a in arts if a.kind.startswith("structured")]
         if not structured or not self.gateway.available:
             return []
-        with self._author_locks[item.objective_id]:
+        with self._author_lock(item.objective_id):
             existing = self.library.for_objective(item.objective_id)
-            if existing:
-                return existing
+            if any(bind(c, arts) for c in existing):
+                return existing  # another worker authored checks for this structure while we waited
             example = Check.model_validate({**yaml.safe_load(EXAMPLE_CHECK.read_text(encoding="utf-8")), "status": "reviewed"})
             structures = [describe_structure(a) for a in structured]
             error = None
@@ -282,18 +297,22 @@ class Engine:
                 good, errors = [], []
                 for check in drafts:
                     bound = bind(check, arts)
-                    result = run_check(check, bound, self._params(item)) if bound else None
-                    if result is not None and result.status != "ERROR":
+                    if not bound:
+                        continue  # written for a structure this system doesn't export: can't be validated here
+                    result = run_check(check, bound, self._params(item))
+                    if result.status != "ERROR":
                         good.append(check)
                     else:
-                        errors.append(f"{check.id}: {result.error if result else 'inputs did not bind to any evidence'}")
+                        errors.append(f"{check.id}: {result.error}")
+                if not good and not errors:
+                    errors.append("no check's inputs bound to this item's evidence")
                 if good and not errors:
                     break
                 error = "; ".join(errors)
             for check in good:
                 self.store.save_authored_check(f"{item.objective_id}:{check.key}", item.engagement_id,
                                                item.objective_id, check.model_dump())
-            return good
+            return self.library.for_objective(item.objective_id)
 
     # ------------------------------------------------------------------ ASSESSED -> VERIFIED (checker)
 
@@ -333,7 +352,7 @@ class Engine:
             if c is None or c.status == "reviewed":
                 continue
             key = f"{item.engagement_id}:{c.key}"
-            with self._review_locks[key]:
+            with self._lock_for(self._review_locks, key):
                 if key not in self._reviews:
                     self._reviews[key] = review_check(self.gateway, item.data["statement"], c, r,
                                                       item.engagement_id, item.id)

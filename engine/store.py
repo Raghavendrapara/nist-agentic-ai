@@ -260,6 +260,11 @@ class Store:
                                       llm_calls.c.cached.is_(False)))).one()
         return {"calls": r[0], "input_tokens": r[1], "output_tokens": r[2]}
 
+    def replayed_llm_calls(self, engagement_id: str) -> int:
+        with self.engine.connect() as c:
+            return c.execute(select(func.count()).where(and_(llm_calls.c.engagement_id == engagement_id,
+                                                             llm_calls.c.cached.is_(True)))).scalar_one()
+
     def item_llm_calls(self, item_id: str) -> int:
         with self.engine.connect() as c:
             return c.execute(select(func.count()).where(llm_calls.c.item_id == item_id)).scalar_one()

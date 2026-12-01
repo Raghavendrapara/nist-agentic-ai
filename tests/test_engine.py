@@ -158,9 +158,10 @@ def test_cold_start_authors_checks_then_requires_review(tmp_path, scripted, mode
     assert authored and all(c["status"] == "unreviewed" and c["authored_by"] == "agent" for c in authored)
     from sqlalchemy import func, select
     from engine.store import llm_calls
-    with store.engine.connect() as conn:  # authored once per objective (9 checkable ones), reused for every system
+    with store.engine.connect() as conn:  # authored per objective (9 checkable ones), and again only for a
+        # system exporting a structure no existing check reads; reused for every other system
         n = conn.execute(select(func.count()).where(llm_calls.c.task == "check_author")).scalar_one()
-    assert n == 9 and len(authored) == 14
+    assert 9 <= n <= 14 and len(authored) == 14
     for it in store.items(eid):
         if (it.data.get("maker") or {}).get("method") == "check_unreviewed":
             assert it.state == State.ESCALATED and "unreviewed_check" in it.data["escalation_reasons"]
@@ -185,3 +186,27 @@ def test_each_authored_check_is_reviewed_once_per_engagement(tmp_path, scripted,
     with store.engine.connect() as conn:
         reviews = conn.execute(select(func.count()).where(llm_calls.c.task == "check_reviewer")).scalar_one()
     assert 0 < reviews <= len(store.authored_checks())
+
+
+def test_a_restarted_run_replays_successful_model_calls_instead_of_paying_again(tmp_path, scripted, model_config):
+    cache = Store(f"sqlite:///{tmp_path / 'cache.db'}")
+    # one worker so both runs meet items in the same order (with many workers, which system's item triggers a
+    # shared step such as authoring can differ, so a few calls may be made again)
+    first = scripted()
+    s1, e1, _ = run_engine("base", model_config, provider=first, cold=True, run_dir=tmp_path / "a", cache=cache,
+                           workers=1)
+    second = scripted()
+    s2, e2, _ = run_engine("base", model_config, provider=second, cold=True, run_dir=tmp_path / "b", cache=cache,
+                           workers=1)
+    assert first.calls and not second.calls  # identical inputs: nothing new goes to the provider
+    assert s2.replayed_llm_calls(e2) == len(first.calls)
+    assert score(s1, e1, "base")["metrics"] == {**score(s2, e2, "base")["metrics"],
+                                                "llm_calls": len(first.calls), "llm_calls_replayed": 0,
+                                                "llm_tokens": score(s1, e1, "base")["metrics"]["llm_tokens"]}
+
+
+def test_pseudonyms_do_not_depend_on_the_order_names_are_seen():
+    a, b = Pseudonymizer(), Pseudonymizer()
+    a.add_terms(["Ana Silva"]); a.add_terms(["Ben Okafor"])
+    b.add_terms(["Ben Okafor"]); b.add_terms(["Ana Silva"])
+    assert a.mask("Ana Silva and Ben Okafor") == b.mask("Ana Silva and Ben Okafor")

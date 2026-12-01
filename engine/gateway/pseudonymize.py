@@ -5,6 +5,7 @@ model-bound text needs this.
 
 from __future__ import annotations
 
+import hashlib
 import re
 import threading
 
@@ -21,7 +22,9 @@ class Pseudonymizer:
         with self._lock:
             for t in sorted({t.strip() for t in terms if t and len(t.strip()) >= 3}):
                 if t not in self._fwd:
-                    self._fwd[t] = f"{kind}_{len(self._fwd) + 1:03d}"
+                    # content-derived, not order-derived: the same name gets the same token in every run,
+                    # whatever order concurrent workers meet it, so prompts (and cache keys) are reproducible
+                    self._fwd[t] = f"{kind}_{hashlib.sha256(t.encode()).hexdigest()[:8]}"
             self._pattern = None
 
     def _compiled(self) -> re.Pattern | None:

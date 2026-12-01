@@ -17,6 +17,7 @@
 | operating_citation_recall | 0.958 |
 | items_with_follow_up | 2 |
 | llm_calls | 0 |
+| llm_calls_replayed | 0 |
 | llm_tokens | 0 |
 
 | Item | Expected | Engine | OK | State | Method | Escalation reasons |
