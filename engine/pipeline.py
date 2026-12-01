@@ -70,6 +70,8 @@ class Engine:
         self.router = router or RouterConfig()
         self._scopes: dict[str, EngagementScope] = {}
         self._author_locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
+        self._reviews: dict[str, object] = {}  # one agent review per authored check per engagement
+        self._review_locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
         self.dispatcher = Dispatcher(store, {
             State.PLANNED: self.on_planned,
             State.REQUESTED: self.on_requested,
@@ -314,9 +316,10 @@ class Engine:
         else:
             checker = self._model_judgment(item, arts, recorded, "verifier")
         evidence = {a.path: a for a in arts}
-        issues = validate_citations(maker.citations, evidence)
+        ran = {r.check for r in recorded}
+        issues = validate_citations(maker.citations, evidence, ran)
         if checker is not None and checker.method == Method.LLM:
-            issues += validate_citations(checker.citations, evidence)
+            issues += validate_citations(checker.citations, evidence, ran)
         self.store.transition(item, State.VERIFIED, "verified", {
             "checker": checker.model_dump(mode="json") if checker else None, "citation_issues": issues})
 
@@ -329,7 +332,12 @@ class Engine:
             c = checks.get(r.check)
             if c is None or c.status == "reviewed":
                 continue
-            review = review_check(self.gateway, item.data["statement"], c, r, item.engagement_id, item.id)
+            key = f"{item.engagement_id}:{c.key}"
+            with self._review_locks[key]:
+                if key not in self._reviews:
+                    self._reviews[key] = review_check(self.gateway, item.data["statement"], c, r,
+                                                      item.engagement_id, item.id)
+            review = self._reviews[key]
             if not review.approve:
                 issues += review.issues or ["rejected"]
         return Judgment(verdict=None if issues else maker.verdict, method=Method.CHECK_UNREVIEWED,

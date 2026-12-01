@@ -168,3 +168,20 @@ def test_cold_start_authors_checks_then_requires_review(tmp_path, scripted, mode
     assert m["accuracy"] == 1.0
     auto = [i for i in store.items(eid) if i.state == State.CLOSED]
     assert all(i.data["final"]["method"] == "llm" for i in auto)  # no unreviewed check closes anything on its own
+
+
+def test_citing_a_check_that_ran_is_valid_but_an_invented_check_is_not():
+    from engine.guards import validate_citations
+    from engine.models import Citation
+    cites = [Citation(artifact="load-balancer-tls-minimum@v1", locator="EMPTY")]
+    assert validate_citations(cites, {}, {"load-balancer-tls-minimum@v1"}) == []
+    assert validate_citations([Citation(artifact="made-up-check@v1", locator="PASS")], {}, {"load-balancer-tls-minimum@v1"})
+
+
+def test_each_authored_check_is_reviewed_once_per_engagement(tmp_path, scripted, model_config):
+    from sqlalchemy import func, select
+    from engine.store import llm_calls
+    store, eid, _ = run_engine("base", model_config, provider=scripted(), cold=True, run_dir=tmp_path / "run")
+    with store.engine.connect() as conn:
+        reviews = conn.execute(select(func.count()).where(llm_calls.c.task == "check_reviewer")).scalar_one()
+    assert 0 < reviews <= len(store.authored_checks())
