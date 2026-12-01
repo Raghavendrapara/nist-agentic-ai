@@ -56,7 +56,7 @@ What the engine catches in the base variant:
 ```bash
 pip install -e ".[dev]"
 python -m evals.benchmark.build        # synthetic firm -> evidence corpus + sealed answer key (no model, free)
-pytest -q                              # 35 tests: checks, state machine, gateway, agents, API, OSCAL, end to end
+pytest -q                              # 46 tests: checks, state machine, gateway, agents, API, OSCAL, end to end
 python -m evals.harness --gate         # run + score all variants; fails on safety-threshold violations
 ```
 
@@ -140,8 +140,24 @@ deploy/, Dockerfile  container + compose          .github/workflows/ci.yml   bui
 | OSCAL AR + POA&M (schema-valid), Markdown report, CLI, API | | |
 | Benchmark (3 variants), eval harness with safety gate, CI | | |
 
-**Not yet done:** an eval run against a live model. The model path is covered by provider contract tests and
-end-to-end tests with a scripted model. The first live run is one command: `python -m evals.harness --provider env`.
+### Live-model runs (DeepSeek: `deepseek-flash` assessor, `deepseek-v4-pro` verifier)
+
+| Run | Accuracy | False "satisfied" | Auto-closed (precision) | Deterministic share | Model calls |
+|---|---|---|---|---|---|
+| base, reviewed check library | **0.962** | **0** | 19 (1.00) | 0.923 | 4 |
+| base / v1 / v2, cold start (agent-written checks) | 0.615 / 0.692 / 0.654 | 0 / 1 / 0 | 0 | 0.92–0.96 | 37–46 |
+
+- **With the reviewed library**, the one miss is SC-8 on core banking: both models independently rated it
+  insufficient evidence because two load-balancer listeners don't prove every endpoint of the system is covered.
+  That is a fair completeness objection; the answer key is too generous until the corpus includes an asset inventory.
+- **Cold start** is the onboarding path for evidence formats no reviewed check reads. Agent-written checks stay
+  *unreviewed*, so every item escalated and nothing closed on its own, including the one false "satisfied".
+  Most wrong verdicts came from checks not scoped to the system under test (shared exports read whole, or system
+  ids hard-coded), which the agent reviewer approved. A deterministic scope lint now rejects these before they are
+  saved; replayed on that run's checks it rejects 16 of 60, including the one behind the false "satisfied".
+  Still open: service-account exemption (AC-2(3)) and empty-population vs. no-coverage semantics (IA-2(1)).
+  The cold run has not been repeated since the fix.
+- Model answers are cached across runs (`.runs/llm-cache.db`), so an interrupted run resumes; `--no-cache` forces fresh calls.
 
 ## Docs
 

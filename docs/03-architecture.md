@@ -240,7 +240,7 @@ Simulated owners are eval infrastructure only and never see ground truth.
 |---|---|
 | Language | Python 3.12 |
 | System of record + queue | Postgres (+ pgvector), transactional outbox |
-| Agent internals | LangGraph inside agents only |
+| Agent internals | Plain typed calls through the model gateway (no agent framework; see D-A3) |
 | Schemas | Pydantic |
 | Check DSL | JMESPath (JSON), DuckDB read-only SQL (CSV) |
 | NIST ingest / export | OSCAL JSON |
@@ -276,7 +276,7 @@ nist-agentic-ai/
 |---|---|---|---|---|
 | D-A1 | How the verifier checks the maker | **Blind re-assessment** | Critique of the maker's reasoning | Critique anchors and rubber-stamps; blind disagreement is a clean signal. ~2× assessment calls. |
 | D-A2 | Event backbone | **Postgres transactional outbox + workers** | Kafka / Redis Streams | One durable store; atomic state + event. Kafka is the scale-out path. |
-| D-A3 | Role of LangGraph | **Inside agents only** | LangGraph orchestrates everything | Audit trail, invalidation and replay must not depend on a framework's checkpoint format. |
+| D-A3 | Role of an agent framework (LangGraph) | **None in the orchestration; allowed inside an agent only if one ever needs a multi-step loop** | LangGraph orchestrates everything | Audit trail, invalidation and replay must not depend on a framework's checkpoint format. As built, every agent is a single typed call (write check, review check, assess, verify), so no framework was needed. |
 | D-A4 | Item granularity | **Determination statement × system** | Control × system | Precise verdicts, cleaner evals; roll-up is cheap. |
 | D-A5 | Structured evidence | **Agent-authored checks, executed by code** | LLM reads configs directly | Cheaper, reproducible, auditable; full-population testing; reuse across clients. |
 | D-A6 | Check language | **Constrained DSL (JMESPath, read-only SQL)** | Generated Python | No code execution risk; checks are reviewable data. |
