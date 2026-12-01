@@ -2872,6 +2872,36 @@ window.RUN = {
   "items": {
    "ir-6_obj.b@org": "OTHER_THAN_SATISFIED",
    "sc-8_obj@core-banking": "INSUFFICIENT_EVIDENCE"
+  },
+  "judgments": {
+   "ir-6_obj.b@org": {
+    "reasons": [
+     "high_severity_finding"
+    ],
+    "maker": [
+     0.72,
+     "The determination statement requires incident information to be reported to the primary financial regulator and to affected customers as required by law. The only operating evidence covering the assessment period is the incident register, which lists three closed incidents, including a high-severity phishing credential compromise, and the external_notification field is blank for every one of them, so no regulator or customer notification is recorded. The approved IR plan addresses internal reporting (\u00a74), escalation (\u00a76) and post-incident review (\u00a77) but contains no step for external notification to a regulator or to affected customers, which is a missing required element of the process rather than merely absent evidence. With neither a designed external-notification step nor any record of an external notification during the period, the statement does not hold."
+    ],
+    "checker": [
+     0.75,
+     "The evidence does not show incident information being reported to the primary financial regulator or affected customers. The incident response plan only requires internal reporting to the SOC and escalation according to severity, with no external notification requirement. The incident register for the assessment period has a blank external_notification field for all listed incidents, indicating no such reporting was recorded. Therefore the control objective is not met."
+    ]
+   },
+   "sc-8_obj@core-banking": {
+    "reasons": [
+     "citation_invalid",
+     "insufficient_evidence_follow_up",
+     "low_confidence"
+    ],
+    "maker": [
+     0.68,
+     "The only operating evidence is an F5 configuration excerpt showing TLS 1.2-or-higher enforcement on two client-side virtual servers (cbs-teller-gateway and cbs-partner-api), which supports the statement for those specific listeners but does not establish coverage of the Core Banking Platform as a whole. The policy requires TLS 1.2+ on 'every endpoint, internal or external', yet no evidence covers server-side/back-end pools, internal system-to-system connections, database replicas, backups or other transmission paths, and no configuration change or monitoring records span the assessment period 2026-04-01 to 2026-09-30. The pre-run structured check for load-balancer TLS minimum returned an empty population (0), so the automated coverage that would corroborate platform-wide enforcement is absent. Nothing in the evidence affirmatively shows non-compliance, but the evidence is too narrow and too static to conclude the statement holds for this system across the period."
+    ],
+    "checker": [
+     0.9,
+     "Policy requires TLS 1.2 or higher on all network connections carrying Meridian data, but the only operational evidence is an F5 configuration for two virtual servers (cbs-teller-gateway and cbs-partner-api). The structured check load-balancer-tls-minimum@v1 returned EMPTY with population 0, providing no further coverage. There is no evidence covering other internal or external connections, server-to-server traffic, or other system components, so it cannot be determined that SC-8 is satisfied for the entire Core Banking Platform."
+    ]
+   }
   }
  },
  "evidence_files": [
@@ -3132,64 +3162,64 @@ window.RUN = {
     "to": "PLANNED",
     "reason": "planned",
     "actor": "planner",
-    "created_at": "2026-11-30T17:45:16.733+00:00",
-    "claimed_at": "2026-11-30T17:45:16.754+00:00",
-    "processed_at": "2026-11-30T17:45:16.829+00:00"
+    "created_at": "2026-12-01T04:01:41.108+00:00",
+    "claimed_at": "2026-12-01T04:01:41.135+00:00",
+    "processed_at": "2026-12-01T04:01:41.217+00:00"
    },
    {
-    "id": 46,
+    "id": 50,
     "item_id": "ir-6_obj.b@org",
     "from": "PLANNED",
     "to": "REQUESTED",
     "reason": "evidence_requested",
     "actor": "engine",
-    "created_at": "2026-11-30T17:45:16.828+00:00",
-    "claimed_at": "2026-11-30T17:45:16.877+00:00",
-    "processed_at": "2026-11-30T17:45:17.098+00:00"
+    "created_at": "2026-12-01T04:01:41.216+00:00",
+    "claimed_at": "2026-12-01T04:01:41.276+00:00",
+    "processed_at": "2026-12-01T04:01:41.470+00:00"
    },
    {
-    "id": 72,
+    "id": 70,
     "item_id": "ir-6_obj.b@org",
     "from": "REQUESTED",
     "to": "REQUESTED",
     "reason": "follow_up",
     "actor": "engine",
-    "created_at": "2026-11-30T17:45:17.097+00:00",
-    "claimed_at": "2026-11-30T17:45:17.163+00:00",
-    "processed_at": "2026-11-30T17:45:17.687+00:00"
+    "created_at": "2026-12-01T04:01:41.469+00:00",
+    "claimed_at": "2026-12-01T04:01:41.546+00:00",
+    "processed_at": "2026-12-01T04:01:43.470+00:00"
    },
    {
-    "id": 91,
+    "id": 89,
     "item_id": "ir-6_obj.b@org",
     "from": "REQUESTED",
     "to": "EVIDENCE_RECEIVED",
     "reason": "evidence_received",
     "actor": "engine",
-    "created_at": "2026-11-30T17:45:17.664+00:00",
-    "claimed_at": "2026-11-30T17:45:17.905+00:00",
-    "processed_at": "2026-11-30T17:45:18.102+00:00"
+    "created_at": "2026-12-01T04:01:43.467+00:00",
+    "claimed_at": "2026-12-01T04:01:43.722+00:00",
+    "processed_at": "2026-12-01T04:01:43.930+00:00"
    },
    {
-    "id": 112,
+    "id": 110,
     "item_id": "ir-6_obj.b@org",
     "from": "EVIDENCE_RECEIVED",
     "to": "ASSESSED",
     "reason": "assessed_by_none",
     "actor": "engine",
-    "created_at": "2026-11-30T17:45:18.092+00:00",
-    "claimed_at": "2026-11-30T17:45:18.556+00:00",
-    "processed_at": "2026-11-30T17:45:18.578+00:00"
+    "created_at": "2026-12-01T04:01:43.920+00:00",
+    "claimed_at": "2026-12-01T04:01:44.361+00:00",
+    "processed_at": "2026-12-01T04:01:44.394+00:00"
    },
    {
-    "id": 134,
+    "id": 137,
     "item_id": "ir-6_obj.b@org",
     "from": "ASSESSED",
     "to": "VERIFIED",
     "reason": "verified",
     "actor": "engine",
-    "created_at": "2026-11-30T17:45:18.577+00:00",
-    "claimed_at": "2026-11-30T17:45:18.661+00:00",
-    "processed_at": "2026-11-30T17:45:18.677+00:00"
+    "created_at": "2026-12-01T04:01:44.391+00:00",
+    "claimed_at": "2026-12-01T04:01:44.490+00:00",
+    "processed_at": "2026-12-01T04:01:44.522+00:00"
    },
    {
     "id": 157,
@@ -3198,9 +3228,9 @@ window.RUN = {
     "to": "ESCALATED",
     "reason": "no_verdict",
     "actor": "engine",
-    "created_at": "2026-11-30T17:45:18.674+00:00",
-    "claimed_at": "2026-11-30T17:45:18.733+00:00",
-    "processed_at": "2026-11-30T17:45:18.737+00:00"
+    "created_at": "2026-12-01T04:01:44.521+00:00",
+    "claimed_at": "2026-12-01T04:01:44.558+00:00",
+    "processed_at": "2026-12-01T04:01:44.561+00:00"
    }
   ],
   "event_count": 160,

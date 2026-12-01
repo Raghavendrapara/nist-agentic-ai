@@ -274,7 +274,7 @@
       <li><b>Auto-closed items are 100% correct.</b> Anything uncertain must reach a person.</li>
       <li><b>At least 95% correct on decided items.</b></li>
     </ul></div>
-    <p class="note">The one live miss: DeepSeek rated TLS on the core-banking F5 as insufficient evidence where the answer key says satisfied. The export never states which system those endpoints belong to, so a careful auditor could agree. It escalated rather than closing, which is the designed behaviour.</p>
+    <p class="note">The one live miss: both DeepSeek models, independently, rated TLS on the core-banking F5 as insufficient evidence where the answer key says satisfied. Their reason: two virtual servers prove nothing about the system's other endpoints. That is a fair completeness objection, so the answer key, not the engine, was wrong. The item escalated rather than closing. <button class="linkish" data-open="sc-8_obj@core-banking" onclick="document.querySelector('.seg[data-mode=live]').click()">Read both models' reasoning</button></p>
   </div>
 </section>
 
