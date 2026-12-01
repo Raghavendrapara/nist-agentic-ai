@@ -1,3 +1,4 @@
+import json
 """Contract tests for the provider adapters: request shape and response parsing, without network."""
 
 import httpx
@@ -82,3 +83,28 @@ def test_deepseek_preset_from_env(monkeypatch):
     cfg = GatewayConfig.from_env()
     assert (cfg.model, cfg.verifier_model, cfg.max_output_tokens) == ("deepseek-flash", "deepseek-v4-pro", 8000)
     assert cfg.build_provider().name == "deepseek"
+
+
+def test_truncated_output_retries_with_a_doubled_token_limit(monkeypatch, tmp_path):
+    """DeepSeek thinking mode spends output tokens on reasoning; a cut-off JSON answer
+    (finish_reason=length) must be retried with a bigger limit, not the same one."""
+    from engine.gateway import Gateway, GatewayConfig
+    from engine.store import Store
+    limits = []
+
+    def fake_post(url, **kw):
+        limits.append(kw["json"]["max_tokens"])
+        if kw["json"]["max_tokens"] < 4000:
+            body = {"choices": [{"message": {"content": '{"verdict":"SATIS'}, "finish_reason": "length"}],
+                    "usage": {"completion_tokens": kw["json"]["max_tokens"]}}
+        else:
+            body = {"choices": [{"message": {"content": json.dumps(RESULT)}, "finish_reason": "stop"}], "usage": {}}
+        return httpx.Response(200, json=body, request=httpx.Request("POST", url))
+    monkeypatch.setattr(httpx, "post", fake_post)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    store = Store(f"sqlite:///{tmp_path / 'g.db'}")
+    gw = Gateway(store, GatewayConfig(provider="deepseek", model="m", verifier_model="v", max_output_tokens=1000),
+                 OpenAICompatibleProvider("k", json_mode="json_object", name="deepseek"))
+    out = gw.complete("assessor", "assessor", {k: "x" for k in
+                      ["objective", "guidance", "scope", "checks", "policies", "operating", "answers"]}, ModelVerdict, engagement_id="e", item_id=None)
+    assert out.verdict.value == "SATISFIED" and limits == [1000, 2000, 4000]

@@ -19,6 +19,11 @@ class TransientError(RuntimeError):
     """Retryable provider failure (rate limit, 5xx, network)."""
 
 
+class OutputTruncated(TransientError):
+    """The model hit its output-token limit (for thinking models, reasoning counts against it).
+    Retrying with the same limit fails the same way, so the gateway raises the limit."""
+
+
 class Provider(Protocol):
     name: str
 
@@ -91,7 +96,11 @@ class OpenAICompatibleProvider:
         _raise_for(resp)
         data = resp.json()
         usage = data.get("usage", {})
-        content = (data["choices"][0]["message"].get("content") or "").strip()
+        choice = data["choices"][0]
+        content = (choice["message"].get("content") or "").strip()
+        if choice.get("finish_reason") == "length":
+            raise OutputTruncated(f"output truncated at max_tokens={max_tokens} "
+                                  f"({usage.get('completion_tokens', '?')} completion tokens)")
         if not content:  # DeepSeek blanks non-JSON output; a retry usually succeeds
             raise TransientError(f"empty content (finish_reason={data['choices'][0].get('finish_reason')})")
         try:

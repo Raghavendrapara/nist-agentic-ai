@@ -21,7 +21,7 @@ from pydantic import BaseModel, ValidationError
 
 from ..store import Store
 from .providers import (AnthropicProvider, LLMUnavailable, NoProvider, OpenAICompatibleProvider, Provider,
-                        TransientError, inline_refs)
+                        OutputTruncated, TransientError, inline_refs)
 from .pseudonymize import Pseudonymizer
 
 T = TypeVar("T", bound=BaseModel)
@@ -41,6 +41,7 @@ class GatewayConfig:
     max_tokens_per_engagement: int = 600_000
     max_calls_per_item: int = 8
     max_output_tokens: int = 2_000
+    max_output_tokens_ceiling: int = 32_000  # truncated answers are retried with a doubled limit up to this
 
     @classmethod
     def from_env(cls) -> "GatewayConfig":
@@ -54,7 +55,8 @@ class GatewayConfig:
                    verifier_model=os.environ.get("LLM_VERIFIER_MODEL", defaults[1] or model),
                    max_tokens_per_engagement=int(os.environ.get("LLM_MAX_TOKENS_PER_ENGAGEMENT", 600_000)),
                    max_calls_per_item=int(os.environ.get("LLM_MAX_CALLS_PER_ITEM", 8)),
-                   max_output_tokens=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS", defaults[2])))
+                   max_output_tokens=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS", defaults[2])),
+                   max_output_tokens_ceiling=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS_CEILING", 32_000)))
 
     def build_provider(self) -> Provider:
         if self.provider == "anthropic":
@@ -159,16 +161,24 @@ class Gateway:
         raise ValueError(f"model output failed validation twice: {last_error}")
 
     def _call(self, model, system, user, schema, trace) -> tuple[dict, int, int, int]:
-        delay = 1.0
+        delay, max_out = 1.0, self.config.max_output_tokens
         for attempt in range(4):
             t0 = time.monotonic()
             log.info("model call  %-14s %-16s %s ...", trace["task"], model, (trace["item_id"] or "").split(":")[-1])
             try:
-                raw, tin, tout = self.provider.complete(model, system, user, schema, self.config.max_output_tokens)
+                raw, tin, tout = self.provider.complete(model, system, user, schema, max_out)
                 ms = int((time.monotonic() - t0) * 1000)
                 log.info("model done  %-14s %-16s %s (%.1fs, %d+%d tokens)", trace["task"], model,
                          (trace["item_id"] or "").split(":")[-1], ms / 1000, tin, tout)
                 return raw, tin, tout, ms
+            except OutputTruncated as exc:
+                log.warning("model retry %s: %s", trace["task"], str(exc)[:120])
+                self.store.log_llm_call(**trace, input_tokens=0, output_tokens=0, cached=False,
+                                        latency_ms=int((time.monotonic() - t0) * 1000), status="truncated",
+                                        error=str(exc)[:500])
+                if attempt == 3 or max_out >= self.config.max_output_tokens_ceiling:
+                    raise
+                max_out = min(max_out * 2, self.config.max_output_tokens_ceiling)
             except TransientError as exc:
                 log.warning("model retry %s: %s", trace["task"], str(exc)[:120])
                 self.store.log_llm_call(**trace, input_tokens=0, output_tokens=0, cached=False,
