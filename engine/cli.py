@@ -10,16 +10,18 @@
 from __future__ import annotations
 
 import argparse
-import logging
+import json
 import os
 from pathlib import Path
 
 import yaml
 
+from .audit import verify
 from .decisions import decide
 from .gateway import Gateway, GatewayConfig
 from .models import EngagementScope, State
 from .owners import InboxChannel
+from .observability import configure_logging
 from .pipeline import Engine
 from .reporting import item_outcome, write_outputs
 from .store import Store
@@ -63,12 +65,16 @@ def main(argv: list[str] | None = None) -> None:
     o.add_argument("--engagement", required=True)
     o.add_argument("--out", type=Path, default=Path(".runs/out"))
 
-    s = sub.add_parser("serve", help="run the HTTP API")
+    a = sub.add_parser("audit", help="verify the engagement's audit chain and evidence integrity")
+    a.add_argument("--engagement", required=True)
+    a.add_argument("--vault", type=Path, default=Path(".runs/vault"))
+
+    s = sub.add_parser("serve", help="run the HTTP API (authentication from AUTH_MODE; see api/security.py)")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
 
     args = ap.parse_args(argv)
-    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
+    configure_logging(level=os.environ.get("LOG_LEVEL", "WARNING"))
     store = _store(args.db)
 
     if args.cmd == "run":
@@ -93,11 +99,17 @@ def main(argv: list[str] | None = None) -> None:
     elif args.cmd == "report":
         for p in write_outputs(store, args.engagement, args.out / args.engagement).values():
             print(p)
+    elif args.cmd == "audit":
+        res = verify(store, args.engagement, args.vault)
+        print(json.dumps(res, indent=2))
+        raise SystemExit(0 if res["ok"] else 1)
     elif args.cmd == "serve":
         import uvicorn
 
         from api.app import create_app
-        uvicorn.run(create_app(store, Path("evals/regression")), host=args.host, port=args.port)
+        from api.security import auth_from_env
+        uvicorn.run(create_app(store, Path("evals/regression"), auth=auth_from_env(), vault_root=Path(".runs/vault")),
+                    host=args.host, port=args.port)
 
 
 def _print_summary(store: Store, eid: str) -> None:

@@ -34,7 +34,10 @@ def _fetch(url: str) -> Path:
     target = CACHE_DIR / url.rsplit("/", 1)[-1]
     if not target.exists():
         print(f"downloading NIST OSCAL {target.name} (first run only) ...", flush=True)
-        with urllib.request.urlopen(url, timeout=120) as resp:  # noqa: S310 (fixed, trusted URL)
+        if not url.startswith("https://raw.githubusercontent.com/usnistgov/"):
+            raise ValueError(f"refusing to download from an untrusted location: {url}")
+        # https and the NIST origin are enforced above
+        with urllib.request.urlopen(url, timeout=120) as resp:  # nosec B310
             target.write_bytes(resp.read())
     return target
 

@@ -59,4 +59,4 @@ verifier; humans handle only what the rules say needs them. Everything is cited,
 - **Static confidence threshold (0.8)**, not yet calibrated per control family from real data.
 - **Pseudonymisation is term-based.** It masks known names, user IDs and emails; unregistered identifiers can slip through.
 - **Not built:** PDF/screenshot ingestion, CSF roll-up, client control library, sampling, full findings lifecycle, web UI,
-  OIDC (header auth in the demo), Helm/Terraform. Tests run on SQLite; Postgres is supported but not exercised here.
+  Helm/Terraform (OIDC is built; the demo runs header auth by explicit opt-in). Tests run on SQLite; Postgres is supported but not exercised here.

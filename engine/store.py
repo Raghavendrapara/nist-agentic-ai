@@ -4,17 +4,27 @@ SQLAlchemy Core, so the same code runs on SQLite (demo, tests) and Postgres (dep
 Every state change is an UPDATE guarded by (state, version) plus an INSERT into the
 event outbox, in one transaction. Workers claim events with a conditional UPDATE,
 which is safe under concurrency on both databases.
+
+Reliability: a claim is a lease. If a worker dies mid-event (process killed, node lost), the event
+becomes claimable again once the lease expires; after `max_attempts` claims it is dead-lettered and
+the item escalates, so poisoned work never loops and never disappears.
+
+Integrity: each item's events form a hash chain. Every event stores the hash of the previous one
+and of the item's data after the transition, so editing a verdict, deleting an event or rewriting
+history directly in the database is detectable (`engine.audit.verify`).
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
+from datetime import timedelta
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
 from sqlalchemy import (Boolean, Column, Float, Integer, MetaData, String, Table, Text, UniqueConstraint, and_,
-                        create_engine, event, func, insert, select, update)
+                        create_engine, event, func, insert, or_, select, update)
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 
@@ -48,7 +58,12 @@ events = Table("events", md,
                Column("actor", String, nullable=False),
                Column("created_at", String, nullable=False),
                Column("claimed_at", String),
-               Column("processed_at", String))
+               Column("processed_at", String),
+               Column("attempts", Integer, nullable=False, default=0),
+               Column("dead_at", String),  # dead-lettered after too many lease expiries
+               Column("data_sha256", String),  # item data after this transition
+               Column("prev_hash", String),
+               Column("hash", String))
 
 artifacts = Table("artifacts", md,
                   Column("id", Integer, primary_key=True, autoincrement=True),
@@ -105,8 +120,29 @@ authored_checks = Table("authored_checks", md,
                         Column("created_at", String, nullable=False))
 
 
+idempotency = Table("idempotency", md,
+                    Column("key", String, primary_key=True),  # "<actor>:<Idempotency-Key header>"
+                    Column("request_hash", String, nullable=False),
+                    Column("response_json", Text, nullable=False),
+                    Column("created_at", String, nullable=False))
+
+
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+GENESIS = "0" * 64
+
+
+def data_digest(data_json: str) -> str:
+    return hashlib.sha256(data_json.encode()).hexdigest()
+
+
+def event_hash(prev: str, item_id: str, from_state: str | None, to_state: str, reason: str, actor: str,
+               created_at: str, data_sha: str) -> str:
+    body = json.dumps([prev, item_id, from_state, str(to_state), reason, actor, created_at, data_sha],
+                      separators=(",", ":"))
+    return hashlib.sha256(body.encode()).hexdigest()
 
 
 @dataclass(frozen=True)
@@ -132,6 +168,7 @@ class Event:
     from_state: str | None
     to_state: State
     reason: str
+    attempts: int = 1
 
 
 def _item(row) -> Item:
@@ -140,7 +177,8 @@ def _item(row) -> Item:
 
 
 class Store:
-    def __init__(self, url: str):
+    def __init__(self, url: str, lease_seconds: float = 900.0, max_attempts: int = 3):
+        self.lease_seconds, self.max_attempts = lease_seconds, max_attempts
         kwargs: dict[str, Any] = {}
         if url.startswith("sqlite"):
             kwargs["connect_args"] = {"check_same_thread": False, "timeout": 30}
@@ -167,13 +205,26 @@ class Store:
         return json.loads(row.scope_json)
 
     def create_item(self, item_id: str, engagement_id: str, objective: str, system: str, data: dict) -> None:
+        data_json = json.dumps(data, default=str)
         with self.engine.begin() as c:
             c.execute(insert(items).values(id=item_id, engagement_id=engagement_id, objective_id=objective,
                                            system_id=system, state=State.PLANNED, version=1,
-                                           data_json=json.dumps(data, default=str), updated_at=now()))
-            c.execute(insert(events).values(engagement_id=engagement_id, item_id=item_id, from_state=None,
-                                            to_state=State.PLANNED, reason="planned", actor="planner",
-                                            created_at=now()))
+                                           data_json=data_json, updated_at=now()))
+            self._append_event(c, engagement_id, item_id, None, State.PLANNED, "planned", "planner", data_json)
+
+    @staticmethod
+    def _append_event(c, engagement_id: str, item_id: str, from_state, to_state, reason: str, actor: str,
+                      data_json: str) -> None:
+        """Called inside the transaction that changed the item; the optimistic lock on the item row
+        serialises writers per item, so reading the chain head here is race-free."""
+        prev = c.execute(select(events.c.hash).where(events.c.item_id == item_id)
+                         .order_by(events.c.id.desc()).limit(1)).scalar() or GENESIS
+        at, dsha = now(), data_digest(data_json)
+        c.execute(insert(events).values(engagement_id=engagement_id, item_id=item_id, from_state=from_state,
+                                        to_state=to_state, reason=reason, actor=actor, created_at=at,
+                                        attempts=0, data_sha256=dsha, prev_hash=prev,
+                                        hash=event_hash(prev, item_id, from_state, to_state, reason, actor, at,
+                                                        dsha)))
 
     def item(self, item_id: str) -> Item:
         with self.engine.connect() as c:
@@ -189,35 +240,55 @@ class Store:
     def transition(self, item: Item, to: State, reason: str, patch: dict | None = None, actor: str = "engine") -> bool:
         """Move an item to a new state atomically with its outbox event. False if someone else moved it first."""
         check_transition(item.state, to)
-        data = {**item.data, **(patch or {})}
+        data_json = json.dumps({**item.data, **(patch or {})}, default=str)
         with self.engine.begin() as c:
             res = c.execute(update(items)
                             .where(and_(items.c.id == item.id, items.c.state == item.state,
                                         items.c.version == item.version))
-                            .values(state=to, version=item.version + 1, data_json=json.dumps(data, default=str),
-                                    updated_at=now()))
+                            .values(state=to, version=item.version + 1, data_json=data_json, updated_at=now()))
             if res.rowcount != 1:
                 return False
-            c.execute(insert(events).values(engagement_id=item.engagement_id, item_id=item.id,
-                                            from_state=item.state, to_state=to, reason=reason, actor=actor,
-                                            created_at=now()))
+            self._append_event(c, item.engagement_id, item.id, item.state, to, reason, actor, data_json)
         return True
 
     # ------------------------------------------------------------------ outbox
 
+    def _claimable(self):
+        expired = (datetime.now(timezone.utc) - timedelta(seconds=self.lease_seconds)).isoformat(
+            timespec="milliseconds")
+        return and_(events.c.processed_at.is_(None),
+                    or_(events.c.claimed_at.is_(None), events.c.claimed_at < expired))
+
     def claim_events(self, engagement_id: str, limit: int) -> list[Event]:
+        """Lease up to `limit` events: unclaimed ones, or ones whose worker's lease expired."""
         with self.engine.connect() as c:
-            rows = c.execute(select(events).where(and_(events.c.engagement_id == engagement_id,
-                                                       events.c.claimed_at.is_(None)))
+            rows = c.execute(select(events).where(and_(events.c.engagement_id == engagement_id, self._claimable()))
                              .order_by(events.c.id).limit(limit)).all()
         claimed = []
         for r in rows:
-            with self.engine.begin() as c:
-                res = c.execute(update(events).where(and_(events.c.id == r.id, events.c.claimed_at.is_(None)))
-                                .values(claimed_at=now()))
+            with self.engine.begin() as c:  # conditional on the row still being in the state we read
+                cond = events.c.claimed_at.is_(None) if r.claimed_at is None else events.c.claimed_at == r.claimed_at
+                res = c.execute(update(events).where(and_(events.c.id == r.id, events.c.processed_at.is_(None), cond))
+                                .values(claimed_at=now(), attempts=(r.attempts or 0) + 1))
             if res.rowcount == 1:
-                claimed.append(Event(r.id, r.engagement_id, r.item_id, r.from_state, State(r.to_state), r.reason))
+                claimed.append(Event(r.id, r.engagement_id, r.item_id, r.from_state, State(r.to_state), r.reason,
+                                     (r.attempts or 0) + 1))
         return claimed
+
+    def dead_letter(self, event_id: int) -> None:
+        with self.engine.begin() as c:
+            c.execute(update(events).where(events.c.id == event_id).values(dead_at=now(), processed_at=now()))
+
+    def outbox_stats(self, engagement_id: str | None = None) -> dict:
+        """Queue depth, oldest pending event, in-flight and dead-lettered counts (for /metrics and alerts)."""
+        where = [] if engagement_id is None else [events.c.engagement_id == engagement_id]
+        with self.engine.connect() as c:
+            pending = c.execute(select(func.count(), func.min(events.c.created_at))
+                                .where(and_(events.c.processed_at.is_(None), *where))).one()
+            inflight = c.execute(select(func.count()).where(and_(events.c.processed_at.is_(None),
+                                                                 events.c.claimed_at.is_not(None), *where))).scalar()
+            dead = c.execute(select(func.count()).where(and_(events.c.dead_at.is_not(None), *where))).scalar()
+        return {"pending": pending[0], "oldest_pending_at": pending[1], "in_flight": inflight, "dead_lettered": dead}
 
     def complete_event(self, event_id: int) -> None:
         with self.engine.begin() as c:
@@ -282,6 +353,26 @@ class Store:
                                                    input_tokens=input_tokens, output_tokens=output_tokens))
         except IntegrityError:
             pass
+
+    # ------------------------------------------------------------------ idempotent API writes
+
+    def idempotent_get(self, key: str) -> tuple[str, dict] | None:
+        with self.engine.connect() as c:
+            r = c.execute(select(idempotency).where(idempotency.c.key == key)).first()
+        return None if r is None else (r.request_hash, json.loads(r.response_json))
+
+    def idempotent_put(self, key: str, request_hash: str, response: dict) -> None:
+        try:
+            with self.engine.begin() as c:
+                c.execute(insert(idempotency).values(key=key, request_hash=request_hash,
+                                                     response_json=json.dumps(response, default=str),
+                                                     created_at=now()))
+        except IntegrityError:
+            pass
+
+    def ping(self) -> None:
+        with self.engine.connect() as c:
+            c.execute(select(1))
 
     # ------------------------------------------------------------------ decisions & authored checks
 

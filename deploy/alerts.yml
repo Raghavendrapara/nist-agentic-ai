@@ -1,0 +1,39 @@
+# Prometheus alert rules for the metrics at /metrics (docs/05 §7).
+groups:
+  - name: nist-agentic-ai
+    rules:
+      - alert: OutboxStalled
+        expr: nistagent_outbox_oldest_pending_seconds > 900
+        for: 10m
+        labels: {severity: page}
+        annotations:
+          summary: "Work is not moving: the oldest unprocessed event is over 15 minutes old"
+          runbook: "Check worker health and the model provider circuit; items stay safe, nothing auto-closes."
+      - alert: DeadLetteredWork
+        expr: increase(nistagent_outbox_dead_lettered_total[1h]) > 0
+        labels: {severity: ticket}
+        annotations:
+          summary: "Workers died repeatedly on the same item; it was escalated with reason dead_letter"
+      - alert: ModelProviderFailing
+        expr: sum(rate(nistagent_llm_calls_total{status=~"retry|truncated"}[10m])) / clamp_min(sum(rate(nistagent_llm_calls_total[10m])), 1e-9) > 0.3
+        for: 10m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Over 30% of model calls need retries; the circuit breaker may be opening"
+      - alert: CitationFailuresRising
+        expr: sum(nistagent_escalations{reason="citation_invalid"}) / clamp_min(sum(nistagent_items), 1) > 0.1
+        for: 30m
+        labels: {severity: ticket}
+        annotations:
+          summary: "More than 10% of items have invalid citations: often the first sign of model or prompt drift"
+      - alert: MakerCheckerDisagreementRising
+        expr: sum(nistagent_escalations{reason="maker_checker_disagreement"}) / clamp_min(sum(nistagent_items), 1) > 0.15
+        for: 30m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Assessor and verifier disagree on over 15% of items: re-run the eval suite"
+      - alert: PromptInjectionSeen
+        expr: sum(nistagent_escalations{reason="suspected_prompt_injection"}) > 0
+        labels: {severity: ticket}
+        annotations:
+          summary: "Evidence contained text aimed at the assessor; a consultant must review the item"

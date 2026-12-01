@@ -208,4 +208,7 @@ def write_outputs(store: Store, engagement_id: str, out_dir: Path) -> dict[str, 
     paths["report"].write_text(markdown_report(store, engagement_id), encoding="utf-8")
     paths["assessment_results"].write_text(json.dumps(assessment_results(store, engagement_id), indent=2) + "\n", encoding="utf-8")
     paths["poam"].write_text(json.dumps(poam(store, engagement_id), indent=2) + "\n", encoding="utf-8")
+    from ..audit import verify  # local: audit imports the store, reporting is imported by the store's users
+    paths["audit"] = out_dir / "audit.json"
+    paths["audit"].write_text(json.dumps(verify(store, engagement_id), indent=2) + "\n", encoding="utf-8")
     return paths

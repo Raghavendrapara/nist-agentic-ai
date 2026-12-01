@@ -24,11 +24,12 @@ from .checks.dsl import describe_structure, scope_issues
 from .dispatcher import Dispatcher
 from .evidence import Artifact, classify
 from .gateway import BudgetExceeded, Gateway, LLMUnavailable
-from .guards import validate_citations
+from .guards import injection_suspects, validate_citations
 from .models import Citation, EngagementScope, Judgment, Method, State, Verdict, item_id
 from .owners import EvidenceRequest, OwnerChannel
 from .retrieval import search_policies
 from .router import RouterConfig, escalation_reasons
+from .observability import span
 from .store import Item, Store
 
 log = logging.getLogger(__name__)
@@ -192,8 +193,12 @@ class Engine:
             "checks": [r.model_dump() for r in results], "maker": maker.model_dump(mode="json")})
 
     def _run_checks(self, checks: list[Check], arts: list[Artifact], item: Item) -> list[CheckResult]:
-        params = self._params(item)
-        return [run_check(c, b, params) for c in checks if (b := bind(c, arts)) is not None]
+        params, out = self._params(item), []
+        for c in checks:
+            if (b := bind(c, arts)) is not None:
+                with span("check.run", **{"check.id": c.key}):
+                    out.append(run_check(c, b, params))
+        return out
 
     def _params(self, item: Item) -> dict:
         s = self.scope(item.engagement_id)
@@ -344,7 +349,8 @@ class Engine:
         if checker is not None and checker.method == Method.LLM:
             issues += validate_citations(checker.citations, evidence, ran)
         self.store.transition(item, State.VERIFIED, "verified", {
-            "checker": checker.model_dump(mode="json") if checker else None, "citation_issues": issues})
+            "checker": checker.model_dump(mode="json") if checker else None, "citation_issues": issues,
+            "injection_suspected": injection_suspects(arts)})
 
     def _review_authored(self, item: Item, recorded: list[CheckResult], maker: Judgment) -> Judgment:
         if not self.gateway.available:
@@ -374,7 +380,8 @@ class Engine:
         severity = self._severity(item, maker.verdict)
         errors = [r["check"] for r in item.data["checks"] if r["status"] == "ERROR"]
         reasons = escalation_reasons(maker, checker, severity, item.data["citation_issues"],
-                                     item.data.get("unanswered", []), errors, self.router)
+                                     item.data.get("unanswered", []), errors, self.router,
+                                     injection=item.data.get("injection_suspected", []))
         progress.info("%-9s %-34s %s", "ESCALATED" if reasons else "CLOSED", item.key, maker.verdict or "no verdict")
         if reasons:
             self.store.transition(item, State.ESCALATED, ",".join(reasons),

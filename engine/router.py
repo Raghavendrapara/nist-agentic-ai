@@ -15,8 +15,13 @@ class RouterConfig:
 
 
 def escalation_reasons(maker: Judgment, checker: Judgment | None, severity: str | None, citation_issues: list[str],
-                       unanswered: list[str], check_errors: list[str], cfg: RouterConfig) -> list[str]:
+                       unanswered: list[str], check_errors: list[str], cfg: RouterConfig,
+                       injection: list[str] | None = None) -> list[str]:
     reasons = []
+    if injection and Method.LLM in (maker.method, checker.method if checker else None):
+        # a model read text aimed at manipulating it; a deterministic check never reads free text, so only
+        # model-judged items need a human
+        reasons.append("suspected_prompt_injection")
     if maker.verdict is None:
         reasons.append("no_verdict")
     if checker is not None and checker.verdict != maker.verdict:

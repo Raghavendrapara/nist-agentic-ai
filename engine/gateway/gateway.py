@@ -2,6 +2,11 @@
 
 Responsibilities, in order: budget check -> pseudonymise -> cache lookup -> call with
 retries -> schema validation (one repair attempt) -> unmask -> trace.
+
+Resilience: a bulkhead caps concurrent calls to the provider, and a circuit breaker opens after
+consecutive calls fail even with retries. While it is open, calls fail fast with LLMUnavailable, so
+items escalate as "no verdict" instead of every worker sitting through its own retry ladder against
+a provider that is down. After the cool-down one trial call is let through (half-open).
 """
 
 from __future__ import annotations
@@ -19,6 +24,7 @@ from typing import TypeVar
 
 from pydantic import BaseModel, ValidationError
 
+from ..observability import span
 from ..store import Store
 from .providers import (AnthropicProvider, LLMUnavailable, NoProvider, OpenAICompatibleProvider, Provider,
                         OutputTruncated, TransientError, inline_refs)
@@ -33,6 +39,38 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
+class CircuitBreaker:
+    def __init__(self, threshold: int = 3, cooldown_s: float = 60.0, clock=time.monotonic):
+        self.threshold, self.cooldown_s, self.clock = threshold, cooldown_s, clock
+        self.failures, self.opened_at, self._trial = 0, None, False
+        self._lock = threading.Lock()
+
+    @property
+    def state(self) -> str:
+        if self.opened_at is None:
+            return "closed"
+        return "half_open" if self.clock() - self.opened_at >= self.cooldown_s else "open"
+
+    def before_call(self) -> None:
+        with self._lock:
+            st = self.state
+            if st == "open" or (st == "half_open" and self._trial):
+                raise LLMUnavailable(f"model provider circuit open after {self.failures} consecutive failures")
+            if st == "half_open":
+                self._trial = True  # exactly one probe while half-open
+
+    def success(self) -> None:
+        with self._lock:
+            self.failures, self.opened_at, self._trial = 0, None, False
+
+    def failure(self) -> None:
+        with self._lock:
+            self.failures += 1
+            self._trial = False
+            if self.failures >= self.threshold:
+                self.opened_at = self.clock()
+
+
 @dataclass
 class GatewayConfig:
     provider: str = "none"
@@ -42,6 +80,12 @@ class GatewayConfig:
     max_calls_per_item: int = 8
     max_output_tokens: int = 2_000
     max_output_tokens_ceiling: int = 32_000  # truncated answers are retried with a doubled limit up to this
+    max_concurrency: int = 4  # bulkhead: concurrent calls to the provider
+    breaker_threshold: int = 3  # consecutive failed calls (after retries) that open the circuit
+    breaker_cooldown_s: float = 60.0
+    retry_base_delay_s: float = 1.0
+    # USD per million tokens, "model=input/output,..." ; used for cost metrics only
+    prices: dict[str, tuple[float, float]] | None = None
 
     @classmethod
     def from_env(cls) -> "GatewayConfig":
@@ -56,7 +100,11 @@ class GatewayConfig:
                    max_tokens_per_engagement=int(os.environ.get("LLM_MAX_TOKENS_PER_ENGAGEMENT", 600_000)),
                    max_calls_per_item=int(os.environ.get("LLM_MAX_CALLS_PER_ITEM", 8)),
                    max_output_tokens=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS", defaults[2])),
-                   max_output_tokens_ceiling=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS_CEILING", 32_000)))
+                   max_output_tokens_ceiling=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS_CEILING", 32_000)),
+                   max_concurrency=int(os.environ.get("LLM_MAX_CONCURRENCY", 4)),
+                   breaker_threshold=int(os.environ.get("LLM_BREAKER_THRESHOLD", 3)),
+                   breaker_cooldown_s=float(os.environ.get("LLM_BREAKER_COOLDOWN_S", 60)),
+                   prices=parse_prices(os.environ.get("LLM_PRICES_PER_MTOK", "")))
 
     def build_provider(self) -> Provider:
         if self.provider == "anthropic":
@@ -71,6 +119,16 @@ class GatewayConfig:
                                             os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
                                             json_mode="json_object", name="deepseek")
         return NoProvider()
+
+
+def parse_prices(spec: str) -> dict[str, tuple[float, float]]:
+    """'deepseek-flash=0.27/1.10,deepseek-v4-pro=0.55/2.19' -> {model: (input, output)} USD per 1M tokens."""
+    out = {}
+    for part in filter(None, (p.strip() for p in spec.split(","))):
+        model, _, rates = part.partition("=")
+        i, _, o = rates.partition("/")
+        out[model.strip()] = (float(i), float(o or i))
+    return out
 
 
 class Prompt:
@@ -109,6 +167,8 @@ class Gateway:
         self.provider = provider or config.build_provider()
         self._pseudo: dict[str, Pseudonymizer] = {}
         self._lock = threading.Lock()
+        self.breaker = CircuitBreaker(config.breaker_threshold, config.breaker_cooldown_s)
+        self._bulkhead = threading.BoundedSemaphore(max(1, config.max_concurrency))
 
     @property
     def available(self) -> bool:
@@ -166,7 +226,19 @@ class Gateway:
         raise ValueError(f"model output failed validation twice: {last_error}")
 
     def _call(self, model, system, user, schema, trace) -> tuple[dict, int, int, int]:
-        delay, max_out = 1.0, self.config.max_output_tokens
+        self.breaker.before_call()
+        try:
+            with self._bulkhead, span("llm.call", **{"llm.task": trace["task"], "llm.model": model,
+                                                       "llm.prompt": trace["prompt_version"]}):
+                out = self._call_with_retries(model, system, user, schema, trace)
+        except (TransientError, OutputTruncated) as exc:
+            self.breaker.failure()
+            raise LLMUnavailable(f"model call failed after retries: {exc}") from exc
+        self.breaker.success()
+        return out
+
+    def _call_with_retries(self, model, system, user, schema, trace) -> tuple[dict, int, int, int]:
+        delay, max_out = self.config.retry_base_delay_s, self.config.max_output_tokens
         for attempt in range(4):
             t0 = time.monotonic()
             log.info("model call  %-14s %-16s %s ...", trace["task"], model, (trace["item_id"] or "").split(":")[-1])

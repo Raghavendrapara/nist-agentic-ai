@@ -17,6 +17,18 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
-    ports: ["8000:8000"]
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      # Local demo only: identity from X-User/X-Role headers. A deployment sets AUTH_MODE=oidc with
+      # OIDC_JWKS_URL, OIDC_ISSUER, OIDC_AUDIENCE (and OIDC_ROLE_MAP) for the client's IdP.
+      AUTH_MODE: ${AUTH_MODE:-dev-headers}
+      ALLOW_INSECURE_DEV_AUTH: ${ALLOW_INSECURE_DEV_AUTH:-1}
+      LOG_FORMAT: json
+    ports: ["127.0.0.1:8000:8000"]  # demo binds to localhost only
+    read_only: true
+    tmpfs: [/tmp]
+    volumes: [runs:/app/.runs]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
 volumes:
   pgdata:
+  runs:

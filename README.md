@@ -56,7 +56,7 @@ What the engine catches in the base variant:
 ```bash
 pip install -e ".[dev]"
 python -m evals.benchmark.build        # synthetic firm -> evidence corpus + sealed answer key (no model, free)
-pytest -q                              # 46 tests: checks, state machine, gateway, agents, API, OSCAL, end to end
+pytest -q                              # 60 tests: checks, state machine, gateway, agents, API, security, OSCAL, end to end
 python -m evals.harness --gate         # run + score all variants; fails on safety-threshold violations
 ```
 
@@ -77,8 +77,11 @@ nistagent run --engagement-file evals/benchmark/out/base/engagement.yaml --inbox
 nistagent queue  --engagement meridian-base
 nistagent decide "meridian-base:ir-6_obj.b@org" --as preparer --user bob \
                  --override OTHER_THAN_SATISFIED --reason "IRP-01 has no regulator notification step"
-nistagent serve                                    # API + Swagger UI at http://127.0.0.1:8000/docs
+nistagent audit  --engagement meridian-base         # verify the hash chain, item records and evidence files
+ALLOW_INSECURE_DEV_AUTH=1 AUTH_MODE=dev-headers nistagent serve   # local demo; deployments use AUTH_MODE=oidc
 ```
+Swagger UI at http://127.0.0.1:8000/docs. Operations: `/health/live`, `/health/ready`, `/metrics` (platform admin),
+`/engagements/{id}/audit`; JSON logs with `LOG_FORMAT=json`; alert rules in `deploy/alerts.yml`.
 Docker (API + Postgres): `docker compose -f deploy/docker-compose.yml up --build`.
 
 ## How it works
@@ -120,7 +123,7 @@ engine/
   retrieval.py       section-level BM25 over the client's policies     guards.py   citation validator
   router.py          escalation rules           decisions.py   human approve/override, RBAC, regression cases
   reporting/         Markdown report, OSCAL AR + POA&M, validation against vendored NIST schemas
-  cli.py             nistagent run | queue | decide | report | serve
+  cli.py             nistagent run | queue | decide | report | audit | serve
 api/app.py           FastAPI: decision queue, item lineage, check review, outputs; role-based access
 evals/benchmark/     world model → corpus + sealed ground truth (3 variants)
 evals/harness.py     run + score + safety gate      evals/simulation.py   simulated owners (eval-only)
@@ -132,13 +135,17 @@ deploy/, Dockerfile  container + compose          .github/workflows/ci.yml   bui
 | Built and tested | Designed, with a seam or stub | Not built |
 |---|---|---|
 | Item state machine, outbox, concurrent workers | Evidence connectors (`EvidenceSource` interface, AWS stub) | PDF / screenshot ingestion |
-| Check DSL, runner, 14 reviewed checks, agent check authoring + review | OIDC (auth is a single dependency; demo uses headers) | Web UI beyond Swagger |
+| Check DSL, runner, 14 reviewed checks, agent check authoring + review | Per-engagement encryption keys, row-level security | Web UI beyond Swagger |
 | Model gateway: routing, budgets, pseudonymisation, cache, retries, tracing | Helm / Terraform (Docker + compose provided) | CSF 2.0 profile roll-up |
 | Maker / blind verifier, citation validation, escalation rules | Postgres (supported via SQLAlchemy; tests run on SQLite) | Client control library mapping |
 | Bounded follow-ups, coverage follow-ups, insufficient-evidence handling | Inherited / N/A states (in the state machine, no workflow) | Sampling for manual evidence; full findings lifecycle |
-| Human decisions with RBAC, overrides → regression cases | | Confidence calibration from real data (threshold is static) |
+| Human decisions with RBAC, overrides → regression cases | Distributed rate limit and authoring lock (in-process today) | Confidence calibration from real data (threshold is static) |
 | OSCAL AR + POA&M (schema-valid), Markdown report, CLI, API | | |
 | Benchmark (3 variants), eval harness with safety gate, CI | | |
+| OIDC/JWT auth, hardened API, idempotent decisions, tamper-evident audit chain | | |
+| Event leases + dead-letter, circuit breaker, bulkhead, health probes | | |
+| JSON logs, Prometheus metrics + alert rules, OpenTelemetry spans, cost tracking | | |
+| Prompt-injection escalation, secret redaction, pip-audit + bandit in CI | | |
 
 ### Live-model runs (DeepSeek: `deepseek-flash` assessor, `deepseek-v4-pro` verifier)
 

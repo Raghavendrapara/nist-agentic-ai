@@ -104,6 +104,33 @@ Connector credentials are read-only and stored in the client's secret manager.
 - **Alerts:** stuck items, budget exhaustion, spikes in disagreement or citation failures (often the first sign of model drift).
 - **Reliability:** idempotent workers over a transactional outbox; at-least-once processing with deduplication; poisoned work moves to `ESCALATED` with the error attached, not into a retry loop; database backups with point-in-time recovery.
 
+## 7a. What is implemented (v0.2) and how it is tested
+
+| Area | Implemented | Where | Tested by |
+|---|---|---|---|
+| **Authentication** | OIDC bearer tokens verified against the IdP's JWKS (signature, expiry, issuer, audience); role from a token claim with an IdP-group → role map; HS256 mode for service calls. Header identity only with `AUTH_MODE=dev-headers` **and** `ALLOW_INSECURE_DEV_AUTH=1`; the default is OIDC. | `api/security.py` | `tests/test_api_security.py` |
+| **Authorisation** | Explicit role check on every endpoint; platform admins see metrics, never evidence or verdicts | `api/app.py` | API tests |
+| **HTTP hardening** | Security headers (nosniff, frame-deny, no-store, HSTS, CSP), request IDs, 64 KB body limit, validated request fields, per-caller token-bucket rate limit (put an ingress limit in front when running several replicas) | `api/app.py`, `api/security.py` | API tests |
+| **Idempotent writes** | `Idempotency-Key` on decisions: a retried request records one decision; reusing a key for a different request is refused | `api/app.py`, `idempotency` table | API tests |
+| **Tamper evidence** | Per-item hash chain over every state change, including a digest of the item's data; verification detects edited results, deleted or reordered history and changed evidence files; an engagement root hash is written with every report (`audit.json`) | `engine/store.py`, `engine/audit.py`, `nistagent audit`, `GET /engagements/{id}/audit` | `tests/test_reliability_security.py` |
+| **Prompt injection** | Code-level detector on evidence; a model-judged item whose evidence addresses the assessor always escalates (`suspected_prompt_injection`). Deterministic checks never read free text, so they are unaffected | `engine/guards.py`, `engine/router.py` | reliability tests; base corpus backup notes |
+| **Agent-written code** | Check DSL is read-only SQL in a sandbox with external access disabled; table names validated; system-scope lint rejects unscoped or hard-coded checks | `engine/checks/dsl.py` | engine tests |
+| **Secrets** | API keys and bearer tokens redacted from every log line and traceback | `engine/observability.py` | reliability tests |
+| **Worker failure** | Event claims are leases (default 15 min); a dead worker's event is re-leased; after 3 leases it is dead-lettered and the item escalates (`dead_letter`) | `engine/store.py`, `engine/dispatcher.py` | reliability tests |
+| **Provider outage** | Retries with backoff; doubled output budget on truncation; bulkhead (max concurrent calls); circuit breaker fails fast after consecutive failures and probes once after cool-down; affected items escalate as "no verdict" | `engine/gateway/gateway.py` | reliability tests |
+| **Health** | `/health/live`, `/health/ready` (database ping + outbox stats); container `HEALTHCHECK` | `api/app.py`, `Dockerfile` | API tests |
+| **Logs** | JSON logs (`LOG_FORMAT=json`) tagged with request, engagement and item IDs | `engine/observability.py` | reliability tests |
+| **Metrics** | Prometheus `/metrics` computed from the database, so every replica agrees: items by state, escalations by reason, model calls/tokens/latency/estimated cost, queue depth, queue lag, dead letters | `engine/observability.py` | API + reliability tests |
+| **Alerts** | Stalled outbox, dead letters, provider failure rate, citation-failure and disagreement drift, prompt injection seen | `deploy/alerts.yml` | rule file only |
+| **Tracing** | Spans for each stage, check run and model call (OpenTelemetry API; exported when the `otel` extra and `OTEL_*` settings are present) | `engine/observability.py` | runs as a no-op in tests |
+| **Container** | Non-root user, code not writable by the app, read-only root filesystem, all capabilities dropped, no-new-privileges, localhost-only port in the demo | `Dockerfile`, `deploy/docker-compose.yml` | not run in CI (no Docker in this sandbox) |
+| **Supply chain** | `pip-audit` (known CVEs) and `bandit` (static analysis) in CI | `.github/workflows/ci.yml` | CI |
+
+**Still not built:** per-engagement encryption keys and crypto-shredding, row-level security, malware scanning of uploads
+(nothing is uploaded through the API yet), signed images and SBOM, a distributed rate limiter and distributed
+check-authoring lock for multi-replica workers (both are in-process today), DB migrations (schema is created on start,
+so existing databases from v0.1 must be rebuilt), and an exercised Postgres deployment.
+
 ## 8. AI governance (mapped to the NIST AI RMF)
 
 | AI RMF function | What the platform does |
@@ -125,6 +152,6 @@ retention, TLS settings) and run the engine against it. **An assessment tool tha
 
 | Tier | What | Status |
 |---|---|---|
-| **Build (v1)** | Item state machine + outbox; planner, elicitation, check author/runner + check library, assessor, verifier, escalation router; model gateway (routing, budgets, pseudonymisation, tracing); upload source; OSCAL Assessment Results + POA&M export; API with RBAC; CLI; Docker Compose; CI eval gate | **Done**, except OIDC (header auth in the demo) and a UI beyond Swagger. Status table in the README. |
+| **Build (v1)** | Item state machine + outbox; planner, elicitation, check author/runner + check library, assessor, verifier, escalation router; model gateway (routing, budgets, pseudonymisation, tracing); upload source; OSCAL Assessment Results + POA&M export; API with RBAC; CLI; Docker Compose; CI eval gate | **Done**, except a UI beyond Swagger. Security, reliability and observability controls in §7a. Status table in the README. |
 | **Seam + stub** | AWS / IdP / ITSM connectors; Helm chart + Terraform module; PDF and screenshot ingestion (one path implemented); full findings lifecycle; sampling table; client control library mapping UI | Interfaces defined in the architecture |
 | **Document only** | Air-gapped install guide, multi-region DR, platform SOC 2 readiness, forwarding platform logs to the client's SIEM | This document |

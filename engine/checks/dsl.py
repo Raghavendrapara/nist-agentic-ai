@@ -181,7 +181,8 @@ def run_check(check: Check, bound: dict[str, list[tuple[Artifact, list[dict]]]],
                 path = os.path.join(tmp, f"{inp.name}.ndjson")
                 with open(path, "w", encoding="utf-8") as fh:
                     fh.write("\n".join(json.dumps(r, default=str) for r in rows))
-                con.execute(f"CREATE TABLE {inp.name} AS SELECT * FROM read_json_auto(?, format='newline_delimited')",
+                # table name is safe: CheckInput.name is validated as ^[a-z_][a-z0-9_]*$ (it may come from an agent)
+                con.execute(f"CREATE TABLE {inp.name} AS SELECT * FROM read_json_auto(?, format='newline_delimited')",  # nosec B608
                             [path])
         con.execute("SET enable_external_access = false")
         con.execute("SET lock_configuration = true")
