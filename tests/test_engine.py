@@ -210,3 +210,21 @@ def test_pseudonyms_do_not_depend_on_the_order_names_are_seen():
     a.add_terms(["Ana Silva"]); a.add_terms(["Ben Okafor"])
     b.add_terms(["Ben Okafor"]); b.add_terms(["Ana Silva"])
     assert a.mask("Ana Silva and Ben Okafor") == b.mask("Ana Silva and Ben Okafor")
+
+
+def test_scope_lint_accepts_every_reviewed_check_and_rejects_unscoped_or_hard_coded_ones():
+    from pathlib import Path
+    from engine.checks.dsl import scope_issues
+    import yaml as _yaml
+    from tests.conftest import BASE
+    systems = [s["id"] for s in _yaml.safe_load((BASE / "engagement.yaml").read_text(encoding="utf-8"))["systems"]]
+    arts = _corpus()
+    lib = CheckLibrary(directory=Path("engine/checks/library")).all()
+    for c in lib:
+        b = bind(c, arts)
+        assert b is None or scope_issues(c, b, systems) == [], c.id
+    lb = next(c for c in lib if c.objective == "sc-8_obj")
+    unscoped = lb.model_copy(update={"population": lb.population.replace("'{system}'", "l.System")})
+    assert any("does not filter" in i for i in scope_issues(unscoped, bind(unscoped, arts), systems))
+    pinned = lb.model_copy(update={"population": lb.population.replace("{system}", "core-banking")})
+    assert any("hard-codes" in i for i in scope_issues(pinned, bind(pinned, arts), systems))

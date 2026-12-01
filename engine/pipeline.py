@@ -20,7 +20,7 @@ from knowledge.oscal import Catalog, load_catalog
 
 from .agents.llm_agents import author_checks, judge, review_check
 from .checks import Check, CheckLibrary, CheckResult, bind, run_check
-from .checks.dsl import describe_structure
+from .checks.dsl import describe_structure, scope_issues
 from .dispatcher import Dispatcher
 from .evidence import Artifact, classify
 from .gateway import BudgetExceeded, Gateway, LLMUnavailable
@@ -299,6 +299,10 @@ class Engine:
                     bound = bind(check, arts)
                     if not bound:
                         continue  # written for a structure this system doesn't export: can't be validated here
+                    lint = scope_issues(check, bound, [sy.id for sy in self.scope(item.engagement_id).systems])
+                    if lint:  # rejected by code before any reviewer sees it
+                        errors += [f"{check.id}: {i}" for i in lint]
+                        continue
                     result = run_check(check, bound, self._params(item))
                     if result.status != "ERROR":
                         good.append(check)

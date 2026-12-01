@@ -136,6 +136,28 @@ def bind(check: Check, evidence: list[Artifact]) -> dict[str, list[tuple[Artifac
     return bound
 
 
+def scope_issues(check: Check, bound: dict[str, list[tuple[Artifact, list[dict]]]], system_ids: list[str]) -> list[str]:
+    """Deterministic lint for the commonest authoring error: a check that is not scoped to {system}.
+    Evidence is often shared across systems (one load-balancer export, one patch register), so a check that
+    doesn't filter by {system} tests other systems' resources, and one that names a system tests the wrong one."""
+    issues = []
+    text = "\n".join(filter(None, [check.id, check.population, check.coverage]))
+    for sid in system_ids:
+        if sid in text:
+            issues.append(f"hard-codes the system id '{sid}'; write one check for every system and filter with "
+                          f"'{{system}}' instead")
+    if "{system}" not in (check.population or ""):
+        known = set(system_ids)
+        for name, matches in bound.items():
+            for field in {k for _, rows in matches for r in rows for k in r}:
+                seen = {str(r.get(field)) for _, rows in matches for r in rows} & known
+                if len(seen) > 1:
+                    issues.append(f"input '{name}' holds rows for several systems (field '{field}' has "
+                                  f"{', '.join(sorted(seen))}) but the population does not filter by '{{system}}'")
+                    break
+    return issues
+
+
 class _Default(dict):
     def __missing__(self, key):
         return "?"
