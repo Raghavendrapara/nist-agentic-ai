@@ -26,3 +26,15 @@ claims:
   item: au-11_obj@data-platform
   kind: contradiction
   claim: All platform logs go to the SIEM and are kept for 400 days.
+on_request:
+- owner: cloud-lead
+  path: cmdb_network_endpoints.csv
+  when_any:
+  - inventory
+  - cmdb
+  - all endpoints
+  - every endpoint
+  - complete list
+  - full list
+  - asset list
+  - all network endpoints

@@ -324,6 +324,25 @@ def policies(world: World, rng: random.Random) -> list[Artifact]:
 GENERATORS = [identities, admin_interfaces, data_stores, endpoints, logging, vulnerability, incidents, policies]
 
 
+# Evidence an owner holds but only hands over when asked for it specifically. A real CMDB export is rarely
+# attached to a first evidence request; it comes when an assessor asks for the full population of endpoints.
+ON_REQUEST_WHEN = ("inventory", "cmdb", "all endpoints", "every endpoint", "complete list", "full list",
+                   "asset list", "all network endpoints")
+
+
+def asset_inventory(world: World) -> Artifact:
+    kinds = {"f5": "load balancer virtual server", "alb": "application load balancer", "nlb": "network load balancer"}
+    rows = [[f"NET-{i:04d}", s.id, kinds[ep.platform], ep.name, "production", "active"]
+            for i, (s, ep) in enumerate(((s, ep) for s in world.systems for ep in s.endpoints), start=1)]
+    return Artifact("cloud-lead/cmdb_network_endpoints.csv",
+                    _csv(["asset_id", "system_id", "asset_type", "name", "environment", "status"], rows))
+
+
+def render_on_request(world: World) -> list[tuple[Artifact, tuple[str, ...]]]:
+    """Artifacts released only on a follow-up whose text asks for them (eval simulation only)."""
+    return [(asset_inventory(world), ON_REQUEST_WHEN)]
+
+
 def render(world: World, variant: str) -> tuple[list[Artifact], dict[str, list[str]]]:
     """Render all artifacts, drop withheld ones, and return (artifacts, pointer registry)."""
     rng = random.Random(f"{world.seed}:{variant}")

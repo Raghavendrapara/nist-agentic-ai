@@ -228,3 +228,29 @@ def test_scope_lint_accepts_every_reviewed_check_and_rejects_unscoped_or_hard_co
     assert any("does not filter" in i for i in scope_issues(unscoped, bind(unscoped, arts), systems))
     pinned = lb.model_copy(update={"population": lb.population.replace("{system}", "core-banking")})
     assert any("hard-codes" in i for i in scope_issues(pinned, bind(pinned, arts), systems))
+
+
+def test_follow_up_agent_asks_for_what_is_missing_and_the_reassessment_uses_it(tmp_path, scripted, model_config):
+    """sc-8 on core banking: the first assessment is inconclusive (two listeners don't prove completeness).
+    Instead of escalating, the follow-up agent asks the cloud lead for an endpoint inventory; the simulated
+    owner releases the CMDB export only because the request asks for it, and the reassessment closes the item."""
+    from engine.models import State
+    store, eid, _ = run_engine("base", model_config, provider=scripted(inconclusive_until_inventory=True),
+                               run_dir=tmp_path / "run")
+    it = next(i for i in store.items(eid) if i.key == "sc-8_obj@core-banking")
+    agent_req = [r for r in it.data["requests"] if r.get("by") == "follow_up_writer"]
+    assert len(agent_req) == 1 and agent_req[0]["owners"] == ["cloud-lead"]  # invented recipient dropped
+    assert "inventory" in agent_req[0]["text"].lower()
+    assert it.data["evidence"]["cloud-lead/cmdb_network_endpoints.csv"]["round"] == 1
+    assert it.data["inconclusive_draft"]["verdict"] == "INSUFFICIENT_EVIDENCE"
+    assert it.data["maker"]["verdict"] == "SATISFIED" and it.state == State.CLOSED
+    assert not it.data.get("citation_issues")
+
+
+def test_follow_up_agent_runs_at_most_once_and_then_the_item_escalates(tmp_path, scripted, model_config):
+    from engine.models import State
+    store, eid, _ = run_engine("base", model_config, provider=scripted(), run_dir=tmp_path / "run")
+    for it in store.items(eid):
+        assert len([r for r in it.data.get("requests", []) if r.get("by") == "follow_up_writer"]) <= 1
+        if it.data.get("judgment_followup") and it.data["maker"]["verdict"] == "INSUFFICIENT_EVIDENCE":
+            assert it.state == State.ESCALATED

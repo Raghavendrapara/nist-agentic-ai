@@ -56,7 +56,7 @@ What the engine catches in the base variant:
 ```bash
 pip install -e ".[dev]"
 python -m evals.benchmark.build        # synthetic firm -> evidence corpus + sealed answer key (no model, free)
-pytest -q                              # 60 tests: checks, state machine, gateway, agents, API, security, OSCAL, end to end
+pytest -q                              # 62 tests: checks, state machine, gateway, agents, API, security, OSCAL, end to end
 python -m evals.harness --gate         # run + score all variants; fails on safety-threshold violations
 ```
 
@@ -156,7 +156,9 @@ deploy/, Dockerfile  container + compose          .github/workflows/ci.yml   bui
 
 - **With the reviewed library**, the one miss is SC-8 on core banking: both models independently rated it
   insufficient evidence because two load-balancer listeners don't prove every endpoint of the system is covered.
-  That is a fair completeness objection; the answer key is too generous until the corpus includes an asset inventory.
+  That is a fair completeness objection. Since v0.3 the engine pursues it itself: a follow-up agent asks the
+  cloud lead for an endpoint inventory, the simulated owner releases a CMDB export, and the item is reassessed
+  (tested with a scripted model; not yet re-run against DeepSeek).
 - **Cold start** is the onboarding path for evidence formats no reviewed check reads. Agent-written checks stay
   *unreviewed*, so every item escalated and nothing closed on its own, including the one false "satisfied".
   Most wrong verdicts came from checks not scoped to the system under test (shared exports read whole, or system

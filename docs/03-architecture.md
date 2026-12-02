@@ -175,6 +175,7 @@ Sampling (§6) applies only where evidence must be inspected manually.
 | **Prose extractor** | LLM | Unstructured artifact → claims with location anchors | P3, P4 |
 | **Assessor (maker)** | LLM | Objective + 800-53A guidance + check results + claims → verdict, rationale, citations, confidence | P3 |
 | **Verifier (checker)** | LLM, independent | Same inputs → its **own** verdict, produced blind (D-A1), plus citation audit and review of new checks | P3, R1 |
+| **Follow-up writer** (built v0.3) | LLM | An inconclusive model assessment (its reasoning) + evidence already received + owner roles → a targeted request (owners, what is missing, message). The orchestrator decides *whether* (once per item, only for model-judged "insufficient evidence", only while rounds remain); the agent decides *what to ask and whom*. Recipients outside the engagement's owner list are dropped. The reassessment sees what the follow-up added, labelled as such. | P2, R2 |
 | **Escalation router** | Code | Maker verdict, checker verdict, confidence, severity, check provenance → `CLOSED` or `ESCALATED` | R2 |
 | **Reporter** | Code + LLM | Closed items + findings → CSF profile (code), OSCAL Assessment Results + POA&M (code), executive narrative (LLM, citing findings only) | R10 |
 
@@ -284,3 +285,4 @@ nist-agentic-ai/
 | D-A8 | Output contract | **OSCAL Assessment Plan, Assessment Results, POA&M** | Custom JSON / PDF only | Standard format for GRC tools and regulators. |
 | D-A9 | LLM access | **Single model gateway, client-configured endpoints, per-task routing** | Each agent calls a provider SDK | Deployability, budgets, redaction and governance in one place. |
 | D-A10 | Evidence acquisition | **One read-only `EvidenceSource` interface; upload implemented first** | Upload only | Real deployments pull from cloud/IdP/ITSM; the seam exists from day one. |
+| D-A11 | What happens to an inconclusive model judgment (v0.3) | **An agent writes one targeted follow-up before escalating** | Escalate immediately (v0.2) | Most "insufficient evidence" outcomes are a missing artifact the owner has, not a judgment call. Asking for it is what an assessor would do first; a human sees the item only if the follow-up doesn't settle it. Bounded to one per item, so it can't loop or spend unboundedly. |

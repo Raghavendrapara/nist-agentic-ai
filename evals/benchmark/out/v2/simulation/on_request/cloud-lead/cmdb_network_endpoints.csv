@@ -1,0 +1,7 @@
+asset_id,system_id,asset_type,name,environment,status
+NET-0001,core-banking,load balancer virtual server,cbs-teller-gateway,production,active
+NET-0002,core-banking,load balancer virtual server,cbs-partner-api,production,active
+NET-0003,customer-portal,application load balancer,portal-public-alb,production,active
+NET-0004,customer-portal,application load balancer,mobile-api-alb,production,active
+NET-0005,data-platform,application load balancer,dp-query-gateway-alb,production,active
+NET-0006,data-platform,network load balancer,dp-ingest-nlb,production,active

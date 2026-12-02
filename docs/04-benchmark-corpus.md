@@ -66,6 +66,14 @@ or a legacy RDS instance restored from an unencrypted snapshot.
 Personas answer only from the artifacts they "own" in the corpus. They have no access to the
 world model's gap toggles or to the ground truth.
 
+**Evidence released on request (v0.3).** Some evidence is held back until a follow-up asks for it in words a
+real owner would recognise, as in practice: the cloud lead's CMDB export of network endpoints
+(`simulation/on_request/cloud-lead/cmdb_network_endpoints.csv`) is released only on a follow-up round whose
+text asks for an inventory, a CMDB export or a complete list of endpoints. It is generated from the world
+model like every other artifact, is not in the first-round corpus, and does not change the ground truth.
+It exists to test whether the engine pursues missing evidence itself (the SC-8 completeness question on core
+banking) rather than escalating.
+
 ## 5. Artifact inventory (v1)
 
 **Prose (Markdown):** sourced as described in §5.1.

@@ -20,6 +20,9 @@ class SimulatedOwners:
         sim = yaml.safe_load((Path(variant_dir) / "simulation" / "owners.yaml").read_text(encoding="utf-8"))
         self.persona = {o["id"]: o["persona"] for o in sim["owners"]}
         self.claims = {(c["owner"], c["item"]): c["claim"] for c in sim["claims"]}
+        # held back until a follow-up asks for them in words a real owner would recognise
+        self.on_request = sim.get("on_request", [])
+        self.held = Path(variant_dir) / "simulation" / "on_request"
         self.log: list[tuple[str, str, int]] = []
 
     def request(self, req: EvidenceRequest) -> OwnerResponse | None:
@@ -28,4 +31,8 @@ class SimulatedOwners:
             return None  # answers only after a reminder
         folder = self.corpus / req.owner_id
         files = [(str(p.relative_to(folder)), p.read_text(encoding="utf-8")) for p in sorted(folder.rglob("*")) if p.is_file()]
+        asked = req.text.lower()
+        for held in self.on_request:
+            if held["owner"] == req.owner_id and req.round > 0 and any(w in asked for w in held["when_any"]):
+                files.append((held["path"], (self.held / req.owner_id / held["path"]).read_text(encoding="utf-8")))
         return OwnerResponse(files=files, answer=self.claims.get((req.owner_id, req.item_key)))

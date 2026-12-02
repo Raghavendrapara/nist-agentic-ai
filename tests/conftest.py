@@ -26,7 +26,7 @@ MODEL_ANSWERS = {
 }
 
 
-def scripted_model(disagree_on: set = frozenset(), wrong_quote: bool = False):
+def scripted_model(disagree_on: set = frozenset(), wrong_quote: bool = False, inconclusive_until_inventory: bool = False):
     """A deterministic stand-in for a real model, covering every task the engine can ask for."""
     library: dict[str, list] = {}
     for c in CheckLibrary(directory=Path("engine/checks/library")).all():
@@ -45,7 +45,23 @@ def scripted_model(disagree_on: set = frozenset(), wrong_quote: bool = False):
                                for c in library[obj]]}
         if "You review deterministic audit checks" in system:
             return {"approve": True, "issues": []}
+        if "writing a follow-up evidence request" in system:
+            return {"owners": ["cloud-lead", "made-up-owner"],
+                    "missing": ["complete inventory of the system's network endpoints"],
+                    "request": "Please send the CMDB inventory of all network endpoints for this system, so we can "
+                               "confirm the TLS configuration covers every endpoint."}
         obj, sysid = _obj_and_system(user)
+        if inconclusive_until_inventory and (obj, sysid) == ("sc-8_obj", "core-banking"):
+            if "cmdb_network_endpoints.csv" not in user:
+                return {"verdict": "INSUFFICIENT_EVIDENCE", "confidence": 0.7,
+                        "citations": [{"artifact": "cloud-lead/f5_client_ssl_profiles.txt",
+                                       "locator": "ltm virtual cbs-partner-api", "quote": "ltm virtual cbs-partner-api"}],
+                        "rationale": "Two virtual servers are configured for TLS 1.2+, but nothing shows they are "
+                                     "all of the system's endpoints."}
+            return {"verdict": "SATISFIED", "confidence": 0.93, "rationale": "Inventory lists exactly the two "
+                    "endpoints, both enforcing TLS 1.2+.",
+                    "citations": [{"artifact": "cloud-lead/cmdb_network_endpoints.csv", "locator": "NET-0002",
+                                   "quote": "core-banking,load balancer virtual server,cbs-partner-api"}]}
         verdict, art, loc, quote = MODEL_ANSWERS.get((obj, sysid), ("INSUFFICIENT_EVIDENCE", "x", "x", None))
         if "independent quality reviewer" in system and (obj, sysid) in disagree_on:
             verdict = "SATISFIED" if verdict != "SATISFIED" else "OTHER_THAN_SATISFIED"

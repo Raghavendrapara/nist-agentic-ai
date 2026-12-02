@@ -18,7 +18,7 @@ import yaml
 
 from knowledge.oscal import Catalog, load_catalog
 
-from .agents.llm_agents import author_checks, judge, review_check
+from .agents.llm_agents import author_checks, judge, review_check, write_follow_up
 from .checks import Check, CheckLibrary, CheckResult, bind, run_check
 from .checks.dsl import describe_structure, scope_issues
 from .dispatcher import Dispatcher
@@ -139,7 +139,10 @@ class Engine:
                 art = classify(path, owner, content)
                 sha = self.vault.put(eng, content)
                 self.store.record_artifact(eng, path, owner, sha, art.kind, "upload")
-                evidence[path] = {"sha": sha, "owner": owner, "kind": art.kind}
+                prev = evidence.get(path)
+                evidence[path] = {"sha": sha, "owner": owner, "kind": art.kind,
+                                  # first round this content was seen: lets the assessor see what a follow-up added
+                                  "round": prev["round"] if prev and prev["sha"] == sha and "round" in prev else rnd}
                 self._register_identifiers(eng, art)
             if resp.answer:
                 path = f"answers/{owner}/{item.key}.txt"
@@ -189,8 +192,38 @@ class Engine:
                 "requests": item.data["requests"] + [{"round": item.data["round"] + 1, "owners": owners, "text": text}]})
             return
         maker = self._decide(item, arts, results, bool(checks))
+        if self._wants_judgment_follow_up(item, maker) and (req := self._follow_up(item, arts, maker)):
+            rnd = item.data["round"] + 1
+            self.store.transition(item, State.REQUESTED, "follow_up_agent", {
+                "pending": req.owners, "round": rnd, "judgment_followup": True, "request_text": req.request,
+                "inconclusive_draft": maker.model_dump(mode="json"),
+                "requests": item.data["requests"] + [{"round": rnd, "owners": req.owners, "text": req.request,
+                                                       "missing": req.missing, "by": "follow_up_writer"}]})
+            return
         self.store.transition(item, State.ASSESSED, f"assessed_by_{maker.method}", {
             "checks": [r.model_dump() for r in results], "maker": maker.model_dump(mode="json")})
+
+    def _wants_judgment_follow_up(self, item: Item, maker: Judgment) -> bool:
+        """Bounded autonomy: one agent-written follow-up per item, only for model-judged 'insufficient evidence',
+        and only while follow-up rounds remain. Deterministic outcomes never trigger it."""
+        return (maker.method == Method.LLM and maker.verdict == Verdict.INSUFFICIENT_EVIDENCE
+                and item.data["round"] < self.max_followups and not item.data.get("judgment_followup"))
+
+    def _follow_up(self, item: Item, arts: list[Artifact], maker: Judgment):
+        scope = self.scope(item.engagement_id)
+        ctx = self._context(item, arts, [])
+        allowed = {o.id: o.role for o in scope.owners}
+        try:
+            req = write_follow_up(self.gateway, {
+                "objective": ctx["objective"], "scope": ctx["scope"], "rationale": maker.rationale or "",
+                "provided": "\n".join(f"- {p} (from {e['owner']})" for p, e in item.data["evidence"].items()
+                                      if e["kind"] != "answer") or "None.",
+                "owners": "\n".join(f"- {k}: {v}" for k, v in allowed.items())}, item.engagement_id, item.id)
+        except (LLMUnavailable, BudgetExceeded) as exc:
+            log.warning("follow-up agent unavailable for %s: %s", item.key, exc)
+            return None
+        req.owners = [o for o in dict.fromkeys(req.owners) if o in allowed]  # the agent may not invent recipients
+        return req if req.owners else None
 
     def _run_checks(self, checks: list[Check], arts: list[Artifact], item: Item) -> list[CheckResult]:
         params, out = self._params(item), []
@@ -258,7 +291,11 @@ class Engine:
         operating = [a for a in arts if a.kind == "text"]
         if not results:  # no deterministic coverage: show structured evidence too
             operating += [a for a in arts if a.kind.startswith("structured") and a.path not in bound]
-        op_text = "\n\n".join(f"[{a.path}]\n{a.content[:3000]}" for a in operating) or "None."
+        followed = {p for p, e in item.data.get("evidence", {}).items() if e.get("round", 0) > 0}
+        operating += [a for a in arts if a.path in followed and a not in operating and a.kind != "answer"]
+        op_text = "\n\n".join(f"[{a.path}]" + (" (provided in response to a follow-up request)"
+                                                if a.path in followed else "") + f"\n{a.content[:3000]}"
+                                for a in operating) or "None."
         checks = "\n".join(f"- {r.check}: {r.status}, population {r.population}"
                            + (f", not compliant: {', '.join(f['subject'] for f in r.failing[:10])}" if r.failing else "")
                            for r in results) or "No deterministic check applies to the evidence provided."

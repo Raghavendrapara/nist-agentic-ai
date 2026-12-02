@@ -69,3 +69,16 @@ def review_check(gateway: Gateway, objective: str, check: Check, result: CheckRe
                              "check": yaml.safe_dump(check.model_dump(exclude={"status"}), sort_keys=False),
                              "result": result.model_dump_json(include={"status", "population", "failing", "error"})},
                             CheckReview, engagement_id=engagement_id, item_id=item_id)
+
+
+class FollowUpRequest(BaseModel):
+    owners: list[str] = Field(min_length=1, max_length=4, description="owner ids from the list given")
+    missing: list[str] = Field(min_length=1, max_length=5, description="each specific piece of evidence still needed")
+    request: str = Field(min_length=20, max_length=1200, description="the message sent to the owners")
+
+
+def write_follow_up(gateway: Gateway, context: dict[str, str], engagement_id: str, item_id: str) -> FollowUpRequest:
+    """The one agent that takes initiative outward: it turns an inconclusive assessment into a targeted ask.
+    The orchestrator still decides whether a follow-up happens at all (bounded rounds); the agent decides what to ask."""
+    return gateway.complete("follow_up_writer", "follow_up_writer", context, FollowUpRequest,
+                            engagement_id=engagement_id, item_id=item_id)

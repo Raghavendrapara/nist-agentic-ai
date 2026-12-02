@@ -25,7 +25,7 @@ import yaml
 
 from knowledge.oscal import Catalog, load_baseline, load_catalog
 
-from .generators import Artifact, render
+from .generators import Artifact, render, render_on_request
 from .oracle import RULES, Evidence, Label, label_all
 from .world_model import World, load_world
 
@@ -102,9 +102,16 @@ def build_variant(variant: str, profile: dict) -> dict:
     (out / "engagement.yaml").write_text(yaml.safe_dump(engagement_scope(world, profile, variant), sort_keys=False), encoding="utf-8")
     sim = out / "simulation"
     sim.mkdir()
+    on_request = []
+    for a, when in render_on_request(world):
+        p = sim / "on_request" / a.path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(a.content, encoding="utf-8", newline="\n")
+        on_request.append({"owner": a.path.split("/")[0], "path": a.path.split("/", 1)[1], "when_any": list(when)})
     (sim / "owners.yaml").write_text(yaml.safe_dump({
         "owners": [{"id": o.id, "persona": o.persona} for o in world.owners],
         "claims": [c.model_dump() for c in world.persona_claims],
+        "on_request": on_request,
     }, sort_keys=False, width=120), encoding="utf-8")
     owners = {o.id: o.role for o in world.owners}
     description = yaml.safe_load(VARIANTS[variant].read_text(encoding="utf-8"))["description"] if VARIANTS[variant] else "Base world."
