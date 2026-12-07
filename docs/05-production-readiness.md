@@ -118,6 +118,8 @@ Connector credentials are read-only and stored in the client's secret manager.
 | **Secrets** | API keys and bearer tokens redacted from every log line and traceback | `engine/observability.py` | reliability tests |
 | **Worker failure** | Event claims are leases (default 15 min); a dead worker's event is re-leased; after 3 leases it is dead-lettered and the item escalates (`dead_letter`) | `engine/store.py`, `engine/dispatcher.py` | reliability tests |
 | **Provider outage** | Retries with backoff; doubled output budget on truncation; bulkhead (max concurrent calls); circuit breaker fails fast after consecutive failures and probes once after cool-down; affected items escalate as "no verdict" | `engine/gateway/gateway.py` | reliability tests |
+| **Many workers, many hosts** (v0.4) | On Postgres, events are claimed in one `UPDATE … WHERE id IN (SELECT … FOR UPDATE SKIP LOCKED) RETURNING` statement, so workers on any number of hosts never wait on each other or claim the same event. Check authoring is serialised across processes by a lease lock in the database (a holder that dies releases it when the lease expires). A worker attaching to an engagement another process started loads its scope and masking terms. | `engine/store.py`, `engine/pipeline.py` | `tests/test_postgres.py` on a real Postgres in CI: 6 workers / 200 events with no duplicate claims; lock exclusion and expiry; two engines sharing one cold engagement author each objective once and process nothing twice. The full offline eval gate also runs on Postgres in CI. |
+| **Schema upgrades** (v0.4) | Forward-only, additive migration on startup: columns the code defines but the database lacks are added; a `schema_meta` version row is kept. Renames and drops are never done in place. | `Store._migrate` | upgrade test from a v0.1-shaped database |
 | **Health** | `/health/live`, `/health/ready` (database ping + outbox stats); container `HEALTHCHECK` | `api/app.py`, `Dockerfile` | API tests |
 | **Logs** | JSON logs (`LOG_FORMAT=json`) tagged with request, engagement and item IDs | `engine/observability.py` | reliability tests |
 | **Metrics** | Prometheus `/metrics` computed from the database, so every replica agrees: items by state, escalations by reason, model calls/tokens/latency/estimated cost, queue depth, queue lag, dead letters | `engine/observability.py` | API + reliability tests |
@@ -127,9 +129,9 @@ Connector credentials are read-only and stored in the client's secret manager.
 | **Supply chain** | `pip-audit` (known CVEs) and `bandit` (static analysis) in CI | `.github/workflows/ci.yml` | CI |
 
 **Still not built:** per-engagement encryption keys and crypto-shredding, row-level security, malware scanning of uploads
-(nothing is uploaded through the API yet), signed images and SBOM, a distributed rate limiter and distributed
-check-authoring lock for multi-replica workers (both are in-process today), DB migrations (schema is created on start,
-so existing databases from v0.1 must be rebuilt), and an exercised Postgres deployment.
+(nothing is uploaded through the API yet), signed images and SBOM, a shared rate limiter for several API replicas
+(in-process today; put the limit at the ingress), destructive migrations (renames, drops), and a shared evidence
+vault on object storage (the vault is a directory; several hosts need it mounted or moved to S3/Blob).
 
 ## 8. AI governance (mapped to the NIST AI RMF)
 

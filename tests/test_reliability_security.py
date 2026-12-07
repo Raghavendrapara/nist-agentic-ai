@@ -143,3 +143,20 @@ def test_metrics_report_cost_from_configured_prices(tmp_path):
     text = render_metrics(s, {"m": (0.5, 2.0)})
     assert 'nistagent_llm_cost_usd_total{model="m"} 1.5' in text
     assert 'nistagent_items{engagement="e",state="PLANNED"} 1' in text
+
+
+def test_a_v01_database_is_upgraded_in_place_on_startup(tmp_path):
+    import sqlite3
+    db = tmp_path / "old.db"
+    con = sqlite3.connect(db)  # the events table as v0.1 created it: no lease or hash-chain columns
+    con.execute("CREATE TABLE events (id INTEGER PRIMARY KEY AUTOINCREMENT, engagement_id VARCHAR NOT NULL, "
+                "item_id VARCHAR NOT NULL, from_state VARCHAR, to_state VARCHAR NOT NULL, reason VARCHAR NOT NULL, "
+                "actor VARCHAR NOT NULL, created_at VARCHAR NOT NULL, claimed_at VARCHAR, processed_at VARCHAR)")
+    con.commit()
+    con.close()
+    s = Store(f"sqlite:///{db}")
+    assert {"events.attempts", "events.hash", "events.prev_hash", "events.dead_at"} <= set(s.migrated)
+    s.create_engagement("e", {})
+    s.create_item("i1", "e", "ac-2_obj", "sys", {})
+    assert s.claim_events("e", 5)[0].attempts == 1
+    assert Store(f"sqlite:///{db}").migrated == []  # idempotent

@@ -18,13 +18,16 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import timedelta
+import time
+import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from sqlalchemy import (Boolean, Column, Float, Integer, MetaData, String, Table, Text, UniqueConstraint, and_,
-                        create_engine, event, func, insert, or_, select, update)
+                        create_engine, delete, event, func, insert, or_, select, update)
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 
@@ -120,6 +123,17 @@ authored_checks = Table("authored_checks", md,
                         Column("created_at", String, nullable=False))
 
 
+locks = Table("locks", md,  # cross-process mutual exclusion with a lease (see Store.lease_lock)
+              Column("name", String, primary_key=True),
+              Column("holder", String, nullable=False),
+              Column("expires_at", String, nullable=False))
+
+schema_meta = Table("schema_meta", md,
+                    Column("key", String, primary_key=True),
+                    Column("value", String, nullable=False))
+
+SCHEMA_VERSION = "4"
+
 idempotency = Table("idempotency", md,
                     Column("key", String, primary_key=True),  # "<actor>:<Idempotency-Key header>"
                     Column("request_hash", String, nullable=False),
@@ -177,12 +191,15 @@ def _item(row) -> Item:
 
 
 class Store:
-    def __init__(self, url: str, lease_seconds: float = 900.0, max_attempts: int = 3):
+    def __init__(self, url: str, lease_seconds: float = 900.0, max_attempts: int = 3, fresh: bool = False):
         self.lease_seconds, self.max_attempts = lease_seconds, max_attempts
         kwargs: dict[str, Any] = {}
         if url.startswith("sqlite"):
             kwargs["connect_args"] = {"check_same_thread": False, "timeout": 30}
+        else:  # one connection per worker thread plus the API/dispatcher, without exhausting the server
+            kwargs.update(pool_size=12, max_overflow=8, pool_pre_ping=True)
         self.engine: Engine = create_engine(url, future=True, **kwargs)
+        self.dialect = self.engine.dialect.name
         if url.startswith("sqlite"):
             @event.listens_for(self.engine, "connect")
             def _pragmas(conn, _):  # WAL: readers don't block the writer
@@ -190,7 +207,63 @@ class Store:
                 cur.execute("PRAGMA journal_mode=WAL")
                 cur.execute("PRAGMA busy_timeout=30000")
                 cur.close()
+        if fresh:
+            md.drop_all(self.engine)
         md.create_all(self.engine)
+        self.migrated = self._migrate()
+
+    def _migrate(self) -> list[str]:
+        """Forward-only, additive schema upgrades: add any column the code defines but the database lacks
+        (a v0.1 database has no lease or hash-chain columns). Renames and drops are never done in place.
+        Returns the columns added, for the startup log."""
+        from sqlalchemy import inspect, text
+        added = []
+        insp = inspect(self.engine)
+        with self.engine.begin() as c:
+            for table in md.sorted_tables:
+                have = {col["name"] for col in insp.get_columns(table.name)}
+                for col in table.columns:
+                    if col.name in have:
+                        continue
+                    ddl = f"ALTER TABLE {table.name} ADD COLUMN {col.name} {col.type.compile(self.engine.dialect)}"
+                    if col.default is not None and getattr(col.default, "is_scalar", False):
+                        ddl += f" DEFAULT {col.default.arg!r}"
+                        if not col.nullable:
+                            ddl += " NOT NULL"
+                    c.execute(text(ddl))
+                    added.append(f"{table.name}.{col.name}")
+            current = c.execute(select(schema_meta.c.value).where(schema_meta.c.key == "version")).scalar()
+            if current is None:
+                c.execute(insert(schema_meta).values(key="version", value=SCHEMA_VERSION))
+            elif current != SCHEMA_VERSION:
+                c.execute(update(schema_meta).where(schema_meta.c.key == "version").values(value=SCHEMA_VERSION))
+        return added
+
+    @contextmanager
+    def lease_lock(self, name: str, ttl_s: float = 900.0, wait_s: float = 900.0) -> Iterator[None]:
+        """Mutual exclusion across processes and hosts, through the database every worker already shares.
+        The lock has a lease, so a holder that dies releases it when the lease expires."""
+        holder, deadline, delay = uuid.uuid4().hex, time.monotonic() + wait_s, 0.05
+        while True:
+            exp = (datetime.now(timezone.utc) + timedelta(seconds=ttl_s)).isoformat(timespec="milliseconds")
+            try:
+                with self.engine.begin() as c:
+                    c.execute(insert(locks).values(name=name, holder=holder, expires_at=exp))
+                break
+            except IntegrityError:
+                with self.engine.begin() as c:  # take over an expired lease
+                    if c.execute(update(locks).where(and_(locks.c.name == name, locks.c.expires_at < now()))
+                                 .values(holder=holder, expires_at=exp)).rowcount == 1:
+                        break
+            if time.monotonic() > deadline:
+                raise TimeoutError(f"could not acquire lock {name!r} within {wait_s:.0f}s")
+            time.sleep(delay)
+            delay = min(delay * 2, 1.0)
+        try:
+            yield
+        finally:
+            with self.engine.begin() as c:
+                c.execute(delete(locks).where(and_(locks.c.name == name, locks.c.holder == holder)))
 
     # ------------------------------------------------------------------ engagements & items
 
@@ -261,6 +334,8 @@ class Store:
 
     def claim_events(self, engagement_id: str, limit: int) -> list[Event]:
         """Lease up to `limit` events: unclaimed ones, or ones whose worker's lease expired."""
+        if self.dialect == "postgresql":
+            return self._claim_skip_locked(engagement_id, limit)
         with self.engine.connect() as c:
             rows = c.execute(select(events).where(and_(events.c.engagement_id == engagement_id, self._claimable()))
                              .order_by(events.c.id).limit(limit)).all()
@@ -274,6 +349,20 @@ class Store:
                 claimed.append(Event(r.id, r.engagement_id, r.item_id, r.from_state, State(r.to_state), r.reason,
                                      (r.attempts or 0) + 1))
         return claimed
+
+    def _claim_skip_locked(self, engagement_id: str, limit: int) -> list[Event]:
+        """One statement: lock candidate rows, skipping rows another worker is claiming right now, and lease them.
+        Workers on any number of hosts never wait on each other or claim the same event."""
+        cand = (select(events.c.id).where(and_(events.c.engagement_id == engagement_id, self._claimable()))
+                .order_by(events.c.id).limit(limit).with_for_update(skip_locked=True))
+        stmt = (update(events).where(events.c.id.in_(cand))
+                .values(claimed_at=now(), attempts=events.c.attempts + 1)
+                .returning(events.c.id, events.c.engagement_id, events.c.item_id, events.c.from_state,
+                           events.c.to_state, events.c.reason, events.c.attempts))
+        with self.engine.begin() as c:
+            rows = c.execute(stmt).all()
+        return [Event(r.id, r.engagement_id, r.item_id, r.from_state, State(r.to_state), r.reason, r.attempts)
+                for r in sorted(rows, key=lambda r: r.id)]
 
     def dead_letter(self, event_id: int) -> None:
         with self.engine.begin() as c:

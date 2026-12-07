@@ -104,8 +104,10 @@ class Engine:
         return self.dispatcher.run_until_idle(engagement_id)
 
     def scope(self, engagement_id: str) -> EngagementScope:
-        if engagement_id not in self._scopes:
-            self._scopes[engagement_id] = EngagementScope.model_validate(self.store.engagement_scope(engagement_id))
+        if engagement_id not in self._scopes:  # another process started it: load it and its masking terms
+            scope = EngagementScope.model_validate(self.store.engagement_scope(engagement_id))
+            self.gateway.pseudonymizer(engagement_id).add_terms([o.name for o in scope.owners])
+            self._scopes[engagement_id] = scope
         return self._scopes[engagement_id]
 
     # ------------------------------------------------------------------ PLANNED -> REQUESTED
@@ -173,7 +175,9 @@ class Engine:
         arts = self._artifacts(item)
         if self.plans[item.objective_id].get("approach", "check") == "check":
             # read under the objective's authoring lock so a half-saved check set is never seen
-            with self._author_lock(item.objective_id):
+            # in-process lock for this worker's threads, database lease lock for other worker processes
+            with self._author_lock(item.objective_id), \
+                    self.store.lease_lock(f"author:{item.engagement_id}:{item.objective_id}"):
                 checks = self.library.for_objective(item.objective_id)
                 if not any(bind(c, arts) for c in checks):
                     # no check reads this item's evidence: a cold start, or this system exports a structure

@@ -56,7 +56,7 @@ What the engine catches in the base variant:
 ```bash
 pip install -e ".[dev]"
 python -m evals.benchmark.build        # synthetic firm -> evidence corpus + sealed answer key (no model, free)
-pytest -q                              # 62 tests: checks, state machine, gateway, agents, API, security, OSCAL, end to end
+pytest -q                              # 66 tests (+3 on Postgres): checks, state machine, gateway, agents, API, security, OSCAL, end to end
 python -m evals.harness --gate         # run + score all variants; fails on safety-threshold violations
 ```
 
@@ -137,15 +137,18 @@ deploy/, Dockerfile  container + compose          .github/workflows/ci.yml   bui
 | Item state machine, outbox, concurrent workers | Evidence connectors (`EvidenceSource` interface, AWS stub) | PDF / screenshot ingestion |
 | Check DSL, runner, 14 reviewed checks, agent check authoring + review | Per-engagement encryption keys, row-level security | Web UI beyond Swagger |
 | Model gateway: routing, budgets, pseudonymisation, cache, retries, tracing | Helm / Terraform (Docker + compose provided) | CSF 2.0 profile roll-up |
-| Maker / blind verifier, citation validation, escalation rules | Postgres (supported via SQLAlchemy; tests run on SQLite) | Client control library mapping |
+| Maker / blind verifier, citation validation, escalation rules | Docker Compose deployment not exercised in CI | Client control library mapping |
 | Bounded follow-ups, coverage follow-ups, insufficient-evidence handling | Inherited / N/A states (in the state machine, no workflow) | Sampling for manual evidence; full findings lifecycle |
-| Human decisions with RBAC, overrides → regression cases | Distributed rate limit and authoring lock (in-process today) | Confidence calibration from real data (threshold is static) |
+| Human decisions with RBAC, overrides → regression cases | Shared rate limit across API replicas (in-process today) | Confidence calibration from real data (threshold is static) |
 | OSCAL AR + POA&M (schema-valid), Markdown report, CLI, API | | |
 | Benchmark (3 variants), eval harness with safety gate, CI | | |
 | OIDC/JWT auth, hardened API, idempotent decisions, tamper-evident audit chain | | |
 | Event leases + dead-letter, circuit breaker, bulkhead, health probes | | |
 | JSON logs, Prometheus metrics + alert rules, OpenTelemetry spans, cost tracking | | |
 | Prompt-injection escalation, secret redaction, pip-audit + bandit in CI | | |
+| Follow-up agent: pursues missing evidence before escalating (v0.3) | | |
+| Postgres multi-worker: SKIP LOCKED claims, DB lease lock, additive migrations, tested in CI (v0.4) | | |
+| Agent-written checks: scope lint + differential test across systems (v0.4) | | |
 
 ### Live-model runs (DeepSeek: `deepseek-flash` assessor, `deepseek-v4-pro` verifier)
 

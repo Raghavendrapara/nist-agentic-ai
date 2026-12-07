@@ -10,6 +10,7 @@ score it against the sealed ground truth.
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import logging
 import shutil
@@ -47,7 +48,10 @@ def run_engine(variant: str, config: GatewayConfig, provider: Provider | None = 
     if run_dir.exists():
         shutil.rmtree(run_dir)
     run_dir.mkdir(parents=True)
-    store = Store(f"sqlite:///{run_dir / 'engine.db'}")
+    # NIST_EVAL_DATABASE_URL runs the same evaluation on another database (CI runs it on Postgres); the
+    # schema is dropped and recreated so every run starts clean, exactly like the per-run SQLite file.
+    url = os.environ.get("NIST_EVAL_DATABASE_URL")
+    store = Store(url, fresh=True) if url else Store(f"sqlite:///{run_dir / 'engine.db'}")
     library = CheckLibrary(store, directory=None) if cold else CheckLibrary(store)
     engine = Engine(store, Gateway(store, config, provider, cache=cache), SimulatedOwners(vd), run_dir / "vault",
                     library=library, workers=workers)

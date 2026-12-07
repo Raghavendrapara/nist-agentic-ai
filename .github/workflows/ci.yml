@@ -26,3 +26,25 @@ jobs:
         run: pip-audit --skip-editable
       - name: Static security analysis (medium severity and above)
         run: bandit -q -r engine api knowledge -ll
+
+  postgres:
+    # the multi-worker paths (SKIP LOCKED claiming, the database lease lock, two engines on one engagement)
+    # and the full offline evaluation, on a real Postgres
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: nist, POSTGRES_PASSWORD: nist, POSTGRES_DB: nist}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U nist" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_POSTGRES_URL: postgresql+psycopg://nist:nist@localhost:5432/nist
+      NIST_EVAL_DATABASE_URL: postgresql+psycopg://nist:nist@localhost:5432/nist
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[dev,postgres]"
+      - run: pytest -q tests/test_postgres.py
+      - run: python -m evals.harness --gate --quiet
