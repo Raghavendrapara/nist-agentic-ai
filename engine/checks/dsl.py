@@ -158,9 +158,43 @@ def scope_issues(check: Check, bound: dict[str, list[tuple[Artifact, list[dict]]
     return issues
 
 
+def differential_issues(check: Check, bound: dict[str, list[tuple[Artifact, list[dict]]]], params: dict,
+                        system_ids: list[str]) -> list[str]:
+    """Behavioural test of an agent-written check, complementing the textual lint: run it once per in-scope
+    system on the same evidence. Two symptoms of a check that isn't scoped, whatever its SQL looks like:
+    it finds resources for a system the evidence never mentions, or it returns the same population for
+    every system although the evidence is split by system."""
+    if len(system_ids) < 2 or params.get("system") in (None, "org"):
+        return []  # org-level items have no system to scope to
+    mentioned = [sid for sid in system_ids if _mentions(bound, sid)]
+    if not mentioned:
+        return []  # evidence not partitioned by system (one SIEM for the firm): identical results are legitimate
+    seen = {}
+    for sid in system_ids:
+        r = run_check(check, bound, {**params, "system": sid})
+        if r.status == "ERROR":
+            return [f"fails when run for system '{sid}': {r.error}"]
+        seen[sid] = (r.population, tuple(sorted(f["subject"] for f in r.failing)))
+    phantom = [sid for sid in system_ids if sid not in mentioned and seen[sid][0] > 0]
+    if phantom:
+        return [f"finds {seen[phantom[0]][0]} resource(s) for system '{phantom[0]}', which the evidence never "
+                f"mentions: the population is not filtered to '{{system}}'"]
+    if len(mentioned) >= 2 and all(v[0] > 0 for v in seen.values()) and len(set(seen.values())) == 1:
+        return [f"returns the same population ({seen[system_ids[0]][0]} rows, same failures) for every system: "
+                f"it is not filtering the evidence to '{{system}}'"]
+    return []
+
+
 class _Default(dict):
     def __missing__(self, key):
         return "?"
+
+
+def _mentions(bound: dict[str, list[tuple[Artifact, list[dict]]]], system: str | None) -> bool:
+    """Does any bound row name this system? Org-level items (no system id) always count as mentioned."""
+    if not system or system == "org":
+        return True
+    return any(system in str(v) for matches in bound.values() for _, rows in matches for r in rows for v in r.values())
 
 
 def run_check(check: Check, bound: dict[str, list[tuple[Artifact, list[dict]]]], params: dict) -> CheckResult:
@@ -190,6 +224,10 @@ def run_check(check: Check, bound: dict[str, list[tuple[Artifact, list[dict]]]],
         if coverage_sql is not None:
             covered = con.execute(coverage_sql).fetchone()
             if covered is not None and covered[0] is False:
+                if not _mentions(bound, params.get("system")):
+                    # The evidence holds nothing at all for this system: it has no such resources, which is
+                    # not the same as evidence that misses the period (stale). Report EMPTY, not NO_COVERAGE.
+                    return CheckResult(check=check.key, status="EMPTY", reviewed=reviewed, artifacts=arts)
                 return CheckResult(check=check.key, status="NO_COVERAGE", reviewed=reviewed, artifacts=arts,
                                    evidence=[f"{a} :: {check.id} coverage" for a in arts])
         cur = con.execute(population_sql)

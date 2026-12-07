@@ -254,3 +254,41 @@ def test_follow_up_agent_runs_at_most_once_and_then_the_item_escalates(tmp_path,
         assert len([r for r in it.data.get("requests", []) if r.get("by") == "follow_up_writer"]) <= 1
         if it.data.get("judgment_followup") and it.data["maker"]["verdict"] == "INSUFFICIENT_EVIDENCE":
             assert it.state == State.ESCALATED
+
+
+def test_differential_test_rejects_checks_that_find_resources_for_the_wrong_system():
+    from pathlib import Path
+    import yaml as _yaml
+    from engine.checks.dsl import differential_issues
+    from tests.conftest import BASE
+    eng = _yaml.safe_load((BASE / "engagement.yaml").read_text(encoding="utf-8"))
+    systems = [s["id"] for s in eng["systems"]]
+    params = {"system": "core-banking", "as_of": "2026-10-15", "period_start": "2026-04-01",
+              "period_end": "2026-09-30", "v": eng["parameters"]["values"]}
+    arts = _corpus()
+    lib = CheckLibrary(directory=Path("engine/checks/library")).all()
+    org = set(eng["scope"]["org_objectives"])
+    for c in lib:  # every reviewed check passes
+        b = bind(c, arts)
+        assert b is None or differential_issues(c, b, {**params, "system": "org" if c.objective in org else "core-banking"},
+                                                 systems) == [], c.id
+    # the Redshift cluster belongs to data-platform only; a check that forgets the system filter "finds" it everywhere
+    wh = next(c for c in lib if c.id == "warehouse-encrypted")
+    unscoped = wh.model_copy(update={"population": wh.population.replace("WHERE System = '{system}'", "")})
+    issues = differential_issues(unscoped, bind(unscoped, arts), params, systems)
+    assert issues and "never mentions" in issues[0]
+
+
+def test_coverage_failure_for_a_system_without_such_resources_is_empty_not_stale():
+    """IA-2(1) in the DeepSeek cold run: a console check whose coverage clause is 'this system has a console'.
+    For systems with no console that reads as stale evidence; it should read as 'no such resources'."""
+    from pathlib import Path
+    from engine.checks.dsl import run_check
+    arts = _corpus()
+    lib = CheckLibrary(directory=Path("engine/checks/library")).all()
+    base = next(c for c in lib if c.id == "local-console-mfa")
+    c = base.model_copy(update={"coverage": "SELECT count(*) > 0 FROM consoles WHERE system = '{system}'"})
+    p = {"as_of": "2026-10-15", "period_start": "2026-04-01", "period_end": "2026-09-30", "v": {}}
+    b = bind(c, arts)
+    assert run_check(c, b, {**p, "system": "data-platform"}).status == "EMPTY"
+    assert run_check(c, b, {**p, "system": "core-banking"}).status in ("PASS", "FAIL")
